@@ -1,9 +1,12 @@
 name: Daily alerts
 
+# Every evening in Berlin. GitHub often starts scheduled runs late or drops some, so this tries
+# every 20 minutes from 16:00 to 21:40 UTC (17:00 to 22:40 in winter, 18:00 to 23:40 in summer).
+# The script only runs the models between 18:00 and 22:59 Berlin time; after the first successful
+# run of the day a cache marker makes the later ones stop after a few seconds.
 on:
   schedule:
-    - cron: '0 16 * * *'
-    - cron: '0 17 * * *'
+    - cron: '0,20,40 16-21 * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -25,14 +28,40 @@ jobs:
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - id: gate
+        name: Check the time and whether today's run already happened
+        run: |
+          echo "day=$(TZ=Europe/Berlin date +%F)" >> "$GITHUB_OUTPUT"
+          hour=$(TZ=Europe/Berlin date +%-H)
+          if [ "${{ inputs.force }}" = "true" ] || { [ "$hour" -ge 18 ] && [ "$hour" -le 22 ]; }; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+      - id: done
+        if: steps.gate.outputs.go == 'true' && !inputs.force
+        uses: actions/cache/restore@v4
+        with:
+          path: .alerts-done
+          key: alerts-done-${{ steps.gate.outputs.day }}
+          lookup-only: true
+      - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          # The alert log from the last run, not the commit the schedule was created for.
+          ref: main
+      - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run data
-      - run: npm run job:alerts
+      - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
+        run: npm ci && npm run data
+      # A failed push makes this step red, so the marker below is not saved and the next run
+      # (20 minutes later) tries again. The alert log stops anything already sent from repeating.
+      - id: run
+        if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
+        run: npm run job:alerts
         env:
           FORCE: ${{ inputs.force && '1' || '' }}
           DIGEST_LANG: ${{ vars.DIGEST_LANG }}
@@ -41,12 +70,20 @@ jobs:
           PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
       - id: commit
         name: Commit alert log
+        if: always() && steps.run.conclusion != 'skipped'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/build-data/alerts-log.json public/build-data/job-state.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else
-            git commit -m "Log alerts" && git push && echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+            git commit -m "Log alerts" && git pull --rebase --autostash && git push && echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.run.outcome == 'success'
+        run: echo done > .alerts-done
+      - if: steps.run.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .alerts-done
+          key: alerts-done-${{ steps.gate.outputs.day }}
   # Pushes made with GITHUB_TOKEN do not trigger other workflows, so deploy from here.
   deploy:
     needs: alerts

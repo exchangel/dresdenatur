@@ -1,6 +1,6 @@
-// Friday 18:00 Berlin. Scheduled at 16:00 and 17:00 UTC; only the run in the Berlin 18:00 hour
-// sends, and job-state.json stops a late duplicate from sending twice in the same week.
-import { berlinToday, buildDigest, isBerlinHour, isoWeekKey, nextWeek } from '../src/lib/digest';
+// Friday evening in Berlin. The workflow starts every 20 minutes between 18:00 and midnight;
+// the first run that gets through sends, and job-state.json stops every later one.
+import { berlinToday, buildDigest, inBerlinWindow, isoWeekKey, nextWeek } from '../src/lib/digest';
 import { runAlerts, type AlertResult } from '../src/lib/alerts';
 import { addDays } from '../src/lib/season';
 import { digestText } from './digest-text';
@@ -17,8 +17,8 @@ import {
 } from './common';
 
 const now = new Date();
-if (!FORCE && !isBerlinHour(now, 18)) {
-  console.log('not 18:00 in Berlin, nothing to do');
+if (!FORCE && !inBerlinWindow(now, 18, 23, 5)) {
+  console.log('not Friday evening in Berlin, nothing to do');
   process.exit(0);
 }
 

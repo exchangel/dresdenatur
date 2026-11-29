@@ -73,12 +73,19 @@ export async function sendEmail(subject: string, text: string) {
   console.log('email sent');
 }
 
-export async function sendPhone(title: string, body: string, path = '') {
+// true: reached at least one device. false: every device failed (worth trying again).
+// null: nothing to do (dry run or push not set up).
+export async function sendPhone(title: string, body: string, path = ''): Promise<boolean | null> {
   const url = APP_URL + path;
-  if (DRY) return console.log(`--- phone: ${title}\n${body}\n${url}`);
+  if (DRY) {
+    console.log(`--- phone: ${title}\n${body}\n${url}`);
+    return null;
+  }
   const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, PUSH_SUBSCRIPTION } = process.env;
-  if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY || !PUSH_SUBSCRIPTION)
-    return console.log('push skipped: VAPID keys or PUSH_SUBSCRIPTION missing');
+  if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY || !PUSH_SUBSCRIPTION) {
+    console.log('push skipped: VAPID keys or PUSH_SUBSCRIPTION missing');
+    return null;
+  }
   webpush.setVapidDetails(VAPID_SUBJECT || APP_URL, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
   const subs = parseSubscriptions(PUSH_SUBSCRIPTION);
   const payload = JSON.stringify({ title, body, url });
@@ -99,6 +106,7 @@ export async function sendPhone(title: string, body: string, path = '') {
   }
   // A red run in Actions is the only way I notice that nothing arrives.
   if (ok === 0) process.exitCode = 1;
+  return ok > 0;
 }
 
 // The secret holds one subscription or the list the app copies (one per device).

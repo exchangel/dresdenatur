@@ -3,6 +3,7 @@ import {
   berlinToday,
   buildDigest,
   isBerlinHour,
+  inBerlinWindow,
   isEmpty,
   isoWeekKey,
   nextWeek,
@@ -131,6 +132,17 @@ describe('Berlin time', () => {
     expect(isBerlinHour(new Date('2027-04-02T16:00:00Z'), 18)).toBe(true);
     expect(isBerlinHour(new Date('2027-10-29T16:00:00Z'), 18)).toBe(true);
     expect(isBerlinHour(new Date('2027-11-05T17:00:00Z'), 18)).toBe(true);
+  });
+
+  it('accepts a late run inside the evening window', () => {
+    // Friday 4 Dec 2026, winter time: 21:40 UTC is 22:40 in Berlin.
+    expect(inBerlinWindow(new Date('2026-12-04T21:40:00Z'), 18, 23, 5)).toBe(true);
+    expect(inBerlinWindow(new Date('2026-12-04T16:40:00Z'), 18, 23, 5)).toBe(false);
+    // Saturday just after midnight in Berlin is no longer Friday.
+    expect(inBerlinWindow(new Date('2026-12-04T23:10:00Z'), 18, 23, 5)).toBe(false);
+    // Summer: 20:50 UTC is 22:50 in Berlin, still inside 18-22 for the alerts.
+    expect(inBerlinWindow(new Date('2027-07-02T20:50:00Z'), 18, 22)).toBe(true);
+    expect(inBerlinWindow(new Date('2027-07-02T21:10:00Z'), 18, 22)).toBe(false);
   });
   it('knows the Berlin date near midnight', () => {
     expect(berlinToday(new Date('2026-12-31T23:30:00Z'))).toBe('2027-01-01');

@@ -109,6 +109,13 @@ export function isBerlinHour(now: Date, hour: number): boolean {
   return DateTime.fromJSDate(now).setZone(BERLIN).hour === hour;
 }
 
+// GitHub starts scheduled runs late, sometimes by more than an hour, so the jobs accept a
+// window of hours instead of one exact hour and remember what they already sent.
+export function inBerlinWindow(now: Date, from: number, to: number, weekday?: number): boolean {
+  const d = DateTime.fromJSDate(now).setZone(BERLIN);
+  return d.hour >= from && d.hour <= to && (weekday === undefined || d.weekday === weekday);
+}
+
 export function berlinToday(now: Date): string {
   return DateTime.fromJSDate(now).setZone(BERLIN).toISODate()!;
 }

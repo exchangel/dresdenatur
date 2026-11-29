@@ -1,7 +1,8 @@
-// Every evening around 18:00 Berlin: run the alert models for tonight and tomorrow morning and
+// Every evening from 18:00 Berlin (the workflow retries every 20 minutes until 22:59, because
+// GitHub starts scheduled runs late): run the alert models for tonight and tomorrow morning and
 // send at most one alert per type per day, to the phone only. Every alert is logged so the
 // "seen it / didn't see it" answers in the app can be used to tune the thresholds.
-import { berlinToday, isBerlinHour } from '../src/lib/digest';
+import { berlinToday, inBerlinWindow } from '../src/lib/digest';
 import { runAlerts } from '../src/lib/alerts';
 import { t } from '../src/i18n';
 import {
@@ -17,8 +18,8 @@ import {
 } from './common';
 
 const now = new Date();
-if (!FORCE && !isBerlinHour(now, 18)) {
-  console.log('not 18:00 in Berlin, nothing to do');
+if (!FORCE && !inBerlinWindow(now, 18, 22)) {
+  console.log('not between 18:00 and 23:00 in Berlin, nothing to do');
   process.exit(0);
 }
 
@@ -41,7 +42,8 @@ for (const a of results) {
   const body = `${t(LANG, `level.${a.level}` as never)} (${Object.entries(a.values)
     .map(([k, v]) => `${k} ${v}`)
     .join(', ')})`;
-  await sendPhone(title, body, '#/week');
+  // Only what reached the phone counts as sent; a failed one is tried again 20 minutes later.
+  if ((await sendPhone(title, body, '#/week')) === false) continue;
   log.unshift({
     id,
     type: a.type,
