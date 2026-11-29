@@ -29,7 +29,7 @@
   sources: ['https://en.wikipedia.org/wiki/Bastei']
   children:
     - id: basteibruecke
-      name: { en: Bastei Bridge, de: Basteibrücke, tr: Bastei Köprüsü }
+      name: { en: Bastei Bridge, de: Basteibrücke, tr: 'Basteibrücke (Bastei köprüsü)' }
       coords: [50.96174, 14.073]
       osm_id: way/35426942
       info:
@@ -38,7 +38,7 @@
         tr: Mardertelle vadisi üzerindeki 1851 tarihli kumtaşı köprü.
       sources: ['https://en.wikipedia.org/wiki/Bastei']
     - id: neurathener-felsentor
-      name: { en: Neurathen rock gate, de: Neurathener Felsentor, tr: Neurathen kaya kapısı }
+      name: { en: Neurathen rock gate, de: Neurathener Felsentor, tr: 'Neurathener Felsentor (kaya kapısı)' }
       coords: [50.96156, 14.07363]
       osm_id: node/4779331373
       info:
@@ -63,7 +63,7 @@
           tr: Merdivenli yol 1 Mayıs 1886'da açıldı.
       sources: ['https://de.wikipedia.org/wiki/Schwedenl%C3%B6cher']
     - id: amselfall
-      name: { en: Amselfall, de: Amselfall, tr: Amselfall şelalesi }
+      name: { en: Amselfall, de: Amselfall, tr: 'Amselfall (şelale)' }
       coords: [50.97222, 14.07382]
       osm_id: node/4381173456
       info:
@@ -117,7 +117,7 @@
   sources: ['https://de.wikipedia.org/wiki/Uttewalder_Grund']
   children:
     - id: uttewalder-felsentor
-      name: { en: Uttewalder rock gate, de: Uttewalder Felsentor, tr: Uttewalder kaya kapısı }
+      name: { en: Uttewalder rock gate, de: Uttewalder Felsentor, tr: 'Uttewalder Felsentor (kaya kapısı)' }
       coords: [50.97449, 14.03509]
       osm_id: node/1367076568
       info:
@@ -150,7 +150,7 @@
     ['https://de.wikipedia.org/wiki/Liebethaler_Grund', 'https://de.wikipedia.org/wiki/Malerweg']
   children:
     - id: wagner-denkmal
-      name: { en: Richard Wagner monument, de: Richard-Wagner-Denkmal, tr: Richard Wagner anıtı }
+      name: { en: Richard Wagner monument, de: Richard-Wagner-Denkmal, tr: 'Richard-Wagner-Denkmal (anıt)' }
       coords: [50.99528, 13.97626]
       osm_id: node/344485923
       info:
@@ -159,13 +159,13 @@
         tr: Vadideki büyük Wagner anıtı; 21 Mayıs 1933'te açıldı.
       sources: ['https://de.wikipedia.org/wiki/Liebethaler_Grund']
     - id: lochmuehle
-      name: { en: Lochmühle, de: Lochmühle, tr: Lochmühle değirmeni }
+      name: { en: Lochmühle, de: Lochmühle, tr: 'Lochmühle (değirmen)' }
       coords: [50.995, 13.97728]
       osm_id: way/136285922
       sources: ['https://de.wikipedia.org/wiki/Liebethaler_Grund']
 
 - id: polenztal
-  name: { en: Polenz valley, de: Polenztal, tr: Polenz vadisi }
+  name: { en: Polenz valley, de: Polenztal, tr: 'Polenztal (Polenz vadisi)' }
   region: saxon_switzerland
   coords: [51.01615, 14.12726]
   osm_id: way/43896756
@@ -189,7 +189,7 @@
     ]
   children:
     - id: maerzenbecherwiesen
-      name: { en: Snowflake meadows, de: Märzenbecherwiesen, tr: Göl soğanı çayırları }
+      name: { en: Snowflake meadows, de: Märzenbecherwiesen, tr: 'Märzenbecherwiesen (göl soğanı çayırları)' }
       coords: [51.01615, 14.12726]
       osm_id: way/43896756
       sources: ['https://de.wikipedia.org/wiki/Polenz_(Fluss)']
@@ -224,7 +224,7 @@
         {
           en: Obelisk of Augustus the Strong,
           de: Obelisk August des Starken,
-          tr: Güçlü August dikilitaşı,
+          tr: 'Obelisk August des Starken (dikilitaş)',
         }
       coords: [50.92961, 14.08747]
       osm_id: node/3148924565
@@ -238,7 +238,7 @@
           tr: Hemen yanındaki rüzgârdan eğilmiş küçük çam, Sächsische Schweiz'ın en bilinen fotoğraf noktalarından biri.
       sources: ['https://de.wikipedia.org/wiki/Lilienstein']
     - id: wettin-obelisk
-      name: { en: Wettin obelisk, de: Wettin-Obelisk, tr: Wettin dikilitaşı }
+      name: { en: Wettin obelisk, de: Wettin-Obelisk, tr: 'Wettin-Obelisk (dikilitaş)' }
       coords: [50.9297, 14.08402]
       osm_id: node/466171430
       info:
@@ -247,7 +247,7 @@
         tr: Wettin hanedanının 800. yılı için 1889'da dikilen 16 m'lik sütun; Saksonya'nın eski posta mil taşlarına benziyor. Birçok kez yıldırım çarptı, 2000'de paratoner takıldı.
       sources: ['https://de.wikipedia.org/wiki/Lilienstein']
     - id: burg-lilienstein
-      name: { en: Lilienstein castle, de: Burg Lilienstein, tr: Lilienstein kalesi }
+      name: { en: Lilienstein castle, de: Burg Lilienstein, tr: 'Burg Lilienstein (kale kalıntısı)' }
       coords: [50.93046, 14.08333]
       osm_id: node/9580649786
       info:
@@ -256,7 +256,7 @@
         tr: 1200 civarından kalma küçük bir Bohem kalesinin izleri; 1550 dolaylarında terk edildi. Kaya çıkıntılarına oyulmuş kiriş yuvalarına bak.
       sources: ['https://de.wikipedia.org/wiki/Lilienstein']
     - id: lilienstein-westecke
-      name: { en: West corner, de: Westecke, tr: Batı köşesi }
+      name: { en: West corner, de: Westecke, tr: 'Westecke (batı köşesi)' }
       coords: [50.9308, 14.08172]
       osm_id: node/300518510
       info:
@@ -265,7 +265,7 @@
         tr: Batı köşesindeki seyir noktası; Bärensteine ve Rauenstein üzerinden Dresden'e bakıyor. Alttaki duvar, Sächsische Schweiz'da tırmanışa izin verilen yalnızca üç ana kaya duvarından biri.
       sources: ['https://de.wikipedia.org/wiki/Lilienstein']
     - id: petermannhoehle
-      name: { en: Petermannhöhle, de: Petermannhöhle, tr: Petermannhöhle mağarası }
+      name: { en: Petermannhöhle, de: Petermannhöhle, tr: 'Petermannhöhle (mağara)' }
       coords: [50.92899, 14.08966]
       osm_id: node/1280475658
       info:
@@ -320,7 +320,7 @@
         {
           en: Lookout tower (Pfaffenstein),
           de: Aussichtsturm (Pfaffenstein),
-          tr: Seyir kulesi (Pfaffenstein),
+          tr: 'Aussichtsturm (seyir kulesi, Pfaffenstein)',
         }
       coords: [50.89922, 14.08059]
       osm_id: way/103846805
@@ -343,7 +343,7 @@
           tr: Dağın eski adı Jungfernstein bir efsaneden geliyor. Kiliseye gönderilen bir kız onun yerine burada yaban mersini toplamış, annesi de onu taşa dönmesi için lanetlemiş.
       sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
     - id: goldschmidthoehle
-      name: { en: Goldschmidthöhle, de: Goldschmidthöhle, tr: Goldschmidthöhle mağarası }
+      name: { en: Goldschmidthöhle, de: Goldschmidthöhle, tr: 'Goldschmidthöhle (mağara)' }
       coords: [50.90097, 14.08112]
       osm_id: node/297447582
       info:
@@ -365,7 +365,7 @@
         tr: 1913'ten kalma, kaya yarıklarının içinden ve üstlerindeki küçük köprülerden geçen bir çıkış yolu. Tam lokantanın ve kulenin karşısında çıkıyor. Düşerken yarığa sıkışıp kalmış Fallbeil kayasına bak.
       sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
     - id: jaeckel-medaillon
-      name: { en: Jäckel medallion, de: Jäckel-Medaillon, tr: Jäckel madalyonu }
+      name: { en: Jäckel medallion, de: Jäckel-Medaillon, tr: 'Jäckel-Medaillon (madalyon)' }
       coords: [50.89892, 14.07903]
       osm_id: node/3123677759
       info:
@@ -374,7 +374,7 @@
         tr: Klammweg'in Bequemer Weg'den ayrıldığı Jäckelfels kayasında 1881 tarihli mermer madalyon. İlk patikaları açan ve "Pfaffenstein'ın dağ ruhu" diye anılan rehber Carl Gottlob Jäckel'in anısına.
       sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
     - id: bronzezeit-wall
-      name: { en: Bronze Age wall, de: Bronzezeitlicher Wall, tr: Tunç Çağı suru }
+      name: { en: Bronze Age wall, de: Bronzezeitlicher Wall, tr: 'Bronzezeitlicher Wall (Tunç Çağı suru)' }
       coords: [50.89884, 14.07728]
       osm_id: way/1450695663
       info:
@@ -417,7 +417,7 @@
         {
           en: Weather vane viewpoint,
           de: Wetterfahnenaussicht,
-          tr: Rüzgârgülü seyir noktası,
+          tr: 'Wetterfahnenaussicht (rüzgârgüllü seyir noktası)',
         }
       coords: [50.90174, 14.11058]
       osm_id: node/264143093
@@ -427,7 +427,7 @@
         tr: Adını rüzgârgülünden alan batı seyir noktası. İlki muhtemelen 19. yüzyılın sonunda kondu; şimdiki, altıncısı, 1985'ten beri orada.
       sources: ['https://de.wikipedia.org/wiki/Gohrisch_(Berg)']
     - id: schwedenhoehle-gohrisch
-      name: { en: Schwedenhöhle, de: Schwedenhöhle, tr: Schwedenhöhle mağarası }
+      name: { en: Schwedenhöhle, de: Schwedenhöhle, tr: 'Schwedenhöhle (mağara)' }
       coords: [50.90124, 14.11221]
       osm_id: node/3123677297
       info:
@@ -436,7 +436,7 @@
         tr: Zirvede bir yarık mağara; Otuz Yıl Savaşları sırasında çevre köylerin halkı bir süre burada saklandı.
       sources: ['https://de.wikipedia.org/wiki/Gohrisch_(Berg)']
     - id: pavillon-gohrisch
-      name: { en: Shelter (Gohrisch), de: Schutzhütte (Gohrisch), tr: Sığınak (Gohrisch) }
+      name: { en: Shelter (Gohrisch), de: Schutzhütte (Gohrisch), tr: 'Schutzhütte (sığınak, Gohrisch)' }
       coords: [50.90075, 14.11258]
       osm_id: node/3123677296
       info:
@@ -445,7 +445,7 @@
         tr: Doğu manzarasında küçük, sekizgen bir sığınak; ilk kez 1888'de yapıldı, 1998'de aynı yere yeniden kuruldu.
       sources: ['https://de.wikipedia.org/wiki/Gohrisch_(Berg)']
     - id: specksteinstollen
-      name: { en: Specksteinstollen, de: Specksteinstollen, tr: Specksteinstollen galerisi }
+      name: { en: Specksteinstollen, de: Specksteinstollen, tr: 'Specksteinstollen (maden galerisi)' }
       coords: [50.90143, 14.11476]
       osm_id: node/632600499
       info:
@@ -475,7 +475,7 @@
   sources: ['https://de.wikipedia.org/wiki/Papststein']
   children:
     - id: felssturz-papststein
-      name: { en: Rock fall of 1972, de: Felssturz von 1972, tr: 1972 kaya düşmesi }
+      name: { en: Rock fall of 1972, de: Felssturz von 1972, tr: 'Felssturz von 1972 (kaya düşmesi)' }
       coords: [50.90078, 14.12274]
       osm_id: way/664216212
       info:
@@ -532,7 +532,7 @@
     {
       en: Caspar David Friedrich trail,
       de: Caspar-David-Friedrich-Weg,
-      tr: Caspar David Friedrich yolu,
+      tr: 'Caspar-David-Friedrich-Weg',
     }
   region: saxon_switzerland
   coords: [50.89746, 14.19853]
@@ -573,7 +573,7 @@
   sources: ['https://de.wikipedia.org/wiki/Schrammsteine']
   children:
     - id: schrammsteinaussicht
-      name: { en: Schrammstein viewpoint, de: Schrammsteinaussicht, tr: Schrammstein seyir noktası }
+      name: { en: Schrammstein viewpoint, de: Schrammsteinaussicht, tr: 'Schrammsteinaussicht (seyir noktası)' }
       coords: [50.91245, 14.20433]
       osm_id: node/251875058
       sources: ['https://de.wikipedia.org/wiki/Schrammsteine']
@@ -642,7 +642,7 @@
       sources: ['https://de.wikipedia.org/wiki/Kuhstall_(S%C3%A4chsische_Schweiz)']
 
 - id: lichtenhainer-wasserfall
-  name: { en: Lichtenhain waterfall, de: Lichtenhainer Wasserfall, tr: Lichtenhain şelalesi }
+  name: { en: Lichtenhain waterfall, de: Lichtenhainer Wasserfall, tr: 'Lichtenhainer Wasserfall (şelale)' }
   region: saxon_switzerland
   coords: [50.92943, 14.2427]
   osm_id: node/1162404733
@@ -684,7 +684,7 @@
   sources: ['https://de.wikipedia.org/wiki/Gro%C3%9Fer_Winterberg_(S%C3%A4chsische_Schweiz)']
   children:
     - id: kipphornaussicht
-      name: { en: Kipphorn viewpoint, de: Kipphornaussicht, tr: Kipphorn seyir noktası }
+      name: { en: Kipphorn viewpoint, de: Kipphornaussicht, tr: 'Kipphornaussicht (seyir noktası)' }
       coords: [50.89146, 14.2508]
       osm_id: node/286154926
       info:
@@ -762,7 +762,7 @@
   sources: ['https://de.wikipedia.org/wiki/Prebischtor']
 
 - id: edmundsklamm
-  name: { en: Edmund's Gorge, de: Edmundsklamm, tr: Edmund Boğazı }
+  name: { en: Edmund's Gorge, de: Edmundsklamm, tr: 'Edmundsklamm (Edmund boğazı)' }
   region: bohemian_switzerland
   coords: [50.87015, 14.28675]
   osm_id: way/217675564
@@ -822,7 +822,7 @@
         {
           en: Moritzburg wildlife park,
           de: Wildgehege Moritzburg,
-          tr: Moritzburg yaban hayatı parkı,
+          tr: 'Wildgehege Moritzburg (yaban hayatı parkı)',
         }
       coords: [51.17153, 13.70025]
       osm_id: way/186514263
@@ -848,7 +848,7 @@
     ]
 
 - id: radebeul
-  name: { en: Radebeul vineyards, de: Radebeuler Weinberge, tr: Radebeul bağları }
+  name: { en: Radebeul vineyards, de: Radebeuler Weinberge, tr: 'Radebeuler Weinberge (bağlar)' }
   region: near_dresden
   coords: [51.11381, 13.66682]
   osm_id: way/22105051
@@ -865,7 +865,7 @@
   sources: ['https://www.radebeul.de/']
 
 - id: zoo-dresden
-  name: { en: Zoo Dresden, de: Zoo Dresden, tr: Dresden Hayvanat Bahçesi }
+  name: { en: Zoo Dresden, de: Zoo Dresden, tr: 'Zoo Dresden' }
   region: near_dresden
   coords: [51.037, 13.75507]
   osm_id: way/371178363
@@ -883,7 +883,7 @@
     {
       en: Görlitz nature conservation zoo,
       de: Naturschutz-Tierpark Görlitz,
-      tr: Görlitz Doğa Koruma Hayvanat Bahçesi,
+      tr: 'Naturschutz-Tierpark Görlitz',
     }
   region: near_dresden
   coords: [51.14193, 14.98028]
@@ -903,7 +903,7 @@
   sources: ['https://www.tierpark-goerlitz.de/de/Anfahrt.html']
 
 - id: koenigsbruecker-heide
-  name: { en: Königsbrück heath, de: Königsbrücker Heide, tr: Königsbrück fundalığı }
+  name: { en: Königsbrück heath, de: Königsbrücker Heide, tr: 'Königsbrücker Heide (fundalık)' }
   region: near_dresden
   coords: [51.25787, 13.72292]
   osm_id: node/5419162538
@@ -923,7 +923,7 @@
     {
       en: Forest Botanical Garden Tharandt,
       de: Forstbotanischer Garten Tharandt,
-      tr: Tharandt Orman Botanik Bahçesi,
+      tr: 'Forstbotanischer Garten Tharandt (orman botanik bahçesi)',
     }
   region: near_dresden
   coords: [50.98261, 13.57717]

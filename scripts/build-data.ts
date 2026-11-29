@@ -59,6 +59,39 @@ export function applyCalibration(b: Bundle, cal: Record<string, Calibrated>): Bu
   };
 }
 
+// Every foraging item shows up in the week. Those without their own event get a plain one
+// here, so the foraging list and the week never drift apart. Items kept out of the digest
+// (the yew, which is only there as a warning) are left out.
+export function applyForagingEvents(b: Bundle): Bundle {
+  const covered = new Set(b.events.map((e) => e.foraging_id).filter(Boolean));
+  const extra: Event[] = b.foraging
+    .filter((f) => f.in_digest && !covered.has(f.id))
+    .map((f) => ({
+      id: `pick-${f.id}`,
+      name: f.name,
+      category: 'foraging',
+      window: f.window,
+      fixed_dates: [],
+      recurrence: null,
+      confidence: f.confidence,
+      google_from: null,
+      place_ids: [],
+      where: null,
+      look: null,
+      photos: [],
+      taxon_id: f.taxon_id,
+      phenology: null,
+      calibrate: false,
+      wiki: f.wiki,
+      foraging_id: f.id,
+      sources: f.sources,
+      warnings: [],
+      alert: null,
+      notes: null,
+    }));
+  return { ...b, events: [...b.events, ...extra] };
+}
+
 type Credits = Record<string, { artist: string; license: string; page: string }>;
 
 // Photos get their local path and credit line. One that has not been downloaded yet
@@ -91,7 +124,7 @@ function main() {
     : {};
   const credFile = join(out, 'photo-credits.json');
   const credits: Credits = existsSync(credFile) ? JSON.parse(readFileSync(credFile, 'utf8')) : {};
-  const final = applyPhotos(applyCalibration(bundle, cal), credits);
+  const final = applyForagingEvents(applyPhotos(applyCalibration(bundle, cal), credits));
 
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, 'data.json'), JSON.stringify(final));

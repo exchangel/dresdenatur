@@ -46,8 +46,9 @@ Things I could not verify or decide yet. Each one says what is known and what to
 
 ## Photos and "how to tell"
 
-Done for larch, sloes, rose hips, wild garlic, elderflower, elderberries and bilberries. The other
-foraging items and the animal events still have no photo or tips; add them the same way
+Done for larch and every wild foraging item except rowan and the yew. Still missing: rowan,
+the yew, the pick-your-own items (strawberry fields, cherries, apples and pears, mushrooms) and
+the animal events; add them the same way
 (`look`, `where`, `photos` in the YAML, then `npm run fetch:photos`).
 
 ## Tree features marked "general"

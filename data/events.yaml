@@ -450,17 +450,6 @@
   google_from: '2027-06'
   sources: [general]
 
-- id: summer-fruit
-  name:
-    en: Blackberries, raspberries, plums, mirabelles
-    de: Brombeeren, Himbeeren, Pflaumen, Mirabellen
-    tr: Böğürtlen, ahududu, erik, mirabel
-  category: foraging
-  window: { start: '08-01', end: '09-30' }
-  confidence: general
-  foraging_id: summer-fruit
-  sources: [general]
-
 - id: elderberries
   name:
     en: Elderberries (only fully black clusters)
@@ -559,17 +548,6 @@
   window: { start: '09-01', end: '10-31' }
   confidence: general
   foraging_id: apples-pears
-  sources: [general]
-
-- id: nuts
-  name:
-    en: Walnuts, hazelnuts, sweet chestnuts
-    de: Walnüsse, Haselnüsse, Esskastanien
-    tr: Ceviz, fındık, kestane
-  category: foraging
-  window: { start: '09-01', end: '10-31' }
-  confidence: general
-  foraging_id: nuts
   sources: [general]
 
 - id: rosehips

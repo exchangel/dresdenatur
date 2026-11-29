@@ -77,6 +77,24 @@ test('larch and sloe card shows photos, tips and where they were recorded', asyn
   await expect(page.locator('.sheet .checks')).toContainText('Recorded spot');
 });
 
+test('the week can show only what can be picked', async ({ page }) => {
+  await page.goto('#/week?today=2027-08-20');
+  await page.getByRole('button', { name: /^To pick/ }).click();
+  const rows = page.locator('.list .row h3');
+  await expect(rows.first()).toBeVisible();
+  await expect(page.locator('.list').first()).toContainText('Blackberries');
+  await expect(page.locator('.list').first()).not.toContainText('Red deer');
+});
+
+test('checking the stops of a route', async ({ page }) => {
+  await page.goto('#/map/route/bastei,schwedenloecher');
+  await page.getByRole('button', { name: 'I was at these stops today' }).click();
+  await expect(page.getByText('Checked for today.')).toBeVisible();
+  await page.goto('#/checks');
+  await expect(page.locator('.check-list')).toContainText('Schwedenlöcher');
+  await expect(page.locator('.check-list')).toContainText('Bastei');
+});
+
 test('the map fills a wide screen', async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 900 });
   await page.goto('#/map');

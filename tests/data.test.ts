@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyCalibration, loadBundle } from '../scripts/build-data';
+import { applyCalibration, applyForagingEvents, loadBundle } from '../scripts/build-data';
 import { checkRefs, Event, LANGS } from '../src/lib/schema';
 
 const bundle = loadBundle();
@@ -10,7 +10,23 @@ describe('data files', () => {
   });
 
   it('cover every event from the plan', () => {
-    expect(bundle.events).toHaveLength(41);
+    expect(bundle.events).toHaveLength(39);
+  });
+
+  it('put every foraging item in the week, but not the yew', () => {
+    const all = applyForagingEvents(bundle);
+    for (const f of bundle.foraging) {
+      const has = all.events.some((e) => e.foraging_id === f.id);
+      expect(has, f.id).toBe(f.in_digest);
+    }
+    const nettles = all.events.find((e) => e.id === 'pick-nettles')!;
+    expect(nettles.category).toBe('foraging');
+    expect(nettles.window).toEqual({ start: '03-15', end: '05-15' });
+  });
+
+  it('warn about the horse chestnut on the sweet chestnut card', () => {
+    const c = bundle.foraging.find((f) => f.id === 'sweet-chestnuts')!;
+    expect(c.lookalikes.map((l) => l.latin)).toContain('Aesculus hippocastanum');
   });
 
   it('have every name in all three languages', () => {

@@ -138,16 +138,6 @@
     - 'https://en.wikipedia.org/wiki/Vaccinium_myrtillus'
     - 'https://de.wikipedia.org/wiki/Pfaffenstein'
 
-- id: summer-fruit
-  name:
-    en: Blackberries, raspberries, plums, mirabelles
-    de: Brombeeren, Himbeeren, Pflaumen, Mirabellen
-    tr: Böğürtlen, ahududu, erik, mirabel
-  window: { start: '08-01', end: '09-30' }
-  confidence: general
-  search_names: ['mundraub.org']
-  sources: [general]
-
 - id: elderberries
   name: { en: Elderberries, de: Holunderbeeren, tr: Mürver meyvesi }
   latin: Sambucus nigra
@@ -183,33 +173,6 @@
   confidence: general
   search_names: ["Beck's Obstscheune", 'mundraub.org']
   sources: [general]
-
-- id: nuts
-  name:
-    {
-      en: Walnuts,
-      hazelnuts,
-      sweet chestnuts,
-      de: Walnüsse,
-      Haselnüsse,
-      Esskastanien,
-      tr: Ceviz,
-      fındık,
-      kestane,
-    }
-  window: { start: '09-01', end: '10-31' }
-  confidence: general
-  lookalikes:
-    - name: { en: Horse chestnut, de: Rosskastanie, tr: At kestanesi }
-      latin: Aesculus hippocastanum
-      taxon_id: 84298
-      wiki: https://en.wikipedia.org/wiki/Aesculus_hippocastanum
-      toxicity: harmful
-      tell:
-        en: Edible chestnuts have a very spiny husk and a pointed tip; horse chestnuts are round with a few blunt spikes.
-        de: Esskastanien haben eine sehr stachelige Hülle und eine Spitze; Rosskastanien sind rund mit wenigen stumpfen Stacheln.
-        tr: Yenen kestanenin kabuğu çok dikenli ve ucu sivri; at kestanesi yuvarlak ve az, küt dikenli.
-  sources: [general, 'https://en.wikipedia.org/wiki/Aesculus_hippocastanum']
 
 - id: rosehips
   name: { en: Rose hips, de: Hagebutten, tr: Kuşburnu }
@@ -320,3 +283,280 @@
     [
       'https://www.wehlen-online.de/wp-content/uploads/2025/08/38-25-Gebote-zum-Pilze-sammeln-in-der-Nationalparkregion-Saechsische-Schweiz.pdf',
     ]
+
+- id: raspberries
+  name: { en: "Raspberries", de: "Himbeeren", tr: "Ahududu" }
+  latin: Rubus idaeus
+  taxon_id: 54436
+  wiki: https://en.wikipedia.org/wiki/Rubus_idaeus
+  window: { start: '07-01', end: '08-31' }
+  confidence: general
+  look:
+    en: "Upright canes with fine prickles. The red fruit comes off as a hollow cap and the white core stays on the plant; that is how you tell it from a blackberry."
+    de: "Aufrechte Ruten mit feinen Stacheln. Die rote Frucht löst sich als hohles Hütchen, der weiße Zapfen bleibt an der Pflanze; daran unterscheidet man sie von der Brombeere."
+    tr: "İnce dikenli dik gövdeler. Kırmızı meyve içi boş bir külah gibi kopar, beyaz göbek bitkide kalır; böğürtlenden böyle ayrılır."
+  where:
+    en: "Forests: open stands under the trees and dense patches in clearings."
+    de: "Wälder: lockere Bestände unter den Bäumen und dichte Flächen auf Lichtungen."
+    tr: "Ormanlar: ağaçların altında seyrek, açıklıklarda sık öbekler halinde."
+  photos:
+    - file: "Rubus idaeus 15-p.bot-rubus.idae-13.jpg"
+      caption:
+        en: "Raspberries on the cane"
+        de: "Himbeeren an der Rute"
+        tr: "Dalda ahududu"
+    - file: "Raspberry - halved (Rubus idaeus).jpg"
+      caption:
+        en: "Hollow inside: the core stayed on the plant"
+        de: "Innen hohl: der Zapfen blieb an der Pflanze"
+        tr: "İçi boş: göbek bitkide kaldı"
+  sources:
+    - 'https://en.wikipedia.org/wiki/Rubus_idaeus'
+
+- id: blackberries
+  name: { en: "Blackberries", de: "Brombeeren", tr: "Böğürtlen" }
+  latin: Rubus sect. Rubus
+  taxon_id: 1449268
+  wiki: https://en.wikipedia.org/wiki/Blackberry
+  window: { start: '08-01', end: '09-30' }
+  confidence: general
+  search_names: ["mundraub.org"]
+  look:
+    en: "Arching canes with short, curved, sharp thorns. The fruits turn from green to red to glossy black; pick only the black ones. The core comes off inside the fruit, unlike a raspberry."
+    de: "Bogige Ranken mit kurzen, gebogenen, scharfen Stacheln. Die Früchte werden von grün über rot glänzend schwarz; nur die schwarzen pflücken. Der Zapfen bleibt in der Frucht, anders als bei der Himbeere."
+    tr: "Kısa, kıvrık, sivri dikenli kemerli dallar. Meyveler yeşilden kırmızıya, sonra parlak siyaha döner; yalnızca siyahları topla. Ahududunun aksine göbek meyvenin içinde kalır."
+  where:
+    en: "Hedges, forest edges, clearings and waste ground; sunnier spots fruit better."
+    de: "Hecken, Waldränder, Lichtungen und Brachen; sonnigere Stellen tragen mehr."
+    tr: "Çitler, orman kenarları, açıklıklar ve boş araziler; güneşli yerler daha çok meyve verir."
+  photos:
+    - file: "2018-08-12 Blackberry fruits (Rubus fruticosus), Paston way footpath, Gimingham.JPG"
+      caption:
+        en: "Red ones are not ripe yet, black ones are"
+        de: "Rote sind noch unreif, schwarze sind reif"
+        tr: "Kırmızılar henüz olmamış, siyahlar olgun"
+  sources:
+    - 'general'
+    - 'https://en.wikipedia.org/wiki/Blackberry'
+
+- id: lingonberries
+  name: { en: "Lingonberries", de: "Preiselbeeren", tr: "Kırmızı yaban mersini" }
+  latin: Vaccinium vitis-idaea
+  taxon_id: 56312
+  wiki: https://en.wikipedia.org/wiki/Vaccinium_vitis-idaea
+  window: { start: '08-15', end: '10-15' }
+  confidence: general
+  look:
+    en: "A low evergreen shrub with small, leathery, glossy leaves that stay green all winter. Red berries 6–10 mm, very sour; usually cooked with sugar."
+    de: "Niedriger immergrüner Zwergstrauch mit kleinen, ledrigen, glänzenden Blättern, die den Winter über grün bleiben. Rote Beeren von 6–10 mm, sehr sauer; meist mit Zucker gekocht."
+    tr: "Küçük, deri gibi, parlak yaprakları kış boyunca yeşil kalan alçak, her dem yeşil bir çalı. 6–10 mm kırmızı meyveler çok ekşi; genelde şekerle pişirilir."
+  where:
+    en: "Acidic ground in pine forest. On the sandstone tops of Saxon Switzerland it grows together with bilberries, for example on the Pfaffenstein."
+    de: "Saurer Boden im Kiefernwald. Auf den Sandsteingipfeln der Sächsischen Schweiz wächst sie zusammen mit Heidelbeeren, etwa am Pfaffenstein."
+    tr: "Çam ormanında asitli toprak. Sächsische Schweiz'ın kumtaşı tepelerinde yaban mersiniyle birlikte büyür, örneğin Pfaffenstein'da."
+  photos:
+    - file: "Vaccinium vitis-idaea.JPG"
+      caption:
+        en: "Berries, flowers and the leathery leaves"
+        de: "Beeren, Blüten und ledrige Blätter"
+        tr: "Meyveler, çiçekler ve deri gibi yapraklar"
+  sources:
+    - 'https://en.wikipedia.org/wiki/Vaccinium_vitis-idaea'
+    - 'https://de.wikipedia.org/wiki/Pfaffenstein'
+
+- id: wild-strawberries
+  name: { en: "Wild strawberries", de: "Walderdbeeren", tr: "Yaban çileği" }
+  latin: Fragaria vesca
+  taxon_id: 50298
+  wiki: https://en.wikipedia.org/wiki/Fragaria_vesca
+  window: { start: '06-01', end: '07-31' }
+  confidence: general
+  look:
+    en: "A small plant with leaves in threes and white five-petalled flowers. The fruits are small but taste much stronger than garden strawberries."
+    de: "Kleine Pflanze mit dreiteiligen Blättern und weißen Blüten mit fünf Blütenblättern. Die Früchte sind klein, schmecken aber viel kräftiger als Gartenerdbeeren."
+    tr: "Yaprakları üçlü, beş taç yapraklı beyaz çiçekleri olan küçük bir bitki. Meyveleri küçük ama tadı bahçe çileğinden çok daha yoğun."
+  where:
+    en: "Along trails and roadsides, on embankments, gravel paths, meadows, woodland edges and clearings."
+    de: "An Wegen und Straßenrändern, Böschungen, Schotterwegen, Wiesen, Waldrändern und Lichtungen."
+    tr: "Patika ve yol kenarları, şevler, çakıllı yollar, çayırlar, orman kenarları ve açıklıklar."
+  photos:
+    - file: "Fragaria vesca - metsmaasikas.jpg"
+      caption:
+        en: "Flowers and fruit on the same plant"
+        de: "Blüten und Früchte an derselben Pflanze"
+        tr: "Aynı bitkide çiçek ve meyve"
+  sources:
+    - 'general'
+    - 'https://en.wikipedia.org/wiki/Fragaria_vesca'
+
+- id: cherry-plums
+  name: { en: "Cherry plums", de: "Kirschpflaumen", tr: "Can eriği" }
+  latin: Prunus cerasifera
+  taxon_id: 55837
+  wiki: https://en.wikipedia.org/wiki/Prunus_cerasifera
+  window: { start: '07-01', end: '09-15' }
+  confidence: sourced
+  search_names: ["mundraub.org"]
+  look:
+    en: "A small tree with round fruits 2–3 cm across, yellow or red when ripe, from early July to mid-September."
+    de: "Kleiner Baum mit runden Früchten von 2–3 cm, reif gelb oder rot, von Anfang Juli bis Mitte September."
+    tr: "Temmuz başından eylül ortasına kadar olgunlaşan, 2–3 cm çapında, sarı ya da kırmızı yuvarlak meyveleri olan küçük bir ağaç."
+  where:
+    en: "Mostly planted: parks, streets, hedges and old gardens. mundraub.org lists public trees."
+    de: "Meist gepflanzt: Parks, Straßen, Hecken und alte Gärten. mundraub.org listet öffentliche Bäume."
+    tr: "Çoğunlukla dikilmiş: parklar, sokaklar, çitler ve eski bahçeler. mundraub.org herkese açık ağaçları listeliyor."
+  photos:
+    - file: "Prunus cerasifera branch fruits bgiu.jpg"
+      caption:
+        en: "Ripe cherry plums"
+        de: "Reife Kirschpflaumen"
+        tr: "Olgun can erikleri"
+  sources:
+    - 'https://en.wikipedia.org/wiki/Prunus_cerasifera'
+
+- id: sweet-chestnuts
+  name: { en: "Sweet chestnuts", de: "Esskastanien", tr: "Kestane" }
+  latin: Castanea sativa
+  taxon_id: 121763
+  wiki: https://en.wikipedia.org/wiki/Castanea_sativa
+  window: { start: '10-01', end: '10-31' }
+  confidence: sourced
+  lookalikes:
+    - name: { en: "Horse chestnut", de: "Rosskastanie", tr: "At kestanesi" }
+      latin: Aesculus hippocastanum
+      taxon_id: 84298
+      wiki: https://en.wikipedia.org/wiki/Aesculus_hippocastanum
+      toxicity: toxic
+      tell:
+        en: "A green capsule with a few short spikes holding one (rarely two or three) round, shiny seed, the conker. Raw seeds are toxic. Its leaves are split into fingers."
+        de: "Grüne Kapsel mit wenigen kurzen Stacheln und meist nur einem runden, glänzenden Samen. Die rohen Samen sind giftig. Die Blätter sind fingerförmig geteilt."
+        tr: "Az sayıda kısa dikeni olan yeşil bir kapsül; içinde genelde tek (nadiren iki-üç) yuvarlak, parlak tohum var. Çiğ tohumları zehirli. Yaprakları el gibi parmaklara bölünmüş."
+  search_names: ["mundraub.org"]
+  look:
+    en: "Very spiny cupules holding 3–7 brown nuts, which fall in October. Long, toothed leaves."
+    de: "Sehr stachelige Fruchtbecher mit 3–7 braunen Nüssen, die im Oktober fallen. Lange, gezähnte Blätter."
+    tr: "Ekimde dökülen 3–7 kahverengi meyve taşıyan çok dikenli kabuklar. Uzun, dişli yapraklar."
+  where:
+    en: "Planted trees in parks and old gardens; mundraub.org lists public ones."
+    de: "Gepflanzte Bäume in Parks und alten Gärten; mundraub.org listet öffentliche."
+    tr: "Parklarda ve eski bahçelerde dikilmiş ağaçlar; mundraub.org herkese açık olanları listeliyor."
+  photos:
+    - file: "Sweet Chestnut Fruit.jpg"
+      caption:
+        en: "Sweet chestnuts: dense, fine spines"
+        de: "Esskastanien: dichte, feine Stacheln"
+        tr: "Kestane: sık, ince dikenler"
+    - file: "Aesculus hippocastanum fruit.jpg"
+      caption:
+        en: "Not this: horse chestnut, few spikes, toxic"
+        de: "Nicht das: Rosskastanie, wenige Stacheln, giftig"
+        tr: "Bu değil: at kestanesi, az dikenli, zehirli"
+  sources:
+    - 'https://en.wikipedia.org/wiki/Castanea_sativa'
+    - 'https://en.wikipedia.org/wiki/Aesculus_hippocastanum'
+
+- id: hazelnuts
+  name: { en: "Hazelnuts", de: "Haselnüsse", tr: "Fındık" }
+  latin: Corylus avellana
+  taxon_id: 54491
+  wiki: https://en.wikipedia.org/wiki/Corylus_avellana
+  window: { start: '08-20', end: '10-15' }
+  confidence: general
+  look:
+    en: "A shrub with round, soft leaves. Nuts 15–20 mm in clusters of one to five, each in a short leafy husk covering about three quarters of it. Ripe when brown and loose in the husk."
+    de: "Strauch mit runden, weichen Blättern. Nüsse von 15–20 mm zu ein bis fünf, jede in einer kurzen, blättrigen Hülle, die etwa drei Viertel bedeckt. Reif, wenn sie braun sind und locker in der Hülle sitzen."
+    tr: "Yuvarlak, yumuşak yapraklı bir çalı. 15–20 mm fındıklar birden beşe kadar salkımlarda, her biri dörtte üçünü saran kısa, yapraksı bir kabuk içinde. Kahverengileşip kabukta gevşeyince olgun."
+  where:
+    en: "Common in woodland, along forest edges and in hedges."
+    de: "Häufig im Wald, an Waldrändern und in Hecken."
+    tr: "Ormanlarda, orman kenarlarında ve çitlerde yaygın."
+  photos:
+    - file: "(ms) Corylus avellana 11.jpg"
+      caption:
+        en: "Ripe hazelnuts in their husks"
+        de: "Reife Haselnüsse in der Hülle"
+        tr: "Kabuğunda olgun fındıklar"
+  sources:
+    - 'general'
+    - 'https://en.wikipedia.org/wiki/Corylus_avellana'
+
+- id: walnuts
+  name: { en: "Walnuts", de: "Walnüsse", tr: "Ceviz" }
+  latin: Juglans regia
+  taxon_id: 63935
+  wiki: https://en.wikipedia.org/wiki/Juglans_regia
+  window: { start: '09-10', end: '10-31' }
+  confidence: general
+  search_names: ["mundraub.org"]
+  look:
+    en: "A large tree. In autumn the whole fruit falls and the green husk breaks open around the wrinkled brown nut. The husk stains fingers brown for days, so take gloves."
+    de: "Großer Baum. Im Herbst fällt die ganze Frucht, die grüne Schale platzt um die runzelige braune Nuss auf. Die Schale färbt die Finger tagelang braun, also Handschuhe mitnehmen."
+    tr: "Büyük bir ağaç. Sonbaharda meyvenin tamamı düşer, yeşil kabuk buruşuk kahverengi cevizin çevresinde çatlar. Kabuk parmakları günlerce kahverengiye boyar, eldiven götür."
+  where:
+    en: "Mostly planted: parks, old gardens, roadsides and field edges. mundraub.org lists public trees."
+    de: "Meist gepflanzt: Parks, alte Gärten, Straßen- und Feldränder. mundraub.org listet öffentliche Bäume."
+    tr: "Çoğunlukla dikilmiş: parklar, eski bahçeler, yol ve tarla kenarları. mundraub.org herkese açık ağaçları listeliyor."
+  photos:
+    - file: "Plod oreha v zeleni lupini - Juglans regia - walnut.JPG"
+      caption:
+        en: "A walnut in its split green husk"
+        de: "Walnuss in der aufgeplatzten grünen Schale"
+        tr: "Çatlamış yeşil kabuğunda ceviz"
+  sources:
+    - 'general'
+    - 'https://en.wikipedia.org/wiki/Juglans_regia'
+
+- id: nettles
+  name: { en: "Young nettles", de: "Junge Brennnesseln", tr: "Taze ısırgan" }
+  latin: Urtica dioica
+  taxon_id: 51884
+  wiki: https://en.wikipedia.org/wiki/Urtica_dioica
+  window: { start: '03-15', end: '05-15' }
+  confidence: general
+  safety:
+    en: "Eat only cooked or soaked: that removes the sting. Cooked it tastes like spinach."
+    de: "Nur gekocht oder eingeweicht essen: das nimmt das Brennen. Gekocht schmeckt sie wie Spinat."
+    tr: "Yalnızca pişmiş ya da suda bekletilmiş ye: yakıcılığı böyle gider. Pişince ıspanak gibi tadı var."
+  look:
+    en: "Upright plant with pointed, toothed leaves in opposite pairs, stems and leaves covered in stinging hairs. Take the top few leaves of young plants, with gloves."
+    de: "Aufrechte Pflanze mit spitzen, gezähnten, gegenständigen Blättern; Stängel und Blätter mit Brennhaaren. Von jungen Pflanzen die obersten Blätter nehmen, mit Handschuhen."
+    tr: "Karşılıklı dizilmiş, sivri, dişli yaprakları olan dik bir bitki; gövde ve yaprakları yakıcı tüylerle kaplı. Genç bitkilerin uçtaki birkaç yaprağını eldivenle al."
+  where:
+    en: "Nutrient-rich ground near houses, along field edges, paths and rivers."
+    de: "Nährstoffreicher Boden nahe an Häusern, an Feldrändern, Wegen und Flüssen."
+    tr: "Evlerin yakınında, tarla kenarlarında, yol ve nehir boylarında besince zengin toprak."
+  photos:
+    - file: "Blühende Große Brennnessel.jpg"
+      caption:
+        en: "Nettles; pick before they flower like this"
+        de: "Brennnesseln; vor der Blüte wie hier pflücken"
+        tr: "Isırgan; böyle çiçeklenmeden önce topla"
+  sources:
+    - 'general'
+    - 'https://en.wikipedia.org/wiki/Urtica_dioica'
+
+- id: cornelian-cherries
+  name: { en: "Cornelian cherries", de: "Kornelkirschen", tr: "Kızılcık" }
+  latin: Cornus mas
+  taxon_id: 55858
+  wiki: https://en.wikipedia.org/wiki/Cornus_mas
+  window: { start: '08-01', end: '09-15' }
+  confidence: general
+  search_names: ["mundraub.org"]
+  look:
+    en: "Shrub or small tree with oblong red fruits about 2 cm long, like coffee berries. Eat them dark red and soft; unripe ones are very astringent."
+    de: "Strauch oder kleiner Baum mit länglichen roten Früchten von etwa 2 cm, ähnlich Kaffeekirschen. Dunkelrot und weich essen; unreife sind sehr herb."
+    tr: "Kahve meyvesine benzeyen, yaklaşık 2 cm uzunluğunda, uzunca kırmızı meyveleri olan çalı ya da küçük ağaç. Koyu kırmızı ve yumuşakken ye; hamları çok buruktur."
+  where:
+    en: "Mostly planted in parks and hedges; mundraub.org lists public ones."
+    de: "Meist in Parks und Hecken gepflanzt; mundraub.org listet öffentliche."
+    tr: "Çoğunlukla park ve çitlere dikilmiş; mundraub.org herkese açık olanları listeliyor."
+  photos:
+    - file: "CornusMas Fruits 01.jpg"
+      caption:
+        en: "Ripe cornelian cherries"
+        de: "Reife Kornelkirschen"
+        tr: "Olgun kızılcıklar"
+  sources:
+    - 'general'
+    - 'https://en.wikipedia.org/wiki/Cornus_mas'

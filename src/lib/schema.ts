@@ -47,6 +47,7 @@ export const photoPath = (file: string) =>
   file
     .replace(/\.[a-z]+$/i, '')
     .toLowerCase()
+    .replace(/ß/g, 'ss')
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-')

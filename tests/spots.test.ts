@@ -43,5 +43,8 @@ describe('photo file names', () => {
       'photos/sudtiroler-larchen-im-herbst.jpg',
     );
     expect(photoPath('DSC3853 Терен.jpg')).toBe('photos/dsc3853.jpg');
+    expect(photoPath('Blühende Große Brennnessel.jpg')).toBe(
+      'photos/bluhende-grosse-brennnessel.jpg',
+    );
   });
 });
