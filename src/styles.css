@@ -109,6 +109,9 @@ small,
   min-height: 100dvh;
 }
 main {
+  /* As a grid item with auto margins it would shrink to its content; the map has none. */
+  width: 100%;
+  min-width: 0;
   padding: var(--s5) var(--s4) calc(var(--tabs-h) + var(--s6) + env(safe-area-inset-bottom));
   max-width: 760px;
   margin: 0 auto;
@@ -116,6 +119,7 @@ main {
 main.full {
   padding: 0;
   max-width: none;
+  margin: 0;
 }
 
 .tabs {
@@ -564,6 +568,24 @@ input[type='checkbox'] {
   gap: var(--s3);
   align-items: baseline;
   justify-content: space-between;
+}
+.check-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s1);
+  flex-shrink: 0;
+}
+.checks li.check-edit {
+  display: block;
+  padding: var(--s3) 0;
+}
+.check-list li {
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.check-list a {
+  font-weight: 700;
 }
 .stars {
   display: inline-flex;

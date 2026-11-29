@@ -1,6 +1,6 @@
-import { eventName, formatDate, pick, t } from '../i18n';
+import { eventName, pick, t } from '../i18n';
 import { liveRecords, useAppState, type CheckData } from '../store/state';
-import { SeasonStrip, useLang, isChecked, eventWindowText } from '../ui/parts';
+import { CheckItem, SeasonStrip, useLang, isChecked, eventWindowText } from '../ui/parts';
 import { href } from '../ui/router';
 import { ForagingCard } from './EventView';
 import { CATEGORIES } from '../lib/schema';
@@ -242,20 +242,11 @@ export function Checks() {
       </a>
       <h1>{t(lang, 'more.checks')}</h1>
       {checks.length === 0 && <p class="muted">{t(lang, 'yearbook.empty')}</p>}
-      <ul class="list" style={{ marginTop: '16px' }}>
+      {checks.length > 0 && <p class="muted">{t(lang, 'checks.hint')}</p>}
+      <ul class="checks check-list">
         {checks.map((c) => {
           const { label, link } = targetLabel(c.data.target, lang);
-          return (
-            <li class="row">
-              <a href={link}>
-                <div class="row-title">
-                  <h3>{label}</h3>
-                  <span class="score">{formatDate(c.data.date, lang, true)}</span>
-                </div>
-                {c.data.note && <span class="where">{c.data.note}</span>}
-              </a>
-            </li>
-          );
+          return <CheckItem rec={c} key={c.id} title={<a href={link}>{label}</a>} />;
         })}
       </ul>
     </>

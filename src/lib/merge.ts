@@ -1,4 +1,4 @@
-export type RecordKind = 'checkin' | 'rating' | 'alert_answer' | 'route';
+export type RecordKind = 'checkin' | 'rating' | 'alert_answer' | 'route' | 'push';
 
 export interface SyncRecord<T = unknown> {
   id: string;

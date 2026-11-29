@@ -2,7 +2,14 @@ import { useEffect, useState } from 'preact/hooks';
 import { LANGS, type Lang } from '../lib/schema';
 import { SCORE_DEFAULTS, VAPID_PUBLIC_KEY } from '../lib/config';
 import { t, type Key } from '../i18n';
-import { DEFAULT_SETTINGS, updateSettings, useAppState } from '../store/state';
+import {
+  DEFAULT_SETTINGS,
+  deleteRecord,
+  liveRecords,
+  saveRecord,
+  updateSettings,
+  useAppState,
+} from '../store/state';
 import {
   exportBackup,
   forgetCreds,
@@ -141,15 +148,46 @@ function urlB64ToUint8Array(s: string): Uint8Array<ArrayBuffer> {
   return Uint8Array.from(raw, (c) => c.charCodeAt(0));
 }
 
+interface PushData {
+  device: string;
+  subscription: PushSubscriptionJSON;
+  since: string;
+}
+
+const deviceLabel = () => {
+  const ua = navigator.userAgent;
+  if (/iPhone/.test(ua)) return 'iPhone';
+  if (/iPad/.test(ua)) return 'iPad';
+  if (/Android/.test(ua)) return 'Android';
+  if (/Windows/.test(ua)) return 'Windows';
+  if (/Mac/.test(ua)) return 'Mac';
+  return 'Browser';
+};
+
+// Each device that turns notifications on keeps its push address as a record, so it syncs
+// (encrypted) to the other devices. The PC can then copy all of them into the
+// PUSH_SUBSCRIPTION secret without anything being typed on the phone.
 function Push() {
   const lang = useLang();
-  const [sub, setSub] = useState('');
+  const { deviceId } = useAppState();
   const [msg, setMsg] = useState('');
+  const [here, setHere] = useState(false);
   const supported = 'serviceWorker' in navigator && 'PushManager' in window;
-  const subscribe = async () => {
+  const id = `push_${deviceId}`;
+  const all = liveRecords<PushData>('push');
+
+  useEffect(() => {
+    if (!supported) return;
+    void navigator.serviceWorker.ready
+      .then((reg) => reg.pushManager.getSubscription())
+      .then((s) => setHere(!!s));
+  }, []);
+
+  const turnOn = async () => {
+    setMsg('');
     try {
       const perm = await Notification.requestPermission();
-      if (perm !== 'granted') throw new Error(perm);
+      if (perm !== 'granted') throw new Error(t(lang, 'push.denied'));
       const reg = await navigator.serviceWorker.ready;
       const s =
         (await reg.pushManager.getSubscription()) ??
@@ -157,11 +195,36 @@ function Push() {
           userVisibleOnly: true,
           applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC_KEY),
         }));
-      setSub(JSON.stringify(s));
+      await saveRecord<PushData>(
+        'push',
+        { device: deviceLabel(), subscription: s.toJSON(), since: new Date().toISOString() },
+        id,
+      );
+      setHere(true);
+      setMsg(t(lang, 'push.on'));
     } catch (e) {
       setMsg(e instanceof Error ? e.message : String(e));
     }
   };
+
+  const turnOff = async () => {
+    const reg = await navigator.serviceWorker.ready;
+    await (await reg.pushManager.getSubscription())?.unsubscribe();
+    await deleteRecord(id);
+    setHere(false);
+    setMsg(t(lang, 'push.off'));
+  };
+
+  const test = async () => {
+    const reg = await navigator.serviceWorker.ready;
+    await reg.showNotification(t(lang, 'app.name'), {
+      body: t(lang, 'push.testBody'),
+      icon: 'icons/icon-192.png',
+    });
+  };
+
+  const secret = JSON.stringify(all.map((r) => r.data.subscription));
+
   return (
     <section>
       <h2>{t(lang, 'settings.push')}</h2>
@@ -171,17 +234,42 @@ function Push() {
       ) : !VAPID_PUBLIC_KEY ? (
         <p>{t(lang, 'push.noKey')}</p>
       ) : (
-        <button class="btn" onClick={() => void subscribe()}>
-          {t(lang, 'push.subscribe')}
-        </button>
+        <div class="btn-row">
+          {here ? (
+            <>
+              <button class="btn" onClick={() => void test()}>
+                {t(lang, 'push.test')}
+              </button>
+              <button class="btn ghost" onClick={() => void turnOff()}>
+                {t(lang, 'push.turnOff')}
+              </button>
+            </>
+          ) : (
+            <button class="btn" onClick={() => void turnOn()}>
+              {t(lang, 'push.turnOn')}
+            </button>
+          )}
+        </div>
       )}
-      {sub && (
+      {all.length > 0 && (
         <>
-          <textarea readOnly value={sub} rows={5} style={{ marginTop: '12px' }} />
+          <ul class="checks">
+            {all.map((r) => (
+              <li>
+                <span>
+                  {r.data.device}
+                  {r.id === id && <small class="muted"> ({t(lang, 'push.thisDevice')})</small>}
+                </span>
+                <small class="muted">{r.data.since.slice(0, 10)}</small>
+              </li>
+            ))}
+          </ul>
+          <p class="muted">{t(lang, 'push.secretHint')}</p>
+          <textarea readOnly value={secret} rows={4} />
           <button
             class="btn ghost small"
             onClick={() =>
-              void navigator.clipboard.writeText(sub).then(() => setMsg(t(lang, 'push.copied')))
+              void navigator.clipboard.writeText(secret).then(() => setMsg(t(lang, 'push.copied')))
             }
           >
             {t(lang, 'push.copy')}
@@ -304,6 +392,14 @@ export function Settings() {
           />
           <small>{t(lang, 'settings.orsKeyHint')}</small>
         </label>
+      </section>
+
+      <section>
+        <h2>{t(lang, 'more.checks')}</h2>
+        <p class="muted">{t(lang, 'checks.hint')}</p>
+        <a class="btn ghost" href="#/checks">
+          {t(lang, 'checks.open', { n: liveRecords('checkin').length })}
+        </a>
       </section>
 
       <Sync />

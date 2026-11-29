@@ -114,6 +114,14 @@ async function loadTiles(bounds: [number, number, number, number]): Promise<numb
   return rows.flat();
 }
 
+// Keep the route clear of the route sheet: on the right on wide screens, at the bottom on phones.
+function routePadding(el: HTMLElement) {
+  const wide = matchMedia('(min-width: 900px)').matches;
+  return wide
+    ? { top: 70, bottom: 40, left: 40, right: 420 }
+    : { top: 70, bottom: Math.round(el.clientHeight * 0.58) + 20, left: 30, right: 30 };
+}
+
 const speciesKey = (latin: string) => latin.split(' ').slice(0, 2).join(' ').replace(/['"]/g, '');
 
 export function MapView({ initial }: { initial?: string }) {
@@ -413,22 +421,42 @@ export function MapView({ initial }: { initial?: string }) {
     return () => void m.off('moveend', update);
   }, [loaded, layers.cityTrees]);
 
-  // Taps: popups for everything, places and small things can go into the route.
+  // After adding a stop to a route that is already on the map, compute it again.
+  const hasResult = useRef(false);
+  hasResult.current = !!result;
+  const recompute = useRef(false);
+  const addStop = (id: string) => {
+    if (hasResult.current) recompute.current = true;
+    setPicked((cur) => (cur.includes(id) ? cur : [...cur, id]));
+  };
+  useEffect(() => {
+    if (!recompute.current) return;
+    recompute.current = false;
+    void compute();
+  }, [picked]);
+
+  // Taps: one popup for the top thing under the finger. Several layers can share a point
+  // (the Gamrig and its painting), so the order decides which one wins.
   useEffect(() => {
     const m = map.current;
     if (!m || !loaded) return;
     const ids = ['places', 'children', 'paintings', 'monuments', 'trees'];
-    const onClick = (
-      e: maplibregl.MapMouseEvent & { features?: maplibregl.MapGeoJSONFeature[] },
-    ) => {
-      const f = e.features?.[0];
-      if (!f) return;
+    const onClick = (e: maplibregl.MapMouseEvent) => {
+      const r = 6;
+      const box: [maplibregl.PointLike, maplibregl.PointLike] = [
+        [e.point.x - r, e.point.y - r],
+        [e.point.x + r, e.point.y + r],
+      ];
+      const hits = m.queryRenderedFeatures(box, { layers: ids.filter((id) => m.getLayer(id)) });
+      if (!hits.length) return;
+      const f = hits.sort((a, b) => ids.indexOf(a.layer.id) - ids.indexOf(b.layer.id))[0];
       const p = f.properties as { id?: string; name: string; place?: string };
       const div = document.createElement('div');
       const b = document.createElement('b');
       b.textContent = p.name;
       div.append(b);
-      const stop = p.id ? stops.get(p.id) : undefined;
+      // A painting stands for the place it shows.
+      const stop = stops.get(p.id ?? '') ?? (p.place ? stops.get(p.place) : undefined);
       if (stop) {
         const link = document.createElement('a');
         link.href = href('place', stop.parent?.id ?? stop.id);
@@ -437,32 +465,25 @@ export function MapView({ initial }: { initial?: string }) {
         add.className = 'btn small';
         add.style.marginTop = '8px';
         add.style.display = 'block';
-        add.textContent = `${t(lang, 'route.add')}: ${t(lang, 'route.title')}`;
+        add.textContent = `${t(lang, 'route.add')}: ${stop.name}`;
         add.onclick = () => {
-          setPicked((cur) => (cur.includes(stop.id) ? cur : [...cur, stop.id]));
+          addStop(stop.id);
           setSheet('route');
           pop.remove();
         };
         div.append(link, add);
-      } else if (p.place) {
-        const link = document.createElement('a');
-        link.href = href('place', p.place);
-        link.textContent = ` ${t(lang, 'common.open')}`;
-        div.append(link);
       }
       const pop = new maplibregl.Popup({ closeButton: true })
         .setLngLat(e.lngLat)
         .setDOMContent(div)
         .addTo(m);
     };
+    m.on('click', onClick);
     for (const id of ids) {
-      m.on('click', id, onClick);
       m.on('mouseenter', id, () => (m.getCanvas().style.cursor = 'pointer'));
       m.on('mouseleave', id, () => (m.getCanvas().style.cursor = ''));
     }
-    return () => {
-      for (const id of ids) m.off('click', id, onClick);
-    };
+    return () => void m.off('click', onClick);
   }, [loaded, stops, lang]);
 
   // Candidate start/end stops: the public transport stops of the picked places.
@@ -503,7 +524,7 @@ export function MapView({ initial }: { initial?: string }) {
             [Math.min(...lons), Math.min(...lats)],
             [Math.max(...lons), Math.max(...lats)],
           ],
-          { padding: 60 },
+          { padding: routePadding(m.getContainer()) },
         );
       }
     } catch (e) {
@@ -523,6 +544,23 @@ export function MapView({ initial }: { initial?: string }) {
     : [];
 
   const routeName = pickedStops.map((s) => s.name).join(' + ');
+
+  // Everything that can be added, nearest to the first pick first.
+  const addable = useMemo(() => {
+    const from = pickedStops[0]?.coords;
+    const km = (s: Stop) =>
+      from
+        ? Math.hypot(
+            (s.coords[0] - from[0]) * 111.32,
+            (s.coords[1] - from[1]) * 111.32 * Math.cos((from[0] * Math.PI) / 180),
+          )
+        : 0;
+    return [...stops.values()]
+      .filter((s) => !picked.includes(s.id))
+      .map((s) => ({ s, km: km(s) }))
+      .sort((a, b) => a.km - b.km || a.s.name.localeCompare(b.s.name, lang))
+      .slice(0, from ? 30 : undefined);
+  }, [stops, picked, lang]);
 
   const downloadGPX = () => {
     if (!result) return;
@@ -695,6 +733,28 @@ export function MapView({ initial }: { initial?: string }) {
             </ul>
           )}
           {placesOfPicked.length > 2 && <p class="muted">{t(lang, 'route.max')}</p>}
+          <label class="field">
+            {t(lang, 'route.addStop')}
+            <select
+              value=""
+              onChange={(e) => {
+                const id = e.currentTarget.value;
+                e.currentTarget.value = '';
+                if (id) addStop(id);
+              }}
+            >
+              <option value="">{t(lang, 'route.addStopHint')}</option>
+              {addable.map(({ s, km }) => (
+                <option value={s.id}>
+                  {s.name}
+                  {s.parent ? ` (${pick(s.parent.name, lang)})` : ''}
+                  {pickedStops.length
+                    ? `, ${km.toLocaleString(lang, { maximumFractionDigits: 1 })} km`
+                    : ''}
+                </option>
+              ))}
+            </select>
+          </label>
           {transit.length > 0 && (
             <>
               <label class="field">
@@ -783,14 +843,7 @@ export function MapView({ initial }: { initial?: string }) {
                     {nearby.map((s) => (
                       <li>
                         <span>{s.name}</span>
-                        <button
-                          class="btn small"
-                          onClick={() => {
-                            const next = [...picked, s.id];
-                            setPicked(next);
-                            void compute(next);
-                          }}
-                        >
+                        <button class="btn small" onClick={() => addStop(s.id)}>
                           {t(lang, 'route.add')}
                         </button>
                       </li>

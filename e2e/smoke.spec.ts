@@ -52,6 +52,35 @@ test('yearbook renders for a range', async ({ page }) => {
   await expect(page.locator('svg.walked')).toBeVisible();
 });
 
+test('a check can get a new date and be taken back', async ({ page }) => {
+  await page.goto('#/place/pfaffenstein');
+  const tower = page.locator('.children li', { hasText: 'Lookout tower' });
+  await tower.getByRole('button', { name: 'Check' }).click();
+  await tower.getByRole('button', { name: 'Change' }).click();
+  await tower.locator('input[type=date]').fill('2026-12-31');
+  await tower.getByRole('button', { name: 'Save' }).click();
+
+  await page.goto('#/checks');
+  await expect(page.getByText('Lookout tower (Pfaffenstein)')).toBeVisible();
+  await expect(page.locator('.check-list')).toContainText('2026');
+  await page.getByRole('button', { name: /^Undo/ }).click();
+  await expect(page.getByText('Lookout tower (Pfaffenstein)')).toHaveCount(0);
+});
+
+test('the map fills a wide screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await page.goto('#/map');
+  const box = (await page.locator('.map-wrap').boundingBox())!;
+  expect(box.width).toBeGreaterThan(1300);
+});
+
+test('Gamrig can be added to the Bastei route', async ({ page }) => {
+  await page.goto('#/map/route/bastei');
+  await page.getByLabel('Add a stop').selectOption('gamrig');
+  await expect(page.locator('.sheet .checks')).toContainText('Gamrig');
+  await expect(page.getByRole('button', { name: 'Get route' })).toBeEnabled();
+});
+
 // Talks to the live BRouter server, so it is only run by hand (npm run e2e), not in CI.
 test('Bastei and Schwedenlöcher give a time and a GPX', async ({ page }) => {
   await page.goto('#/map/route/bastei,schwedenloecher');

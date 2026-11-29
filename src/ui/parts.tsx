@@ -98,11 +98,14 @@ export function FactorChips({
   lastChance,
   daysLeft,
   detail,
+  anywhere = false,
 }: {
   factors: Factor[];
   lastChance: boolean;
   daysLeft?: number;
   detail: Partial<Record<Factor['key'], string>>;
+  // No place attached: only the season counts, the other factors have nothing to measure.
+  anywhere?: boolean;
 }) {
   const lang = useLang();
   return (
@@ -116,7 +119,7 @@ export function FactorChips({
         </span>
       )}
       {factors.map((f) =>
-        f.key === 'window' && f.value === 0 ? null : (
+        (f.key === 'window' && f.value === 0) || (anywhere && f.key !== 'window') ? null : (
           <span class="chip" title={f.value === null ? '' : `${Math.round(f.value * 100)}%`}>
             {t(lang, `factor.${f.key}` as Key)}
             {f.value === null ? (
@@ -128,6 +131,7 @@ export function FactorChips({
           </span>
         ),
       )}
+      {anywhere && <span class="chip">{t(lang, 'factor.anywhere')}</span>}
     </div>
   );
 }
@@ -208,24 +212,7 @@ export function CheckBlock({ target, label }: { target: string; label?: string }
       {checks.length > 0 && (
         <ul class="checks">
           {checks.map((c) => (
-            <li>
-              <span>
-                <span class="done-mark">✓ </span>
-                {t(lang, 'check.checked', { date: formatDate(c.data.date, lang, true) })}
-                {c.data.note && (
-                  <span class="muted" style={{ display: 'block' }}>
-                    {c.data.note}
-                  </span>
-                )}
-              </span>
-              <button
-                class="btn ghost small"
-                onClick={() => void deleteRecord(c.id)}
-                aria-label={`${t(lang, 'check.delete')} ${c.data.date}`}
-              >
-                {t(lang, 'check.delete')}
-              </button>
-            </li>
+            <CheckItem rec={c} key={c.id} />
           ))}
         </ul>
       )}
@@ -262,6 +249,94 @@ export function CheckBlock({ target, label }: { target: string; label?: string }
         </button>
       )}
     </div>
+  );
+}
+
+type CheckRec = ReturnType<typeof checksFor>[number];
+
+// One check with its date and note, which can be changed or taken back.
+export function CheckItem({ rec, title }: { rec: CheckRec; title?: ComponentChildren }) {
+  const lang = useLang();
+  const [editing, setEditing] = useState(false);
+  const [date, setDate] = useState(rec.data.date);
+  const [note, setNote] = useState(rec.data.note);
+
+  const save = async () => {
+    await saveRecord<CheckData>(
+      'checkin',
+      { ...rec.data, date, note: note.trim().slice(0, MAX_NOTE) },
+      rec.id,
+    );
+    setEditing(false);
+  };
+
+  if (editing)
+    return (
+      <li class="check-edit">
+        {title && <div>{title}</div>}
+        <label class="field">
+          {t(lang, 'check.date')}
+          <input type="date" value={date} onInput={(e) => setDate(e.currentTarget.value)} />
+        </label>
+        <label class="field">
+          {t(lang, 'check.note')}
+          <textarea
+            maxLength={MAX_NOTE}
+            value={note}
+            onInput={(e) => setNote(e.currentTarget.value)}
+          />
+        </label>
+        <div class="btn-row">
+          <button class="btn small" disabled={!date} onClick={() => void save()}>
+            {t(lang, 'check.save')}
+          </button>
+          <button
+            class="btn ghost small"
+            onClick={() => {
+              setDate(rec.data.date);
+              setNote(rec.data.note);
+              setEditing(false);
+            }}
+          >
+            {t(lang, 'check.cancel')}
+          </button>
+        </div>
+      </li>
+    );
+
+  return (
+    <li>
+      <span>
+        {title ?? (
+          <>
+            <span class="done-mark">✓ </span>
+            {t(lang, 'check.checked', { date: formatDate(rec.data.date, lang, true) })}
+          </>
+        )}
+        {title && (
+          <span class="muted" style={{ display: 'block' }}>
+            {formatDate(rec.data.date, lang, true)}
+          </span>
+        )}
+        {rec.data.note && (
+          <span class="muted" style={{ display: 'block' }}>
+            {rec.data.note}
+          </span>
+        )}
+      </span>
+      <span class="check-actions">
+        <button class="btn ghost small" onClick={() => setEditing(true)}>
+          {t(lang, 'check.edit')}
+        </button>
+        <button
+          class="btn ghost small"
+          onClick={() => void deleteRecord(rec.id)}
+          aria-label={`${t(lang, 'check.undo')} ${rec.data.date}`}
+        >
+          {t(lang, 'check.undo')}
+        </button>
+      </span>
+    </li>
   );
 }
 

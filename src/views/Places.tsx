@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { activeRange } from '../lib/season';
 import { eventName, pick, t } from '../i18n';
 import { beautyOverrides, saveRecord, useAppState, checksFor } from '../store/state';
-import { CheckBlock, Sources, WarningLinks, useLang, isChecked } from '../ui/parts';
+import { CheckBlock, CheckItem, Sources, WarningLinks, useLang, isChecked } from '../ui/parts';
 import { href, go } from '../ui/router';
 import { todayISO } from '../ui/time';
 import type { Place } from '../lib/schema';
@@ -232,7 +232,14 @@ function CheckInline({ target }: { target: string }) {
   const lang = useLang();
   useAppState();
   const done = checksFor(target);
-  if (done.length) return <small class="muted">{done[0].data.date}</small>;
+  if (done.length)
+    return (
+      <ul class="checks">
+        {done.map((c) => (
+          <CheckItem rec={c} key={c.id} />
+        ))}
+      </ul>
+    );
   return (
     <button
       class="btn ghost small"

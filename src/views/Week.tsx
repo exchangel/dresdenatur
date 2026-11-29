@@ -78,6 +78,7 @@ function RowView({
           factors={row.factors}
           lastChance={row.lastChance}
           daysLeft={daysLeft}
+          anywhere={!p}
           detail={{
             weather: p ? weatherDetail(weather[p.id]?.[date], lang) : undefined,
             beauty: p ? `${Math.round(row.factors[3].value! * 4 + 1)}/5` : undefined,
