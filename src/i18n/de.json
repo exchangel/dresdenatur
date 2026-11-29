@@ -5,7 +5,6 @@
   "nav.places": "Orte",
   "nav.trees": "Bäume",
   "nav.more": "Mehr",
-
   "week.this": "Diese Woche",
   "week.next": "Nächste Woche",
   "week.empty": "An diesem Tag ist nichts in Saison. Die Orte sind nach deiner eigenen Bewertung sortiert.",
@@ -15,7 +14,6 @@
   "week.score": "Punkte {n}",
   "week.loadingWeather": "Wettervorhersage wird geladen…",
   "week.weatherFailed": "Gerade keine Vorhersage. Das Wetter zählt neutral.",
-
   "factor.window": "Saison",
   "factor.nature": "Natur",
   "factor.weather": "Wetter",
@@ -26,7 +24,6 @@
   "factor.events": "{n} los hier",
   "factor.dry": "trocken",
   "factor.rain": "{n} mm",
-
   "cat.animal": "Tier",
   "cat.plant": "Pflanze",
   "cat.tree": "Baum",
@@ -34,12 +31,10 @@
   "cat.culture_nature": "Kultur und Natur",
   "cat.boat": "Schiff",
   "cat.landscape": "Landschaft",
-
   "conf.sourced": "Termin aus einer Quelle",
   "conf.general": "Allgemeine Saison",
   "conf.date_unknown": "Termin noch nicht bekannt",
   "conf.calibrated": "Zeitraum mit iNaturalist abgeglichen",
-
   "event.when": "Wann",
   "event.where": "Wo",
   "event.notes": "Hinweise",
@@ -51,7 +46,6 @@
   "event.inat": "iNaturalist",
   "event.seenNearby": "In den letzten 7 Tagen in der Nähe gesehen: {n}",
   "event.notFound": "Diesen Eintrag gibt es nicht.",
-
   "weekday.1": "Mo",
   "weekday.2": "Di",
   "weekday.3": "Mi",
@@ -59,7 +53,6 @@
   "weekday.5": "Fr",
   "weekday.6": "Sa",
   "weekday.7": "So",
-
   "check.add": "Abhaken",
   "check.again": "Nochmal abhaken",
   "check.date": "Datum",
@@ -70,11 +63,9 @@
   "check.delete": "Löschen",
   "check.checked": "Abgehakt am {date}",
   "check.count": "noch {n} Zeichen",
-
   "region.saxon_switzerland": "Sächsische Schweiz",
   "region.near_dresden": "Rund um Dresden",
   "region.bohemian_switzerland": "Böhmische Schweiz",
-
   "place.history": "Geschichte",
   "place.facts": "Wissenswert",
   "place.children": "Kleine Dinge, die sich lohnen",
@@ -89,9 +80,7 @@
   "place.paintings": "Hier gemalt",
   "place.planRoute": "Route planen",
   "place.none": "Keine passenden Orte.",
-
   "warnings.title": "Vor dem Losgehen",
-
   "map.layers": "Ebenen",
   "layer.places": "Orte",
   "layer.children": "Kleine Dinge",
@@ -108,7 +97,6 @@
   "map.treesNearTitle": "{n} Stadtbäume im Umkreis von {m} m",
   "map.treesNearNone": "Keine Stadtbäume im Umkreis von {m} m. Die Daten gibt es nur für Dresden.",
   "map.zoomForTrees": "Hineinzoomen, um Stadtbäume zu sehen.",
-
   "route.title": "Route",
   "route.pick": "Orte auf der Karte antippen oder auf einer Ortskarte Route planen wählen.",
   "route.start": "Start",
@@ -132,7 +120,6 @@
   "route.place": "Ort",
   "route.max": "Bis zu zwei Orte wählen, dazu kleine Dinge darin.",
   "route.saved": "Gespeicherte Routen",
-
   "trees.intro": "Zwei Regeln für den Anfang.",
   "trees.rule1": "Auf die Anordnung achten. Nur wenige große heimische Bäume haben gegenständige Knospen und Blätter: Ahorn, Esche und Rosskastanie.",
   "trees.rule2": "Im Winter auf Knospen und Rinde schauen.",
@@ -149,7 +136,6 @@
   "icon.bark": "Rinde",
   "icon.fruit": "Frucht",
   "icon.bud": "Winterknospe",
-
   "foraging.title": "Sammeln",
   "foraging.lookalikes": "Giftige Doppelgänger",
   "foraging.safety": "Sicherheit",
@@ -162,7 +148,6 @@
   "toxicity.deadly": "tödlich",
   "toxicity.toxic": "giftig",
   "toxicity.harmful": "schädlich",
-
   "more.title": "Mehr",
   "more.yearbook": "Jahrbuch",
   "more.settings": "Einstellungen",
@@ -172,15 +157,12 @@
   "more.zoos": "Zoos",
   "more.events": "Alle Ereignisse",
   "more.checks": "Meine Haken",
-
   "wanderer.intro": "Friedrich hat vier echte Orte in einem Bild vereint. Hake alle vier ab.",
   "wanderer.progress": "{n} von 4 Orten",
   "wanderer.complete": "Satz vollständig.",
-
   "zoos.recurring": "Jede Woche",
   "zoos.seasonal": "Saisonal",
   "zoos.events": "Veranstaltungsseite",
-
   "alerts.seen": "Gesehen",
   "alerts.notSeen": "Nicht gesehen",
   "alerts.answered": "Antwort: {a}",
@@ -191,7 +173,6 @@
   "alert.firefly_night": "Glühwürmchennacht",
   "level.possible": "möglich",
   "level.likely": "wahrscheinlich",
-
   "yearbook.title": "Jahrbuch",
   "yearbook.from": "Von",
   "yearbook.to": "Bis",
@@ -205,7 +186,6 @@
   "yearbook.map": "Wo ich gelaufen bin",
   "yearbook.empty": "In diesem Zeitraum ist nichts abgehakt.",
   "yearbook.countLine": "{events} Ereignisse, {hikes} Wanderungen, {km} km, {places} Orte, {trees} Bäume",
-
   "settings.language": "Sprache",
   "settings.weights": "Gewichtung",
   "settings.weightsHint": "Wie stark jeder Faktor zählt. Wird auf diesem Gerät gespeichert.",
@@ -244,7 +224,6 @@
   "storage.persisted": "Der Browser behält die Daten auf diesem Gerät.",
   "storage.notPersisted": "Der Browser kann bei Speichermangel Daten löschen. Backup behalten.",
   "settings.device": "Geräte-ID",
-
   "sources.title": "Quellen und Lizenzen",
   "sources.intro": "Woher Daten und Bilder kommen.",
   "sources.osm": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL).",
@@ -255,7 +234,6 @@
   "sources.ors": "Routen von openrouteservice oder BRouter, auf Basis von OpenStreetMap.",
   "sources.paintings": "Gemälde",
   "sources.wikidata": "Artnamen mit Wikidata abgeglichen; Links führen zur englischen Wikipedia.",
-
   "common.close": "Schließen",
   "common.back": "Zurück",
   "common.open": "Öffnen",
@@ -264,7 +242,6 @@
   "common.duration": "{h} h {m} min",
   "common.offline": "Offline. Es wird gezeigt, was auf diesem Gerät gespeichert ist.",
   "common.loading": "Lädt…",
-
   "digest.subject": "Nächste Woche: {from} bis {to}",
   "digest.events": "Beginnt oder endet",
   "digest.starts": "beginnt",
@@ -275,5 +252,8 @@
   "digest.checkDate": "Termin prüfen",
   "digest.weather": "Chancen nach Wetter",
   "digest.empty": "Nächste Woche beginnt oder endet nichts Neues.",
-  "digest.open": "App öffnen"
+  "digest.open": "App öffnen",
+  "factor.lastDay": "letzter Tag",
+  "factor.dayLeft": "noch 1 Tag",
+  "week.range": "{from} – {to}"
 }

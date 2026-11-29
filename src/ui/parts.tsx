@@ -1,0 +1,281 @@
+import { useState } from 'preact/hooks';
+import type { ComponentChildren } from 'preact';
+import type { Event, Lang, Window } from '../lib/schema';
+import { occurrenceStartingIn, yearFraction } from '../lib/season';
+import type { Factor } from '../lib/score';
+import { formatDate, t, type Key } from '../i18n';
+import {
+  checksFor,
+  deleteRecord,
+  getState,
+  saveRecord,
+  useAppState,
+  type CheckData,
+} from '../store/state';
+import { todayISO } from './time';
+
+export function useLang(): Lang {
+  return useAppState().settings.lang;
+}
+
+export function T({ k, v }: { k: Key; v?: Record<string, string | number> }) {
+  return <>{t(useLang(), k, v)}</>;
+}
+
+// Season strip: the window as a green band across the twelve months, today as a line.
+export function SeasonStrip({
+  window: w,
+  fixed,
+  big,
+  unknown,
+}: {
+  window: Window;
+  fixed?: string[];
+  big?: boolean;
+  unknown?: boolean;
+}) {
+  const lang = useLang();
+  const today = todayISO();
+  const year = Number(today.slice(0, 4));
+  const bands: { left: number; width: number }[] = [];
+  const add = (a: number, b: number) =>
+    bands.push({ left: a * 100, width: Math.max(0.6, (b - a) * 100) });
+  if (fixed?.length) {
+    const sorted = [...fixed].sort();
+    add(yearFraction(sorted[0]), yearFraction(sorted[sorted.length - 1]) + 1 / 365);
+  } else {
+    const r = occurrenceStartingIn(w, year);
+    const a = yearFraction(r.start);
+    const b = yearFraction(r.end) + 1 / 365;
+    if (r.end.slice(0, 4) !== r.start.slice(0, 4)) {
+      add(a, 1);
+      add(0, b);
+    } else add(a, b);
+  }
+  const strip = (
+    <div class="strip" aria-hidden="true">
+      {bands.map((b) => (
+        <span
+          class={`win${unknown ? ' unknown' : ''}`}
+          style={{ left: `${b.left}%`, width: `${b.width}%` }}
+        />
+      ))}
+      <span class="now" style={{ left: `${yearFraction(today) * 100}%` }} />
+    </div>
+  );
+  if (!big) return strip;
+  const months = Array.from({ length: 12 }, (_, i) =>
+    new Date(Date.UTC(2027, i, 1)).toLocaleDateString(lang === 'tr' ? 'tr-TR' : lang, {
+      month: 'narrow',
+      timeZone: 'UTC',
+    }),
+  );
+  return (
+    <div class="strip-big">
+      {strip}
+      <div class="months" aria-hidden="true">
+        {months.map((m) => (
+          <span>{m}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Meter({ value }: { value: number }) {
+  const on = Math.round(Math.max(0, Math.min(1, value)) * 4);
+  return (
+    <span class="meter" aria-hidden="true">
+      {[0, 1, 2, 3].map((i) => (
+        <i class={i < on ? 'on' : ''} />
+      ))}
+    </span>
+  );
+}
+
+export function FactorChips({
+  factors,
+  lastChance,
+  daysLeft,
+  detail,
+}: {
+  factors: Factor[];
+  lastChance: boolean;
+  daysLeft?: number;
+  detail: Partial<Record<Factor['key'], string>>;
+}) {
+  const lang = useLang();
+  return (
+    <div class="chips">
+      {lastChance && (
+        <span class="chip strong">
+          {t(lang, 'factor.lastChance')}
+          {daysLeft !== undefined && daysLeft >= 0
+            ? `, ${daysLeft === 0 ? t(lang, 'factor.lastDay') : daysLeft === 1 ? t(lang, 'factor.dayLeft') : t(lang, 'factor.daysLeft', { n: daysLeft })}`
+            : ''}
+        </span>
+      )}
+      {factors.map((f) =>
+        f.key === 'window' && f.value === 0 ? null : (
+          <span class="chip" title={f.value === null ? '' : `${Math.round(f.value * 100)}%`}>
+            {t(lang, `factor.${f.key}` as Key)}
+            {f.value === null ? (
+              <span>{f.key === 'weather' ? t(lang, 'factor.noForecast') : '–'}</span>
+            ) : (
+              <Meter value={f.value} />
+            )}
+            {detail[f.key] && <span>{detail[f.key]}</span>}
+          </span>
+        ),
+      )}
+    </div>
+  );
+}
+
+export function Section({ title, children }: { title: string; children: ComponentChildren }) {
+  return (
+    <section>
+      <h2>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+export function Sources({ list }: { list: string[] }) {
+  const lang = useLang();
+  const urls = list.filter((s) => s !== 'general');
+  return (
+    <details class="sources">
+      <summary>{t(lang, 'event.sources')}</summary>
+      <ul>
+        {list.includes('general') && <li>{t(lang, 'conf.general')}</li>}
+        {urls.map((u) => (
+          <li>
+            <a href={u} target="_blank" rel="noopener noreferrer">
+              {u.replace(/^https?:\/\/(www\.)?/, '')}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+export function WarningLinks({ ids }: { ids: string[] }) {
+  const lang = useLang();
+  const { bundle } = useAppState();
+  const items = ids.map((id) => bundle!.warnings.find((w) => w.id === id)).filter(Boolean);
+  if (!items.length) return null;
+  return (
+    <aside class="warnings">
+      <h2>{t(lang, 'warnings.title')}</h2>
+      <ul>
+        {items.map((w) =>
+          w!.url ? (
+            <li>
+              <a href={w!.url} target="_blank" rel="noopener noreferrer">
+                {w!.label[lang]}
+              </a>
+            </li>
+          ) : (
+            <li>{w!.label[lang]}</li>
+          ),
+        )}
+      </ul>
+    </aside>
+  );
+}
+
+const MAX_NOTE = 500;
+
+// Check-ins: a date and an optional short note. Several per target are fine (places get revisited).
+export function CheckBlock({ target, label }: { target: string; label?: string }) {
+  const lang = useLang();
+  useAppState();
+  const checks = checksFor(target);
+  const [open, setOpen] = useState(false);
+  const [date, setDate] = useState(todayISO());
+  const [note, setNote] = useState('');
+
+  const save = async () => {
+    await saveRecord<CheckData>('checkin', { target, date, note: note.trim().slice(0, MAX_NOTE) });
+    setOpen(false);
+    setNote('');
+  };
+
+  return (
+    <div>
+      {checks.length > 0 && (
+        <ul class="checks">
+          {checks.map((c) => (
+            <li>
+              <span>
+                <span class="done-mark">✓ </span>
+                {t(lang, 'check.checked', { date: formatDate(c.data.date, lang, true) })}
+                {c.data.note && (
+                  <span class="muted" style={{ display: 'block' }}>
+                    {c.data.note}
+                  </span>
+                )}
+              </span>
+              <button
+                class="btn ghost small"
+                onClick={() => void deleteRecord(c.id)}
+                aria-label={`${t(lang, 'check.delete')} ${c.data.date}`}
+              >
+                {t(lang, 'check.delete')}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {open ? (
+        <div class="check-form">
+          <label class="field">
+            {t(lang, 'check.date')}
+            <input type="date" value={date} onInput={(e) => setDate(e.currentTarget.value)} />
+          </label>
+          <label class="field">
+            {t(lang, 'check.note')}
+            <textarea
+              maxLength={MAX_NOTE}
+              placeholder={t(lang, 'check.notePlaceholder')}
+              value={note}
+              onInput={(e) => setNote(e.currentTarget.value)}
+            />
+            <small>{t(lang, 'check.count', { n: MAX_NOTE - note.length })}</small>
+          </label>
+          <div class="btn-row">
+            <button class="btn" onClick={() => void save()} disabled={!date}>
+              {t(lang, 'check.save')}
+            </button>
+            <button class="btn ghost" onClick={() => setOpen(false)}>
+              {t(lang, 'check.cancel')}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button class="btn" onClick={() => setOpen(true)}>
+          {label ?? (checks.length ? t(lang, 'check.again') : t(lang, 'check.add'))}
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function isChecked(target: string): boolean {
+  getState();
+  return checksFor(target).length > 0;
+}
+
+export function eventWindowText(e: Event, lang: Lang): string {
+  if (e.fixed_dates.length) {
+    const s = [...e.fixed_dates].sort();
+    return s.length === 1
+      ? formatDate(s[0], lang, true)
+      : `${formatDate(s[0], lang)} – ${formatDate(s[s.length - 1], lang, true)}`;
+  }
+  const r = occurrenceStartingIn(e.window, 2027);
+  if (r.start.slice(5) === '01-01' && r.end.slice(5) === '12-31') return '';
+  return `${formatDate(r.start, lang)} – ${formatDate(r.end, lang)}`;
+}

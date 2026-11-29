@@ -1,5 +1,5 @@
 import type { Bundle, Event, Place } from './schema';
-import { activeRange, windowScore, type WindowParams } from './season';
+import { activeRange, isAllYear, windowScore, type WindowParams } from './season';
 import { SCORE_DEFAULTS } from './config';
 
 export interface Weights {
@@ -78,6 +78,7 @@ export function rank(input: ScoreInput): Row[] {
   for (const e of active) {
     if (input.hidden?.has(e.id)) continue;
     const ws = windowScore(activeRange(e, date), date, wp);
+    if (isAllYear(e.window) && !e.fixed_dates.length) ws.value = SCORE_DEFAULTS.allYearWindow;
     // An event at several places is listed once, at the place that scores best.
     const candidates = e.place_ids.map((id) => placeById.get(id)).filter(Boolean) as Place[];
     let best: Row | null = null;

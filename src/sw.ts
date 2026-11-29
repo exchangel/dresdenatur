@@ -1,0 +1,70 @@
+/// <reference lib="webworker" />
+import { precacheAndRoute, cleanupOutdatedCaches } from 'workbox-precaching';
+import { registerRoute } from 'workbox-routing';
+import { CacheFirst, NetworkFirst, StaleWhileRevalidate } from 'workbox-strategies';
+import { ExpirationPlugin } from 'workbox-expiration';
+import { clientsClaim } from 'workbox-core';
+
+declare const self: ServiceWorkerGlobalScope;
+
+self.skipWaiting();
+clientsClaim();
+cleanupOutdatedCaches();
+precacheAndRoute(self.__WB_MANIFEST);
+
+// Map tiles, glyphs and sprites: whatever was viewed once stays available offline.
+registerRoute(
+  ({ url }) => url.origin === 'https://tiles.openfreemap.org',
+  new CacheFirst({
+    cacheName: 'map-tiles',
+    plugins: [new ExpirationPlugin({ maxEntries: 6000, maxAgeSeconds: 60 * 24 * 3600 })],
+  }),
+);
+
+// City tree tiles change once a month.
+registerRoute(
+  ({ url }) => url.pathname.includes('/build-data/trees/'),
+  new StaleWhileRevalidate({ cacheName: 'city-trees' }),
+);
+
+registerRoute(
+  ({ url }) => url.origin === 'https://api.open-meteo.com',
+  new NetworkFirst({
+    cacheName: 'weather',
+    networkTimeoutSeconds: 6,
+    plugins: [new ExpirationPlugin({ maxEntries: 20, maxAgeSeconds: 2 * 24 * 3600 })],
+  }),
+);
+
+// Web Push fallback for when ntfy does not deliver on the phone.
+self.addEventListener('push', (event) => {
+  const data = (() => {
+    try {
+      return event.data?.json() ?? {};
+    } catch {
+      return { title: event.data?.text() };
+    }
+  })() as { title?: string; body?: string; url?: string };
+  event.waitUntil(
+    self.registration.showNotification(data.title ?? 'Natur', {
+      body: data.body,
+      icon: 'icons/icon-192.png',
+      data: { url: data.url ?? './' },
+    }),
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = new URL(event.notification.data?.url ?? './', self.registration.scope).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window' }).then((list) => {
+      const open = list.find((c) => c.url.startsWith(self.registration.scope));
+      if (open) {
+        void open.navigate(url);
+        return open.focus();
+      }
+      return self.clients.openWindow(url);
+    }),
+  );
+});

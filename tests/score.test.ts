@@ -88,6 +88,23 @@ describe('ranking', () => {
     expect(rows[0].id).toBe('bastei');
   });
 
+  it('counts all-year events as less time-critical', () => {
+    const zoo = makeEvent({
+      id: 'zoo',
+      window: { start: '01-01', end: '12-31' },
+      place_ids: ['bastei'],
+    });
+    const rows = rank({
+      bundle: makeBundle({ events: [zoo, flowers], places: [bastei, polenztal] }),
+      date: '2027-03-20',
+      weights,
+      beauty: {},
+      weather: {},
+    });
+    expect(rows[0].id).toBe('maerzenbecher');
+    expect(rows.find((r) => r.id === 'zoo')!.factors[0].value).toBe(0.25);
+  });
+
   it('skips hidden rows', () => {
     const rows = rank({
       bundle: makeBundle({ places: [bastei, polenztal] }),

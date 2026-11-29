@@ -1,0 +1,834 @@
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import * as maplibregl from 'maplibre-gl';
+import type { GeoJSONSource, Map as MLMap } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import type { Feature, FeatureCollection } from 'geojson';
+import type { Place, Bundle, Lang } from '../lib/schema';
+import { fogMask, percentSeen, revealed, type Area } from '../lib/fog';
+import {
+  distanceToLine,
+  nearestStop,
+  route as getRoute,
+  toGPX,
+  type RouteResult,
+  type LonLat,
+} from '../lib/routing';
+import { ORS_KEY } from '../lib/config';
+import { formatDate, formatDuration, pick, t } from '../i18n';
+import {
+  checksFor,
+  liveRecords,
+  saveRecord,
+  updateSettings,
+  useAppState,
+  type CheckData,
+  type RouteData,
+} from '../store/state';
+import { useLang } from '../ui/parts';
+import { href } from '../ui/router';
+import { todayISO } from '../ui/time';
+
+const base = import.meta.env.BASE_URL;
+// MapLibre finds its worker next to its own module, which breaks once Vite bundles it.
+maplibregl.setWorkerUrl(workerUrl);
+const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+const styleUrl = () => `https://tiles.openfreemap.org/styles/${dark() ? 'dark' : 'liberty'}`;
+const css = (name: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+interface Stop {
+  id: string;
+  name: string;
+  coords: [number, number]; // lat, lon
+  parent?: Place;
+}
+
+function allStops(bundle: Bundle, lang: Lang): Map<string, Stop> {
+  const m = new Map<string, Stop>();
+  for (const p of bundle.places) {
+    m.set(p.id, { id: p.id, name: pick(p.name, lang), coords: p.coords });
+    for (const c of p.children)
+      m.set(c.id, { id: c.id, name: pick(c.name, lang), coords: c.coords, parent: p });
+  }
+  return m;
+}
+
+const fc = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
+const pt = (lat: number, lon: number, props: Record<string, unknown>): Feature => ({
+  type: 'Feature',
+  properties: props,
+  geometry: { type: 'Point', coordinates: [lon, lat] },
+});
+
+// Greedy nearest-neighbour order from the start stop; good enough for two or three places.
+function orderStops(start: [number, number], stops: Stop[]): Stop[] {
+  const left = [...stops];
+  const out: Stop[] = [];
+  let cur = start;
+  while (left.length) {
+    let bi = 0;
+    let bd = Infinity;
+    left.forEach((s, i) => {
+      const d = Math.hypot(s.coords[0] - cur[0], s.coords[1] - cur[1]);
+      if (d < bd) {
+        bd = d;
+        bi = i;
+      }
+    });
+    cur = left[bi].coords;
+    out.push(...left.splice(bi, 1));
+  }
+  return out;
+}
+
+type TreeIndex = {
+  tile: number;
+  species: { latin: string; de: string }[];
+  tiles: Record<string, number>;
+};
+let treeIndex: Promise<TreeIndex> | null = null;
+const tileCache = new Map<string, Promise<number[][]>>();
+function loadIndex() {
+  treeIndex ??= fetch(`${base}build-data/trees/index.json`).then((r) => r.json());
+  return treeIndex;
+}
+async function loadTiles(bounds: [number, number, number, number]): Promise<number[][]> {
+  const idx = await loadIndex();
+  const [w, s, e, n] = bounds;
+  const keys: string[] = [];
+  for (let la = Math.floor(s / idx.tile); la <= Math.floor(n / idx.tile); la++)
+    for (let lo = Math.floor(w / idx.tile); lo <= Math.floor(e / idx.tile); lo++)
+      if (idx.tiles[`${la}_${lo}`]) keys.push(`${la}_${lo}`);
+  if (keys.length > 40) return [];
+  const rows = await Promise.all(
+    keys.map((k) => {
+      let p = tileCache.get(k);
+      if (!p) {
+        p = fetch(`${base}build-data/trees/${k}.json`).then((r) => r.json());
+        tileCache.set(k, p);
+      }
+      return p;
+    }),
+  );
+  return rows.flat();
+}
+
+const speciesKey = (latin: string) => latin.split(' ').slice(0, 2).join(' ').replace(/['"]/g, '');
+
+export function MapView({ initial }: { initial?: string }) {
+  const { bundle, settings, records } = useAppState();
+  const lang = useLang();
+  const el = useRef<HTMLDivElement>(null);
+  const map = useRef<MLMap | null>(null);
+  const [loaded, setLoaded] = useState(0);
+  const [region, setRegion] = useState<Area | null>(null);
+  const [monuments, setMonuments] = useState<Feature[]>([]);
+  const [sheet, setSheet] = useState<'route' | 'layers' | 'trees' | null>(initial ? 'route' : null);
+  const [picked, setPicked] = useState<string[]>(initial ? [initial] : []);
+  const [startId, setStartId] = useState<string>('');
+  const [endId, setEndId] = useState<string>('');
+  const [result, setResult] = useState<RouteResult | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const [savedId, setSavedId] = useState<string | null>(null);
+  const [near, setNear] = useState<{ state: string; list?: [string, number][]; n?: number }>({
+    state: '',
+  });
+
+  const stops = useMemo(() => allStops(bundle!, lang), [bundle, lang]);
+  const layers = settings.layers;
+
+  // Seen area: buffers around routes marked done and around small things checked as seen.
+  const doneRoutes = liveRecords<RouteData>('route').filter((r) => r.data.doneOn);
+  const seenPoints = liveRecords<CheckData>('checkin')
+    .filter((c) => c.data.target.startsWith('child:'))
+    .map((c) => stops.get(c.data.target.slice(6)))
+    .filter(Boolean)
+    .map((s) => [s!.coords[1], s!.coords[0]] as [number, number]);
+  const seen = useMemo(
+    () =>
+      revealed(
+        doneRoutes.map((r) => r.data.coords.map((c) => [c[0], c[1]] as [number, number])),
+        seenPoints,
+        settings.revealMeters,
+      ),
+    [records, settings.revealMeters],
+  );
+  const pct = region ? percentSeen(seen, region) : 0;
+
+  useEffect(() => {
+    fetch(`${base}build-data/region.json`)
+      .then((r) => r.json())
+      .then(setRegion)
+      .catch(() => {});
+    fetch(`${base}build-data/monuments.json`)
+      .then((r) => r.json())
+      .then((items: { kind: string; name: string; coords: [number, number]; latin?: string }[]) =>
+        setMonuments(
+          items.map((m) =>
+            pt(m.coords[0], m.coords[1], { name: m.name, kind: m.kind, latin: m.latin ?? '' }),
+          ),
+        ),
+      )
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const m = new maplibregl.Map({
+      container: el.current!,
+      style: styleUrl(),
+      bounds: [
+        [13.88, 50.84],
+        [14.4, 51.03],
+      ],
+      attributionControl: { compact: false },
+    });
+    m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
+    m.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), 'bottom-right');
+    m.on('style.load', () => setLoaded((n) => n + 1));
+    map.current = m;
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    const onScheme = () => m.setStyle(styleUrl());
+    mq.addEventListener('change', onScheme);
+    return () => {
+      mq.removeEventListener('change', onScheme);
+      m.remove();
+    };
+  }, []);
+
+  // Data layers, re-added whenever the base style changes (light/dark).
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !loaded) return;
+    const moss = css('--moss') || '#2e6a44';
+    const accent = css('--icon-accent') || '#2e8a55';
+    const ink = css('--ink') || '#1d2a21';
+    const fog = css('--fog') || '#4f6b58';
+    const surface = css('--surface') || '#fff';
+
+    const set = (id: string, data: FeatureCollection) => {
+      const s = m.getSource(id) as GeoJSONSource | undefined;
+      if (s) s.setData(data);
+      else m.addSource(id, { type: 'geojson', data });
+    };
+    const layer = (spec: maplibregl.LayerSpecification) => {
+      if (!m.getLayer(spec.id)) m.addLayer(spec);
+    };
+
+    set('fog', fc(region || seen ? [fogMask(seen)] : []));
+    layer({
+      id: 'fog',
+      type: 'fill',
+      source: 'fog',
+      paint: { 'fill-color': fog, 'fill-opacity': settings.fogOpacity },
+    });
+    m.setPaintProperty('fog', 'fill-opacity', settings.fogOpacity);
+    set('region', fc(region ? [region] : []));
+    layer({
+      id: 'region',
+      type: 'line',
+      source: 'region',
+      paint: { 'line-color': moss, 'line-width': 1, 'line-opacity': 0.5, 'line-dasharray': [2, 2] },
+    });
+
+    set(
+      'done',
+      fc(
+        doneRoutes.map((r) => ({
+          type: 'Feature',
+          properties: {},
+          geometry: { type: 'LineString', coordinates: r.data.coords.map((c) => [c[0], c[1]]) },
+        })),
+      ),
+    );
+    layer({
+      id: 'done',
+      type: 'line',
+      source: 'done',
+      paint: { 'line-color': moss, 'line-width': 2.5, 'line-opacity': 0.6 },
+    });
+    set(
+      'route',
+      fc(
+        result
+          ? [
+              {
+                type: 'Feature',
+                properties: {},
+                geometry: {
+                  type: 'LineString',
+                  coordinates: result.coords.map((c) => [c[0], c[1]]),
+                },
+              },
+            ]
+          : [],
+      ),
+    );
+    layer({
+      id: 'route',
+      type: 'line',
+      source: 'route',
+      paint: { 'line-color': moss, 'line-width': 4 },
+    });
+
+    set('monuments', fc(monuments));
+    layer({
+      id: 'monuments',
+      type: 'circle',
+      source: 'monuments',
+      paint: {
+        'circle-radius': 4,
+        'circle-color': surface,
+        'circle-stroke-color': moss,
+        'circle-stroke-width': 1.5,
+      },
+    });
+
+    set('trees', fc([]));
+    layer({
+      id: 'trees',
+      type: 'circle',
+      source: 'trees',
+      minzoom: 15,
+      paint: { 'circle-radius': 2.5, 'circle-color': accent, 'circle-opacity': 0.7 },
+    });
+
+    const childFeatures = bundle!.places.flatMap((p) =>
+      p.children.map((c) =>
+        pt(c.coords[0], c.coords[1], {
+          id: c.id,
+          name: pick(c.name, lang),
+          seen: checksFor(`child:${c.id}`).length > 0,
+        }),
+      ),
+    );
+    set('children', fc(childFeatures));
+    layer({
+      id: 'children',
+      type: 'circle',
+      source: 'children',
+      minzoom: 11,
+      paint: {
+        'circle-radius': 5,
+        'circle-color': ['case', ['get', 'seen'], moss, surface],
+        'circle-stroke-color': moss,
+        'circle-stroke-width': 1.5,
+      },
+    });
+
+    set(
+      'paintings',
+      fc(
+        bundle!.painters.map((m2) =>
+          pt(m2.coords[0], m2.coords[1], {
+            id: m2.id,
+            name: `${m2.painter}: ${m2.title}`,
+            place: m2.place_id ?? '',
+          }),
+        ),
+      ),
+    );
+    layer({
+      id: 'paintings',
+      type: 'circle',
+      source: 'paintings',
+      paint: {
+        'circle-radius': 7,
+        'circle-color': 'transparent',
+        'circle-stroke-color': ink,
+        'circle-stroke-width': 1.5,
+      },
+    });
+
+    set(
+      'places',
+      fc(
+        bundle!.places.map((p) =>
+          pt(p.coords[0], p.coords[1], {
+            id: p.id,
+            name: pick(p.name, lang),
+            picked: picked.includes(p.id),
+          }),
+        ),
+      ),
+    );
+    layer({
+      id: 'places',
+      type: 'circle',
+      source: 'places',
+      paint: {
+        'circle-radius': ['case', ['get', 'picked'], 9, 7],
+        'circle-color': moss,
+        'circle-stroke-color': surface,
+        'circle-stroke-width': 2,
+      },
+    });
+    layer({
+      id: 'places-label',
+      type: 'symbol',
+      source: 'places',
+      minzoom: 10.5,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-size': 12,
+        'text-offset': [0, 1.2],
+        'text-anchor': 'top',
+        'text-font': ['Noto Sans Regular'],
+      },
+      paint: { 'text-color': ink, 'text-halo-color': surface, 'text-halo-width': 1.5 },
+    });
+
+    const vis: Record<string, string[]> = {
+      places: ['places', 'places-label'],
+      children: ['children'],
+      paintings: ['paintings'],
+      monuments: ['monuments'],
+      cityTrees: ['trees'],
+      fog: ['fog', 'region'],
+    };
+    for (const [k, ids] of Object.entries(vis))
+      for (const id of ids) m.setLayoutProperty(id, 'visibility', layers[k] ? 'visible' : 'none');
+  }, [loaded, region, seen, result, monuments, picked, layers, settings.fogOpacity, lang, records]);
+
+  // City trees: load the tiles in view when zoomed in.
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !loaded || !layers.cityTrees) return;
+    const update = async () => {
+      if (m.getZoom() < 15) return;
+      const b = m.getBounds();
+      const rows = await loadTiles([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]);
+      const idx = await loadIndex();
+      (m.getSource('trees') as GeoJSONSource | undefined)?.setData(
+        fc(
+          rows.map((r) =>
+            pt(r[0], r[1], { name: `${idx.species[r[2]].de} (${idx.species[r[2]].latin})` }),
+          ),
+        ),
+      );
+    };
+    void update();
+    m.on('moveend', update);
+    return () => void m.off('moveend', update);
+  }, [loaded, layers.cityTrees]);
+
+  // Taps: popups for everything, places and small things can go into the route.
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !loaded) return;
+    const ids = ['places', 'children', 'paintings', 'monuments', 'trees'];
+    const onClick = (
+      e: maplibregl.MapMouseEvent & { features?: maplibregl.MapGeoJSONFeature[] },
+    ) => {
+      const f = e.features?.[0];
+      if (!f) return;
+      const p = f.properties as { id?: string; name: string; place?: string };
+      const div = document.createElement('div');
+      const b = document.createElement('b');
+      b.textContent = p.name;
+      div.append(b);
+      const stop = p.id ? stops.get(p.id) : undefined;
+      if (stop) {
+        const link = document.createElement('a');
+        link.href = href('place', stop.parent?.id ?? stop.id);
+        link.textContent = ` ${t(lang, 'common.open')}`;
+        const add = document.createElement('button');
+        add.className = 'btn small';
+        add.style.marginTop = '8px';
+        add.style.display = 'block';
+        add.textContent = `${t(lang, 'route.add')}: ${t(lang, 'route.title')}`;
+        add.onclick = () => {
+          setPicked((cur) => (cur.includes(stop.id) ? cur : [...cur, stop.id]));
+          setSheet('route');
+          pop.remove();
+        };
+        div.append(link, add);
+      } else if (p.place) {
+        const link = document.createElement('a');
+        link.href = href('place', p.place);
+        link.textContent = ` ${t(lang, 'common.open')}`;
+        div.append(link);
+      }
+      const pop = new maplibregl.Popup({ closeButton: true })
+        .setLngLat(e.lngLat)
+        .setDOMContent(div)
+        .addTo(m);
+    };
+    for (const id of ids) {
+      m.on('click', id, onClick);
+      m.on('mouseenter', id, () => (m.getCanvas().style.cursor = 'pointer'));
+      m.on('mouseleave', id, () => (m.getCanvas().style.cursor = ''));
+    }
+    return () => {
+      for (const id of ids) m.off('click', id, onClick);
+    };
+  }, [loaded, stops, lang]);
+
+  // Candidate start/end stops: the public transport stops of the picked places.
+  const pickedStops = picked.map((id) => stops.get(id)).filter(Boolean) as Stop[];
+  const placesOfPicked = [
+    ...new Set(pickedStops.map((s) => s.parent ?? bundle!.places.find((p) => p.id === s.id)!)),
+  ];
+  const transit = placesOfPicked.flatMap((p) =>
+    p.start_stops.map((s, i) => ({ ...s, key: `${p.id}#${i}` })),
+  );
+  const first = pickedStops[0];
+  const auto = first ? nearestStop(transit, first.coords[0], first.coords[1]) : undefined;
+  const start = transit.find((s) => s.key === startId) ?? auto;
+  const end = transit.find((s) => s.key === endId) ?? start;
+
+  const compute = async (ids = picked) => {
+    const sel = ids.map((id) => stops.get(id)).filter(Boolean) as Stop[];
+    if (!sel.length) return;
+    setBusy(true);
+    setErr('');
+    setSavedId(null);
+    try {
+      const startC = start?.coords ?? sel[0].coords;
+      const ordered = orderStops(startC, sel);
+      const pts: LonLat[] = [
+        ...(start ? [[start.coords[1], start.coords[0]] as LonLat] : []),
+        ...ordered.map((s) => [s.coords[1], s.coords[0]] as LonLat),
+        ...(end ? [[end.coords[1], end.coords[0]] as LonLat] : []),
+      ];
+      const r = await getRoute(pts, settings.orsKey || ORS_KEY);
+      setResult(r);
+      const m = map.current;
+      if (m) {
+        const lons = r.coords.map((c) => c[0]);
+        const lats = r.coords.map((c) => c[1]);
+        m.fitBounds(
+          [
+            [Math.min(...lons), Math.min(...lats)],
+            [Math.max(...lons), Math.max(...lats)],
+          ],
+          { padding: 60 },
+        );
+      }
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const nearby = result
+    ? [...stops.values()].filter(
+        (s) =>
+          s.parent &&
+          !picked.includes(s.id) &&
+          distanceToLine([s.coords[1], s.coords[0]], result.coords) <= settings.nearbyMeters,
+      )
+    : [];
+
+  const routeName = pickedStops.map((s) => s.name).join(' + ');
+
+  const downloadGPX = () => {
+    if (!result) return;
+    const gpx = toGPX(
+      routeName,
+      result.coords,
+      pickedStops.map((s) => ({ name: s.name, lat: s.coords[0], lon: s.coords[1] })),
+    );
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([gpx], { type: 'application/gpx+xml' }));
+    a.download = `${routeName.replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase()}.gpx`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+
+  const markDone = async () => {
+    if (!result) return;
+    const id = await saveRecord<RouteData>(
+      'route',
+      {
+        name: routeName,
+        stops: picked,
+        coords: result.coords.map((c) => [
+          Math.round(c[0] * 1e5) / 1e5,
+          Math.round(c[1] * 1e5) / 1e5,
+          Math.round(c[2]),
+        ]),
+        distance: result.distance,
+        ascent: result.ascent,
+        descent: result.descent,
+        duration: result.duration,
+        din: result.din,
+        provider: result.provider,
+        doneOn: todayISO(),
+      },
+      savedId ?? undefined,
+    );
+    setSavedId(id);
+  };
+
+  const treesNear = () => {
+    setSheet('trees');
+    setNear({ state: 'locating' });
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const { latitude: lat, longitude: lon } = pos.coords;
+        const R = 200;
+        const dLat = R / 111_320;
+        const dLon = R / (111_320 * Math.cos((lat * Math.PI) / 180));
+        const rows = await loadTiles([lon - dLon, lat - dLat, lon + dLon, lat + dLat]);
+        const idx = await loadIndex();
+        const counts = new Map<string, number>();
+        let n = 0;
+        for (const r of rows) {
+          const d = Math.hypot(
+            (r[0] - lat) * 111_320,
+            (r[1] - lon) * 111_320 * Math.cos((lat * Math.PI) / 180),
+          );
+          if (d > R) continue;
+          n++;
+          const sp = idx.species[r[2]];
+          const key = `${sp.de.split(',')[0] || speciesKey(sp.latin)} (${speciesKey(sp.latin)})`;
+          counts.set(key, (counts.get(key) ?? 0) + 1);
+        }
+        setNear({ state: 'ok', n, list: [...counts].sort((a, b) => b[1] - a[1]) });
+        map.current?.flyTo({ center: [lon, lat], zoom: 16 });
+        if (!layers.cityTrees) void updateSettings({ layers: { ...layers, cityTrees: true } });
+      },
+      () => setNear({ state: 'denied' }),
+      { enableHighAccuracy: true, timeout: 15000 },
+    );
+  };
+
+  const toggle = (k: string) => void updateSettings({ layers: { ...layers, [k]: !layers[k] } });
+
+  return (
+    <div class="map-wrap">
+      <div ref={el} class="map" />
+      <div class="map-tools">
+        <button class="pill" aria-pressed={layers.fog} onClick={() => toggle('fog')}>
+          {t(lang, layers.fog ? 'map.fogOn' : 'map.fogOff')}
+        </button>
+        <span class="pill" role="status">
+          {t(lang, 'map.seen', { pct: pct.toLocaleString(lang) })}
+        </span>
+        <button
+          class="pill"
+          aria-pressed={sheet === 'route'}
+          onClick={() => setSheet(sheet === 'route' ? null : 'route')}
+        >
+          {t(lang, 'route.title')}
+        </button>
+        <button
+          class="pill"
+          aria-pressed={sheet === 'layers'}
+          onClick={() => setSheet(sheet === 'layers' ? null : 'layers')}
+        >
+          {t(lang, 'map.layers')}
+        </button>
+        <button class="pill" aria-pressed={sheet === 'trees'} onClick={treesNear}>
+          {t(lang, 'map.treesNear')}
+        </button>
+      </div>
+
+      {sheet === 'layers' && (
+        <div class="sheet layer-list">
+          <h3>{t(lang, 'map.layers')}</h3>
+          {(['places', 'children', 'paintings', 'monuments', 'cityTrees', 'fog'] as const).map(
+            (k) => (
+              <label>
+                <input type="checkbox" checked={layers[k]} onChange={() => toggle(k)} />
+                {t(lang, `layer.${k}`)}
+              </label>
+            ),
+          )}
+          {layers.cityTrees && <small class="muted">{t(lang, 'map.zoomForTrees')}</small>}
+        </div>
+      )}
+
+      {sheet === 'trees' && (
+        <div class="sheet">
+          {near.state === 'locating' && <p>{t(lang, 'map.locating')}</p>}
+          {near.state === 'denied' && <p>{t(lang, 'map.locationDenied')}</p>}
+          {near.state === 'ok' && (
+            <>
+              <h3>
+                {near.n
+                  ? t(lang, 'map.treesNearTitle', { n: near.n, m: 200 })
+                  : t(lang, 'map.treesNearNone', { m: 200 })}
+              </h3>
+              <ul class="checks">
+                {near.list!.map(([name, n]) => (
+                  <li>
+                    <span>{name}</span>
+                    <b>{n}</b>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <button class="btn ghost small" onClick={() => setSheet(null)}>
+            {t(lang, 'common.close')}
+          </button>
+        </div>
+      )}
+
+      {sheet === 'route' && (
+        <div class="sheet">
+          <h3>{t(lang, 'route.title')}</h3>
+          {picked.length === 0 && <p class="muted">{t(lang, 'route.pick')}</p>}
+          {picked.length > 0 && (
+            <ul class="checks">
+              {pickedStops.map((s) => (
+                <li>
+                  <span>
+                    {s.name}
+                    {s.parent && <small class="muted">, {pick(s.parent.name, lang)}</small>}
+                  </span>
+                  <button
+                    class="btn ghost small"
+                    onClick={() => {
+                      setPicked(picked.filter((x) => x !== s.id));
+                      setResult(null);
+                    }}
+                  >
+                    {t(lang, 'route.remove')}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {placesOfPicked.length > 2 && <p class="muted">{t(lang, 'route.max')}</p>}
+          {transit.length > 0 && (
+            <>
+              <label class="field">
+                {t(lang, 'route.start')}
+                <select value={start?.key} onChange={(e) => setStartId(e.currentTarget.value)}>
+                  {transit.map((s) => (
+                    <option value={s.key}>{s.name}</option>
+                  ))}
+                </select>
+              </label>
+              <label class="field">
+                {t(lang, 'route.end')}
+                <select value={end?.key} onChange={(e) => setEndId(e.currentTarget.value)}>
+                  {transit.map((s) => (
+                    <option value={s.key}>{s.name}</option>
+                  ))}
+                </select>
+              </label>
+            </>
+          )}
+          <div class="btn-row">
+            <button
+              class="btn"
+              disabled={!picked.length || busy || placesOfPicked.length > 2}
+              onClick={() => void compute()}
+            >
+              {busy ? t(lang, 'route.computing') : t(lang, 'route.compute')}
+            </button>
+            {picked.length > 0 && (
+              <button
+                class="btn ghost"
+                onClick={() => {
+                  setPicked([]);
+                  setResult(null);
+                  setStartId('');
+                  setEndId('');
+                }}
+              >
+                {t(lang, 'route.clear')}
+              </button>
+            )}
+          </div>
+          {err && <p class="danger">{t(lang, 'route.error', { msg: err })}</p>}
+          {result && (
+            <>
+              <div class="stats">
+                <div>
+                  {t(lang, 'route.distance')}
+                  <b>{(result.distance / 1000).toFixed(1)} km</b>
+                </div>
+                <div>
+                  {t(lang, 'route.ascent')}
+                  <b>{result.ascent} m</b>
+                </div>
+                <div>
+                  {t(lang, 'route.descent')}
+                  <b>{result.descent} m</b>
+                </div>
+                <div>
+                  {t(lang, 'route.duration')}
+                  <b>{formatDuration(result.duration, lang)}</b>
+                </div>
+              </div>
+              <small class="muted">
+                {t(lang, 'route.timeNote', { din: formatDuration(result.din, lang) })}.{' '}
+                {t(lang, 'route.by', { provider: result.provider })}
+              </small>
+              <div class="btn-row">
+                <button class="btn" onClick={downloadGPX}>
+                  {t(lang, 'route.gpx')}
+                </button>
+                {savedId ? (
+                  <span class="done-mark">
+                    ✓ {t(lang, 'route.done', { date: formatDate(todayISO(), lang) })}
+                  </span>
+                ) : (
+                  <button class="btn ghost" onClick={() => void markDone()}>
+                    {t(lang, 'route.markDone')}
+                  </button>
+                )}
+              </div>
+              {nearby.length > 0 && (
+                <>
+                  <h3 style={{ marginTop: '16px' }}>{t(lang, 'route.nearby')}</h3>
+                  <ul class="checks">
+                    {nearby.map((s) => (
+                      <li>
+                        <span>{s.name}</span>
+                        <button
+                          class="btn small"
+                          onClick={() => {
+                            const next = [...picked, s.id];
+                            setPicked(next);
+                            void compute(next);
+                          }}
+                        >
+                          {t(lang, 'route.add')}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </>
+          )}
+          <SavedRoutes lang={lang} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SavedRoutes({ lang }: { lang: Lang }) {
+  const routes = liveRecords<RouteData>('route').sort((a, b) =>
+    (b.data.doneOn ?? '').localeCompare(a.data.doneOn ?? ''),
+  );
+  if (!routes.length) return null;
+  return (
+    <details style={{ marginTop: '12px' }}>
+      <summary>{t(lang, 'route.saved')}</summary>
+      <ul class="checks">
+        {routes.map((r) => (
+          <li>
+            <span>
+              {r.data.name}
+              <small class="muted">
+                {' '}
+                {(r.data.distance / 1000).toFixed(1)} km
+                {r.data.doneOn ? `, ${formatDate(r.data.doneOn, lang)}` : ''}
+              </small>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}

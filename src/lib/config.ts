@@ -52,6 +52,8 @@ export const SCORE_DEFAULTS = {
     boat: 0.3,
   } as Record<string, number>,
   natureCap: 3,
+  // Things that run all year (zoo feeding) are not time-critical, so being "in season" counts less.
+  allYearWindow: 0.25,
 };
 
 export const FOG = {

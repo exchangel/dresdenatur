@@ -5,7 +5,6 @@
   "nav.places": "Yerler",
   "nav.trees": "Ağaçlar",
   "nav.more": "Diğer",
-
   "week.this": "Bu hafta",
   "week.next": "Gelecek hafta",
   "week.empty": "Bu gün için mevsiminde bir şey yok. Yerler senin puanına göre sıralı.",
@@ -15,7 +14,6 @@
   "week.score": "puan {n}",
   "week.loadingWeather": "Hava tahmini yükleniyor…",
   "week.weatherFailed": "Şu an hava tahmini yok. Hava nötr sayılıyor.",
-
   "factor.window": "Mevsim",
   "factor.nature": "Doğa",
   "factor.weather": "Hava",
@@ -26,7 +24,6 @@
   "factor.events": "burada {n} şey var",
   "factor.dry": "kuru",
   "factor.rain": "{n} mm",
-
   "cat.animal": "Hayvan",
   "cat.plant": "Bitki",
   "cat.tree": "Ağaç",
@@ -34,12 +31,10 @@
   "cat.culture_nature": "Kültür ve doğa",
   "cat.boat": "Gemi",
   "cat.landscape": "Manzara",
-
   "conf.sourced": "Tarih bir kaynaktan",
   "conf.general": "Genel mevsim",
   "conf.date_unknown": "Tarih henüz belli değil",
   "conf.calibrated": "Zaman aralığı iNaturalist ile ayarlandı",
-
   "event.when": "Ne zaman",
   "event.where": "Nerede",
   "event.notes": "Notlar",
@@ -51,7 +46,6 @@
   "event.inat": "iNaturalist",
   "event.seenNearby": "Son 7 günde yakında görüldü: {n}",
   "event.notFound": "Böyle bir kayıt yok.",
-
   "weekday.1": "Pzt",
   "weekday.2": "Sal",
   "weekday.3": "Çar",
@@ -59,7 +53,6 @@
   "weekday.5": "Cum",
   "weekday.6": "Cmt",
   "weekday.7": "Paz",
-
   "check.add": "İşaretle",
   "check.again": "Tekrar işaretle",
   "check.date": "Tarih",
@@ -70,11 +63,9 @@
   "check.delete": "Sil",
   "check.checked": "{date} tarihinde işaretlendi",
   "check.count": "{n} karakter kaldı",
-
   "region.saxon_switzerland": "Sächsische Schweiz",
   "region.near_dresden": "Dresden yakını",
   "region.bohemian_switzerland": "Bohemya İsviçresi",
-
   "place.history": "Tarihçe",
   "place.facts": "Bilmeye değer",
   "place.children": "Görmeye değer küçük şeyler",
@@ -89,9 +80,7 @@
   "place.paintings": "Burada resmedildi",
   "place.planRoute": "Rota planla",
   "place.none": "Eşleşen yer yok.",
-
   "warnings.title": "Yola çıkmadan önce",
-
   "map.layers": "Katmanlar",
   "layer.places": "Yerler",
   "layer.children": "Küçük şeyler",
@@ -108,7 +97,6 @@
   "map.treesNearTitle": "{m} m içinde {n} şehir ağacı",
   "map.treesNearNone": "{m} m içinde şehir ağacı yok. Veriler sadece Dresden'i kapsıyor.",
   "map.zoomForTrees": "Şehir ağaçlarını görmek için yakınlaştır.",
-
   "route.title": "Rota",
   "route.pick": "Haritada yerlere dokun ya da bir yer kartında Rota planla'yı seç.",
   "route.start": "Başlangıç",
@@ -132,7 +120,6 @@
   "route.place": "Yer",
   "route.max": "En fazla iki yer seç, yanına içlerindeki küçük şeyleri ekleyebilirsin.",
   "route.saved": "Kayıtlı rotalar",
-
   "trees.intro": "Başlangıç için iki kural.",
   "trees.rule1": "Diziliş biçimine bak. Tomurcukları ve yaprakları karşılıklı olan büyük yerli ağaç azdır: akçaağaç, dişbudak ve at kestanesi.",
   "trees.rule2": "Kışın tomurcuklara ve kabuğa bak.",
@@ -149,7 +136,6 @@
   "icon.bark": "Kabuk",
   "icon.fruit": "Meyve",
   "icon.bud": "Kış tomurcuğu",
-
   "foraging.title": "Toplama",
   "foraging.lookalikes": "Zehirli benzerleri",
   "foraging.safety": "Güvenlik",
@@ -162,7 +148,6 @@
   "toxicity.deadly": "öldürebilir",
   "toxicity.toxic": "zehirli",
   "toxicity.harmful": "zararlı",
-
   "more.title": "Diğer",
   "more.yearbook": "Yıllık",
   "more.settings": "Ayarlar",
@@ -172,15 +157,12 @@
   "more.zoos": "Hayvanat bahçeleri",
   "more.events": "Tüm etkinlikler",
   "more.checks": "İşaretlediklerim",
-
   "wanderer.intro": "Friedrich dört gerçek yeri tek bir resimde birleştirdi. Dördünü de işaretle.",
   "wanderer.progress": "4 yerden {n} tanesi",
   "wanderer.complete": "Set tamamlandı.",
-
   "zoos.recurring": "Her hafta",
   "zoos.seasonal": "Mevsimlik",
   "zoos.events": "Etkinlik sayfası",
-
   "alerts.seen": "Gördüm",
   "alerts.notSeen": "Görmedim",
   "alerts.answered": "Cevap: {a}",
@@ -191,7 +173,6 @@
   "alert.firefly_night": "Ateşböceği gecesi",
   "level.possible": "olası",
   "level.likely": "büyük ihtimalle",
-
   "yearbook.title": "Yıllık",
   "yearbook.from": "Başlangıç",
   "yearbook.to": "Bitiş",
@@ -205,7 +186,6 @@
   "yearbook.map": "Yürüdüğüm yerler",
   "yearbook.empty": "Bu aralıkta işaretlenmiş bir şey yok.",
   "yearbook.countLine": "{events} etkinlik, {hikes} yürüyüş, {km} km, {places} yer, {trees} ağaç",
-
   "settings.language": "Dil",
   "settings.weights": "Sıralama ağırlıkları",
   "settings.weightsHint": "Her etkenin ne kadar sayılacağı. Bu cihazda kaydedilir.",
@@ -244,7 +224,6 @@
   "storage.persisted": "Tarayıcı bu cihazdaki verileri koruyor.",
   "storage.notPersisted": "Yer daralırsa tarayıcı verileri silebilir. Yedek tut.",
   "settings.device": "Cihaz kimliği",
-
   "sources.title": "Kaynaklar ve lisanslar",
   "sources.intro": "Veriler ve resimler nereden geliyor.",
   "sources.osm": "Harita verisi © OpenStreetMap katkıcıları (ODbL).",
@@ -255,7 +234,6 @@
   "sources.ors": "Rotalar openrouteservice ya da BRouter'dan, OpenStreetMap verisiyle.",
   "sources.paintings": "Resimler",
   "sources.wikidata": "Tür adları Wikidata ile karşılaştırıldı; bağlantılar İngilizce Wikipedia'ya gidiyor.",
-
   "common.close": "Kapat",
   "common.back": "Geri",
   "common.open": "Aç",
@@ -264,7 +242,6 @@
   "common.duration": "{h} sa {m} dk",
   "common.offline": "Çevrimdışı. Bu cihazda kayıtlı olanlar gösteriliyor.",
   "common.loading": "Yükleniyor…",
-
   "digest.subject": "Gelecek hafta: {from} - {to}",
   "digest.events": "Başlayan ya da biten",
   "digest.starts": "başlıyor",
@@ -275,5 +252,8 @@
   "digest.checkDate": "Tarihe bak",
   "digest.weather": "Havaya bağlı ihtimaller",
   "digest.empty": "Gelecek hafta yeni başlayan ya da biten bir şey yok.",
-  "digest.open": "Uygulamayı aç"
+  "digest.open": "Uygulamayı aç",
+  "factor.lastDay": "son gün",
+  "factor.dayLeft": "1 gün kaldı",
+  "week.range": "{from} – {to}"
 }

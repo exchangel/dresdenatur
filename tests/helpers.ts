@@ -15,6 +15,8 @@ export function makeEvent(p: Partial<Event> = {}): Event {
     place_ids: [],
     where: null,
     taxon_id: null,
+    phenology: null,
+    calibrate: true,
     wiki: null,
     foraging_id: null,
     sources: ['general'],
