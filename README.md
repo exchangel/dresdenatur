@@ -77,8 +77,9 @@ the scheduled workflows (it does that after 60 days without activity in a public
 
 Checks, notes and ratings stay on the device in IndexedDB. To get them from the PC
 to the phone the app writes one encrypted file to a secret GitHub Gist: PBKDF2-SHA256 with
-600,000 iterations, AES-GCM, a new IV for every write. The token (fine-grained, "Gists" write
-only) and the passphrase are typed in once per device and never leave it. If I forget the
+600,000 iterations, AES-GCM, a new IV for every write. The token (a classic token with only the
+`gist` scope, or a fine-grained one with "Gists" read and write) and the passphrase are typed in
+once per device and never leave it. If I forget the
 passphrase, the Gist is useless, so there is also a plain JSON export in settings.
 
 Nothing personal is in this repository.
