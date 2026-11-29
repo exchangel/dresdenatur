@@ -638,5 +638,27 @@
   wiki: https://en.wikipedia.org/wiki/Larix_decidua
   foraging_id: sloes
   calibrate: false
-  sources: [general]
+  look:
+    en: "The only conifer here that turns yellow and drops its needles in autumn. Soft needles 2–4 cm long in little bunches; upright cones 2–6 cm that stay on the branches for years, so even a bare larch can be recognised. The sloes are on the card above."
+    de: "Der einzige Nadelbaum hier, der im Herbst gelb wird und die Nadeln abwirft. Weiche Nadeln von 2–4 cm in kleinen Büscheln; aufrechte Zapfen von 2–6 cm, die jahrelang an den Zweigen bleiben, sodass man auch eine kahle Lärche erkennt. Die Schlehen stehen in der Karte oben."
+    tr: "Buradaki kozalaklılar içinde sonbaharda sararıp iğne yapraklarını döken tek ağaç. 2–4 cm'lik yumuşak iğneler küçük demetler halinde; 2–6 cm'lik dik kozalaklar yıllarca dalda kalır, yani yaprağını dökmüş bir melez de tanınır. Çakal erikleri yukarıdaki kartta."
+  where:
+    en: "Larch needs light. Look along forest edges, clearings and sunny slopes, not on gorge floors. From a viewpoint the larches show as yellow patches among dark spruce and pine; the gold lasts until the needles fall."
+    de: "Die Lärche braucht Licht. An Waldrändern, Lichtungen und sonnigen Hängen suchen, nicht auf Schluchtböden. Von einer Aussicht aus sind Lärchen gelbe Flecken zwischen dunklen Fichten und Kiefern; das Gold hält, bis die Nadeln fallen."
+    tr: "Melez ışık ister. Vadi tabanlarında değil, orman kenarlarında, açıklıklarda ve güneşli yamaçlarda ara. Bir seyir noktasından bakınca melezler koyu ladin ve çamların arasında sarı lekeler gibi görünür; altın renk iğneler dökülene kadar sürer."
+  photos:
+    - file: "Hochrindl Larix decidua Pinus cembra 21102013 169.jpg"
+      caption:
+        en: "What to look for: yellow larches among green conifers"
+        de: "Danach suchen: gelbe Lärchen zwischen grünen Nadelbäumen"
+        tr: "Aranacak görüntü: yeşil kozalaklıların arasında sarı melezler"
+    - file: "Südtiroler Lärchen im Herbst.jpg"
+      caption:
+        en: "Larch needles in autumn"
+        de: "Lärchennadeln im Herbst"
+        tr: "Sonbaharda melez iğneleri"
+  sources:
+    - 'general'
+    - 'https://en.wikipedia.org/wiki/Larix_decidua'
+    - 'https://de.wikipedia.org/wiki/Schlehdorn'
   alert: first_frost

@@ -17,10 +17,12 @@
     "fetch:osm": "tsx scripts/fetch-osm.ts",
     "fetch:trees": "node --max-old-space-size=4096 --import tsx scripts/fetch-trees.ts",
     "fetch:paintings": "tsx scripts/fetch-paintings.ts",
+    "fetch:photos": "tsx scripts/fetch-photos.ts",
     "draw:trees": "tsx scripts/draw-trees.ts",
     "job:digest": "tsx jobs/weekly-digest.ts",
     "job:alerts": "tsx jobs/daily-alerts.ts",
     "job:test-push": "tsx jobs/test-push.ts",
+    "job:spots": "tsx jobs/spots.ts",
     "job:refresh": "tsx jobs/refresh-data.ts",
     "e2e": "playwright test"
   },

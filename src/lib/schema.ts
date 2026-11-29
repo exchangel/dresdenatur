@@ -30,6 +30,29 @@ export const ALERTS = ['sea_of_clouds', 'frog_night', 'first_frost', 'firefly_ni
 export type AlertType = (typeof ALERTS)[number];
 
 export const Window = z.object({ start: mmdd, end: mmdd });
+
+// A photo from Wikimedia Commons. scripts/fetch-photos.ts downloads it and checks the license;
+// image and credit are filled in at build time from public/build-data/photo-credits.json.
+export const Photo = z.object({
+  file: z.string(),
+  caption: L,
+  image: z.string().optional(),
+  credit: z.object({ artist: z.string(), license: z.string(), page: z.url() }).optional(),
+});
+export type Photo = z.infer<typeof Photo>;
+
+// Where fetch-photos.ts saves a Commons file, relative to public/.
+export const photoPath = (file: string) =>
+  'photos/' +
+  file
+    .replace(/\.[a-z]+$/i, '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 60) +
+  '.jpg';
 export type Window = z.infer<typeof Window>;
 
 export const Event = z
@@ -48,6 +71,9 @@ export const Event = z
     google_from: yearMonth.nullable().default(null),
     place_ids: z.array(z.string()).default([]),
     where: L.nullable().default(null),
+    // What to look for, in a sentence or two.
+    look: L.nullable().default(null),
+    photos: z.array(Photo).default([]),
     taxon_id: z.number().int().nullable().default(null),
     // iNaturalist phenology filter for calibration; false turns calibration off for this event.
     phenology: z.enum(['flowering', 'fruiting']).nullable().default(null),
@@ -142,6 +168,9 @@ export const Foraging = z
     safety: L.nullable().default(null),
     rules: z.array(L).default([]),
     search_names: z.array(z.string()).default([]),
+    look: L.nullable().default(null),
+    where: L.nullable().default(null),
+    photos: z.array(Photo).default([]),
     in_digest: z.boolean().default(true),
     sources,
   })

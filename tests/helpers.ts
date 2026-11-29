@@ -14,6 +14,8 @@ export function makeEvent(p: Partial<Event> = {}): Event {
     google_from: null,
     place_ids: [],
     where: null,
+    look: null,
+    photos: [],
     taxon_id: null,
     phenology: null,
     calibrate: true,

@@ -7,11 +7,13 @@ import {
   Event,
   Foraging,
   Painting,
+  Photo,
   Place,
   Tree,
   Warning,
   Zoo,
   checkRefs,
+  photoPath,
 } from '../src/lib/schema';
 import type { Calibrated } from '../src/lib/inat';
 
@@ -57,6 +59,27 @@ export function applyCalibration(b: Bundle, cal: Record<string, Calibrated>): Bu
   };
 }
 
+type Credits = Record<string, { artist: string; license: string; page: string }>;
+
+// Photos get their local path and credit line. One that has not been downloaded yet
+// (npm run fetch:photos) is left out with a warning instead of showing a broken image.
+export function applyPhotos(b: Bundle, credits: Credits): Bundle {
+  const fill = (list: Photo[], owner: string) =>
+    list.flatMap((ph) => {
+      const c = credits[ph.file];
+      if (!c) {
+        console.warn(`  ${owner}: ${ph.file} not downloaded, run npm run fetch:photos`);
+        return [];
+      }
+      return [{ ...ph, image: photoPath(ph.file), credit: c }];
+    });
+  return {
+    ...b,
+    events: b.events.map((e) => ({ ...e, photos: fill(e.photos, e.id) })),
+    foraging: b.foraging.map((f) => ({ ...f, photos: fill(f.photos, f.id) })),
+  };
+}
+
 function main() {
   const bundle = loadBundle();
   const errors = checkRefs(bundle);
@@ -66,7 +89,9 @@ function main() {
   const cal: Record<string, Calibrated> = existsSync(calFile)
     ? JSON.parse(readFileSync(calFile, 'utf8'))
     : {};
-  const final = applyCalibration(bundle, cal);
+  const credFile = join(out, 'photo-credits.json');
+  const credits: Credits = existsSync(credFile) ? JSON.parse(readFileSync(credFile, 'utf8')) : {};
+  const final = applyPhotos(applyCalibration(bundle, cal), credits);
 
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, 'data.json'), JSON.stringify(final));

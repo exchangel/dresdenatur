@@ -40,9 +40,29 @@
     en: Rub every single leaf and smell it. Once your hands smell of garlic the test stops working. Go the first time with someone who knows the plant. Mix-ups can be fatal.
     de: Jedes einzelne Blatt zerreiben und daran riechen. Sobald die Hände nach Knoblauch riechen, funktioniert der Test nicht mehr. Das erste Mal mit jemandem gehen, der die Pflanze kennt. Verwechslungen können tödlich sein.
     tr: Her yaprağı tek tek ovup kokla. Ellerin sarımsak kokmaya başlayınca test işe yaramaz. İlk seferinde bitkiyi tanıyan biriyle git. Karıştırmak ölümcül olabilir.
+  look:
+    en: "Soft, bright green, elliptic leaves up to 25 cm, each on its own stalk straight from the ground, often in large carpets. White star-shaped flowers in a round umbel from April. The garlic smell helps, but it stays on your fingers, so it only proves the first leaf."
+    de: "Weiche, hellgrüne, elliptische Blätter bis 25 cm, jedes mit eigenem Stiel direkt aus dem Boden, oft in großen Teppichen. Ab April weiße Sternblüten in einer runden Dolde. Der Knoblauchgeruch hilft, bleibt aber an den Fingern, beweist also nur beim ersten Blatt etwas."
+    tr: "Yumuşak, açık yeşil, 25 cm'ye kadar elips biçimli yapraklar; her biri yerden kendi sapıyla çıkar, çoğu zaman geniş halılar oluşturur. Nisandan itibaren yuvarlak bir şemsiyede beyaz yıldız çiçekler. Sarımsak kokusu işe yarar ama parmaklarında kalır; yani yalnızca ilk yaprak için bir şey kanıtlar."
+  where:
+    en: "Damp deciduous woods, often along streams."
+    de: "Feuchte Laubwälder, oft an Bächen."
+    tr: "Nemli yaprak döken ormanlar, çoğunlukla dere kenarları."
+  photos:
+    - file: "Allium ursinum 122962073.jpg"
+      caption:
+        en: "Wild garlic leaves, each on its own stalk"
+        de: "Bärlauchblätter, jedes mit eigenem Stiel"
+        tr: "Her biri kendi sapında ayı sarımsağı yaprakları"
+    - file: "Allium ursinum 126281034.jpg"
+      caption:
+        en: "A carpet of wild garlic on the forest floor"
+        de: "Ein Bärlauchteppich im Wald"
+        tr: "Orman zemininde ayı sarımsağı halısı"
   sources:
-    - https://web.de/magazine/ratgeber/utopia/teuer-baerlauch-maximal-sammeln-42102098
-    - https://www.oekotest.de/essen-trinken/Baerlauch-erkennen-und-ernten-So-verwechseln-Sie-ihn-nicht-mit-giftigen-Doppelgaengern_600879_1.html?preview=true
+    - 'https://web.de/magazine/ratgeber/utopia/teuer-baerlauch-maximal-sammeln-42102098'
+    - 'https://www.oekotest.de/essen-trinken/Baerlauch-erkennen-und-ernten-So-verwechseln-Sie-ihn-nicht-mit-giftigen-Doppelgaengern_600879_1.html?preview=true'
+    - 'https://en.wikipedia.org/wiki/Allium_ursinum'
 
 - id: elderflower
   name: { en: Elderflower, de: Holunderblüten, tr: Mürver çiçeği }
@@ -55,9 +75,24 @@
     en: Use only the flowers. Leaves and bark contain a toxin.
     de: Nur die Blüten verwenden. Blätter und Rinde enthalten einen Giftstoff.
     tr: Sadece çiçekleri kullan. Yaprak ve kabukta zehirli bir madde var.
+  look:
+    en: "Flat, creamy white umbrellas of tiny flowers, 8–24 cm across, with a strong sweet scent. The shrub has furrowed grey-brown bark."
+    de: "Flache, cremeweiße Schirme aus winzigen Blüten, 8–24 cm breit, mit starkem süßem Duft. Der Strauch hat eine längs gefurchte, graubraune Rinde."
+    tr: "Küçücük çiçeklerden oluşan, 8–24 cm genişliğinde yassı, krem beyazı şemsiyeler; güçlü, tatlı bir kokuları var. Çalının kabuğu boyuna yarıklı, gri-kahverengi."
+  where:
+    en: "Open, nutrient-rich places: woodland edges, clearings, hedges, river banks, abandoned fields, and all over town."
+    de: "Offene, nährstoffreiche Stellen: Waldränder, Lichtungen, Hecken, Flussufer, Brachen und überall in der Stadt."
+    tr: "Açık ve besince zengin yerler: orman kenarları, açıklıklar, çitler, nehir kıyıları, terk edilmiş tarlalar ve şehrin her yeri."
+  photos:
+    - file: "Elder flowers, Sambucus nigra - geograph.org.uk - 5006459.jpg"
+      caption:
+        en: "Elderflower umbels"
+        de: "Holunderblüten"
+        tr: "Mürver çiçeği şemsiyeleri"
   sources:
-    - https://utopia.de/ratgeber/wildobst-in-der-natur-pfluecken-oder-selbst-anbauen-so-gehts_258850
-    - https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/essen-und-trinken/natur/02698.html
+    - 'https://utopia.de/ratgeber/wildobst-in-der-natur-pfluecken-oder-selbst-anbauen-so-gehts_258850'
+    - 'https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/essen-und-trinken/natur/02698.html'
+    - 'https://en.wikipedia.org/wiki/Sambucus_nigra'
 
 - id: strawberries
   name: { en: Strawberries, de: Erdbeeren, tr: Çilek }
@@ -84,7 +119,24 @@
   window: { start: '07-01', end: '08-31' }
   confidence: general
   search_names: ['Erlebnisplantage Dresden-Lockwitz']
-  sources: [general]
+  look:
+    en: "A low shrub, 10–50 cm, with green, angular twigs, growing in patches. Berries up to 1 cm, black-blue with a grey frosting and a little crown at the tip. Unlike garden blueberries they stain hands and tongue blue."
+    de: "Niedriger Strauch, 10–50 cm, mit grünen, kantigen Zweigen, wächst in Flächen. Beeren bis 1 cm, schwarzblau mit grauem Reif und einem kleinen Krönchen an der Spitze. Anders als Kulturheidelbeeren färben sie Hände und Zunge blau."
+    tr: "Yeşil, köşeli dalları olan, 10–50 cm boyunda, öbek öbek büyüyen alçak bir çalı. Meyveler 1 cm'ye kadar, gri buğulu siyah-mavi, ucunda küçük bir taç var. Bahçe yaban mersininin aksine elleri ve dili maviye boyar."
+  where:
+    en: "Acidic soil in open pine and spruce forest and on heaths. In Saxon Switzerland it is one of the typical plants on the ground of the sandstone mountains, for example on the Pfaffenstein."
+    de: "Saurer Boden in lichten Kiefern- und Fichtenwäldern und auf Heiden. In der Sächsischen Schweiz eine der typischen Bodenpflanzen der Sandsteinberge, etwa am Pfaffenstein."
+    tr: "Açık çam ve ladin ormanlarında ve fundalıklarda asitli topraklar. Sächsische Schweiz'da kumtaşı dağlarının zeminindeki tipik bitkilerden biri, örneğin Pfaffenstein'da."
+  photos:
+    - file: "Vaccinium myrtillus - Bilberry 03.jpg"
+      caption:
+        en: "Bilberries"
+        de: "Heidelbeeren"
+        tr: "Yaban mersini"
+  sources:
+    - 'general'
+    - 'https://en.wikipedia.org/wiki/Vaccinium_myrtillus'
+    - 'https://de.wikipedia.org/wiki/Pfaffenstein'
 
 - id: summer-fruit
   name:
@@ -107,10 +159,23 @@
     en: Unripe berries, leaves and bark contain a toxin. Pick only clusters that are fully black-blue.
     de: Unreife Beeren, Blätter und Rinde enthalten einen Giftstoff. Nur vollständig schwarzblaue Dolden pflücken.
     tr: Olgunlaşmamış meyve, yaprak ve kabukta zehirli bir madde var. Sadece tamamen siyah-mavi salkımları topla.
+  look:
+    en: "Drooping clusters of glossy black-purple berries, 5–6 mm, on red stalks. Only fully ripe berries, and only cooked: unripe berries and the rest of the plant are poisonous."
+    de: "Hängende Dolden glänzender, schwarzvioletter Beeren von 5–6 mm an roten Stielen. Nur voll reife Beeren und nur gekocht: unreife Beeren und der Rest der Pflanze sind giftig."
+    tr: "Kırmızı saplar üzerinde sarkan, 5–6 mm'lik parlak siyah-mor meyve salkımları. Yalnızca tam olgun meyveler ve yalnızca pişmiş olarak: olgunlaşmamış meyveler ve bitkinin geri kalanı zehirlidir."
+  where:
+    en: "Open, nutrient-rich places: woodland edges, clearings, hedges, river banks, abandoned fields, and all over town."
+    de: "Offene, nährstoffreiche Stellen: Waldränder, Lichtungen, Hecken, Flussufer, Brachen und überall in der Stadt."
+    tr: "Açık ve besince zengin yerler: orman kenarları, açıklıklar, çitler, nehir kıyıları, terk edilmiş tarlalar ve şehrin her yeri."
+  photos:
+    - file: "Elder berries (Sambucus nigra) - Flickr - S. Rae.jpg"
+      caption:
+        en: "Ripe elderberries"
+        de: "Reife Holunderbeeren"
+        tr: "Olgun mürver meyveleri"
   sources:
-    [
-      'https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/essen-und-trinken/natur/02698.html',
-    ]
+    - 'https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/essen-und-trinken/natur/02698.html'
+    - 'https://en.wikipedia.org/wiki/Sambucus_nigra'
 
 - id: apples-pears
   name: { en: Apples and pears, de: Äpfel und Birnen, tr: Elma ve armut }
@@ -153,7 +218,28 @@
   wiki: https://en.wikipedia.org/wiki/Rosa_canina
   window: { start: '09-01', end: '11-30' }
   confidence: general
-  sources: [general]
+  look:
+    en: "Arching stems with small hooked prickles. Oval red-orange hips, 1.5–2 cm, which stay on the bush for months and finally turn dark. The seeds inside are hairy; keep the hairs out of your mouth."
+    de: "Bogige Triebe mit kleinen hakigen Stacheln. Ovale, rotorange Hagebutten von 1,5–2 cm, die monatelang am Strauch bleiben und zuletzt dunkel werden. Die Kerne innen sind behaart; die Härchen nicht mitessen."
+    tr: "Küçük kancalı dikenleri olan kemerli dallar. 1,5–2 cm, oval, kırmızı-turuncu meyveler aylarca dalda kalır, sonunda koyulaşır. İçindeki çekirdekler tüylüdür; tüyleri yeme."
+  where:
+    en: "Sunny hedges, field edges and scrub. In deep shade the dog rose hardly flowers or fruits."
+    de: "Sonnige Hecken, Feldränder und Gebüsche. Im tiefen Schatten blüht und fruchtet die Hundsrose kaum."
+    tr: "Güneşli çitler, tarla kenarları ve çalılıklar. Derin gölgede köpek gülü pek çiçek ve meyve vermez."
+  photos:
+    - file: "Rosa canina hips TK 2023-10-15 1.jpg"
+      caption:
+        en: "A dog rose hip"
+        de: "Hagebutte der Hundsrose"
+        tr: "Köpek gülü meyvesi"
+    - file: "Rose hips in autumn.jpg"
+      caption:
+        en: "A bush full of hips in autumn"
+        de: "Ein Strauch voller Hagebutten im Herbst"
+        tr: "Sonbaharda kuşburnu dolu bir çalı"
+  sources:
+    - 'general'
+    - 'https://en.wikipedia.org/wiki/Rosa_canina'
 
 - id: sloes
   name: { en: Sloes, de: Schlehen, tr: Çakal eriği }
@@ -166,8 +252,29 @@
     en: Pick after the first frost; they taste less sour then.
     de: Nach dem ersten Frost pflücken; dann schmecken sie weniger herb.
     tr: İlk dondan sonra topla; o zaman daha az buruk olur.
+  look:
+    en: "A thorny shrub with very dark bark and stiff, tangled branches. The fruits are round, 10–12 mm, black with a blue waxy bloom, like tiny plums. Fresh they are very sour and dry the mouth; frost softens them."
+    de: "Dorniger Strauch mit sehr dunkler Rinde und steifen, verflochtenen Zweigen. Die Früchte sind rund, 10–12 mm, schwarz mit blauem Wachsreif, wie winzige Pflaumen. Frisch sehr sauer und herb; Frost macht sie milder."
+    tr: "Çok koyu kabuklu, sert ve birbirine dolanmış dalları olan dikenli bir çalı. Meyveleri yuvarlak, 10–12 mm, mavi mumsu bir buğuyla kaplı siyah; minik erik gibi. Tazeyken çok ekşi ve ağzı burar; don onları yumuşatır."
+  where:
+    en: "Sunny places: edges of paths and forests, hedges between fields, rocky slopes. Not in shady gorges or deep forest."
+    de: "Sonnige Stellen: Weg- und Waldränder, Hecken zwischen Feldern, felsige Hänge. Nicht in schattigen Schluchten oder im dichten Wald."
+    tr: "Güneşli yerler: yol ve orman kenarları, tarlalar arasındaki çitler, kayalık yamaçlar. Gölgeli vadilerde ya da sık ormanda olmaz."
+  photos:
+    - file: "DSC3853 Терен.jpg"
+      caption:
+        en: "Ripe sloes with their blue bloom"
+        de: "Reife Schlehen mit blauem Reif"
+        tr: "Mavi buğulu olgun çakal erikleri"
+    - file: "DSC3851 Терен.jpg"
+      caption:
+        en: "The thorns that give blackthorn its name"
+        de: "Die Dornen, nach denen der Schwarzdorn heißt"
+        tr: "Bitkiye adını veren dikenler"
   sources:
-    ['https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/essen-und-trinken/06897.html']
+    - 'https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/essen-und-trinken/06897.html'
+    - 'https://en.wikipedia.org/wiki/Prunus_spinosa'
+    - 'https://de.wikipedia.org/wiki/Schlehdorn'
 
 - id: rowan
   name: { en: Rowan berries, de: Vogelbeeren, tr: Kuş üvezi meyvesi }
