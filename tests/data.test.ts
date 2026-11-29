@@ -99,12 +99,19 @@ describe('calibration', () => {
   });
   it('only replaces general windows, per event', () => {
     const toad = bundle.events.find((e) => e.id === 'toad-migration')!;
-    const autumn = bundle.events.find((e) => e.id === 'cranes-autumn')!;
-    const b = applyCalibration(bundle, { 'toad-migration': c(1), 'cranes-spring': c(41) });
+    const flower = bundle.events.find((e) => e.id === 'elder-flower')!;
+    const b = applyCalibration(bundle, { 'toad-migration': c(1), baerlauch: c(56152) });
     expect(b.events.find((e) => e.id === 'toad-migration')!.window).toEqual(toad.window);
-    expect(b.events.find((e) => e.id === 'cranes-spring')!.window).toEqual(win);
-    expect(b.events.find((e) => e.id === 'cranes-autumn')!.window).toEqual(autumn.window);
+    expect(b.events.find((e) => e.id === 'baerlauch')!.window).toEqual(win);
+    expect(b.events.find((e) => e.id === 'elder-flower')!.window).toEqual(flower.window);
   });
+
+  it('keeps cranes on the hand-written window', () => {
+    const spring = bundle.events.find((e) => e.id === 'cranes-spring')!;
+    const b = applyCalibration(bundle, { 'cranes-spring': c(41) });
+    expect(b.events.find((e) => e.id === 'cranes-spring')!.window).toEqual(spring.window);
+  });
+
   it('skips events marked calibrate: false', () => {
     const larch = bundle.events.find((e) => e.id === 'larch-sloes')!;
     const b = applyCalibration(bundle, { 'larch-sloes': c(59747) });
