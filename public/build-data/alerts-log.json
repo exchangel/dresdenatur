@@ -1,0 +1,12 @@
+[
+ {
+  "id": "first_frost-2026-11-29",
+  "type": "first_frost",
+  "date": "2026-11-29",
+  "level": "likely",
+  "sentAt": "2026-11-29T20:01:58.054Z",
+  "values": {
+   "min": -0.6
+  }
+ }
+]
