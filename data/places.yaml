@@ -204,16 +204,75 @@
   beauty: 3
   tags: [table_mountain, viewpoint]
   info:
-    en: The only table mountain on the right bank of the Elbe (415 m) and the symbol of the national park.
-    de: Der einzige rechtselbische Tafelberg (415 m) und Symbol des Nationalparks.
-    tr: Elbe'nin sağ kıyısındaki tek masa dağı (415 m) ve milli parkın simgesi.
+    en: The only table mountain on the right bank of the Elbe (415 m) and the symbol of the national park. On top are two obelisks, the remains of a medieval castle and views on every side.
+    de: Der einzige rechtselbische Tafelberg (415 m) und Symbol des Nationalparks. Oben stehen zwei Obelisken, dazu Reste einer mittelalterlichen Burg und Aussichten in alle Richtungen.
+    tr: Elbe'nin sağ kıyısındaki tek masa dağı (415 m) ve milli parkın simgesi. Tepede iki dikilitaş, bir Orta Çağ kalesinin kalıntıları ve her yöne açılan manzaralar var.
   history:
     en: Augustus the Strong had steps cut into the south side in 1708. In 1756 the Saxon army surrendered to Prussia on the plain at its foot.
     de: August der Starke ließ 1708 Stufen in die Südseite schlagen. 1756 kapitulierte die sächsische Armee auf der Ebenheit am Fuß vor Preußen.
     tr: Güçlü August 1708'de güney yüzüne basamaklar oydurdu. 1756'da Sakson ordusu dağın eteğindeki düzlükte Prusya'ya teslim oldu.
+  facts:
+    - en: Peregrine falcons came back to Saxon Switzerland from here. Between 1989 and 1996, 69 young falcons were released from a cage in the east wall.
+      de: Von hier aus kehrte der Wanderfalke in die Sächsische Schweiz zurück. Zwischen 1989 und 1996 wurden 69 Jungfalken aus einem Käfig in der Ostwand ausgewildert.
+      tr: Gökdoğanlar Sächsische Schweiz'a buradan geri döndü. 1989 ile 1996 arasında doğu duvarındaki bir kafesten 69 genç doğan doğaya salındı.
   warnings: [np-trails, region-news]
   rules: true
   sources: ['https://de.wikipedia.org/wiki/Lilienstein']
+  children:
+    - id: obelisk-august
+      name:
+        {
+          en: Obelisk of Augustus the Strong,
+          de: Obelisk August des Starken,
+          tr: Güçlü August dikilitaşı,
+        }
+      coords: [50.92961, 14.08747]
+      osm_id: node/3148924565
+      info:
+        en: A 4 m obelisk on the east side of the plateau for the climb of Augustus the Strong in 1708. Lightning destroyed it in 1966; the copy has stood since 2008.
+        de: 4 m hoher Obelisk auf der Ostseite des Plateaus zur Besteigung durch August den Starken 1708. 1966 vom Blitz zerstört, seit 2008 steht eine Nachbildung.
+        tr: Platonun doğu tarafında, Güçlü August'un 1708'deki tırmanışı için dikilmiş 4 m'lik dikilitaş. 1966'da yıldırım yıktı; kopyası 2008'den beri duruyor.
+      facts:
+        - en: The small wind-bent pine next to it is one of the best-known photo spots in Saxon Switzerland.
+          de: Die kleine Wetterkiefer daneben ist eines der bekanntesten Fotomotive der Sächsischen Schweiz.
+          tr: Hemen yanındaki rüzgârdan eğilmiş küçük çam, Sächsische Schweiz'ın en bilinen fotoğraf noktalarından biri.
+      sources: ['https://de.wikipedia.org/wiki/Lilienstein']
+    - id: wettin-obelisk
+      name: { en: Wettin obelisk, de: Wettin-Obelisk, tr: Wettin dikilitaşı }
+      coords: [50.9297, 14.08402]
+      osm_id: node/466171430
+      info:
+        en: A 16 m column from 1889 for 800 years of the House of Wettin, shaped like a Saxon post milestone. Lightning has hit it several times; it got a lightning rod in 2000.
+        de: 16 m hohe Säule von 1889 zur 800-Jahr-Feier des Hauses Wettin, in der Form einer kursächsischen Postmeilensäule. Mehrmals vom Blitz getroffen, seit 2000 mit Blitzableiter.
+        tr: Wettin hanedanının 800. yılı için 1889'da dikilen 16 m'lik sütun; Saksonya'nın eski posta mil taşlarına benziyor. Birçok kez yıldırım çarptı, 2000'de paratoner takıldı.
+      sources: ['https://de.wikipedia.org/wiki/Lilienstein']
+    - id: burg-lilienstein
+      name: { en: Lilienstein castle, de: Burg Lilienstein, tr: Lilienstein kalesi }
+      coords: [50.93046, 14.08333]
+      osm_id: node/9580649786
+      info:
+        en: Traces of a small Bohemian castle from around 1200, given up by about 1550. Look for the slots for beams cut into the rock ledges.
+        de: Reste einer kleinen böhmischen Burg aus der Zeit um 1200, um 1550 aufgegeben. In den Felsvorsprüngen sind noch Aussparungen für Balken zu sehen.
+        tr: 1200 civarından kalma küçük bir Bohem kalesinin izleri; 1550 dolaylarında terk edildi. Kaya çıkıntılarına oyulmuş kiriş yuvalarına bak.
+      sources: ['https://de.wikipedia.org/wiki/Lilienstein']
+    - id: lilienstein-westecke
+      name: { en: West corner, de: Westecke, tr: Batı köşesi }
+      coords: [50.9308, 14.08172]
+      osm_id: node/300518510
+      info:
+        en: Viewpoint at the west corner, looking over the Bärensteine and Rauenstein towards Dresden. The wall below is one of only three massif walls in Saxon Switzerland where climbing is allowed.
+        de: Aussicht an der Westecke über Bärensteine und Rauenstein bis Dresden. Die Wand darunter ist eine von nur drei Massivwänden der Sächsischen Schweiz, an denen Klettern erlaubt ist.
+        tr: Batı köşesindeki seyir noktası; Bärensteine ve Rauenstein üzerinden Dresden'e bakıyor. Alttaki duvar, Sächsische Schweiz'da tırmanışa izin verilen yalnızca üç ana kaya duvarından biri.
+      sources: ['https://de.wikipedia.org/wiki/Lilienstein']
+    - id: petermannhoehle
+      name: { en: Petermannhöhle, de: Petermannhöhle, tr: Petermannhöhle mağarası }
+      coords: [50.92899, 14.08966]
+      osm_id: node/1280475658
+      info:
+        en: Cave at the east foot of the mountain, widened at the end of the 19th century by digging out sand for scouring and strewing.
+        de: Höhle am Ostfuß des Berges, Ende des 19. Jahrhunderts durch Sandabbau für Scheuer- und Streusand erweitert.
+        tr: Dağın doğu eteğinde bir mağara; 19. yüzyılın sonunda ovma ve serpme kumu için kum kazılarak genişletildi.
+      sources: ['https://de.wikipedia.org/wiki/Lilienstein']
 
 - id: pfaffenstein
   name:
@@ -230,30 +289,107 @@
   beauty: 3
   tags: [table_mountain, rock_needle]
   info:
-    en: Table mountain (435 m) south of Königstein with a 1904 stone tower and the Barbarine rock needle.
-    de: Tafelberg (435 m) südlich von Königstein mit Steinturm von 1904 und der Felsnadel Barbarine.
-    tr: Königstein'ın güneyinde bir masa dağı (435 m); 1904 yapımı taş kule ve Barbarine kaya iğnesi burada.
+    en: Table mountain (435 m) south of Königstein, called "Saxon Switzerland in miniature". On a plateau of about twelve hectares there is a 29 m stone tower, a mountain inn, caves, a wall some 3000 years old and, at the south tip, the Barbarine rock needle. Three ways lead up, the Nadelöhr from the north and the Klammweg and Bequemer Weg from the west, so you can go up one and down another.
+    de: Tafelberg (435 m) südlich von Königstein, auch "Sächsische Schweiz im Kleinen" genannt. Auf dem etwa zwölf Hektar großen Plateau stehen ein 29 m hoher Steinturm und ein Berggasthof, dazu Höhlen, ein etwa 3000 Jahre alter Wall und an der Südspitze die Felsnadel Barbarine. Drei Aufstiege führen hinauf, das Nadelöhr von Norden sowie Klammweg und Bequemer Weg von Westen. Man kann also auf einem hoch und auf einem anderen hinunter.
+    tr: Königstein'ın güneyinde, "minyatür Sächsische Schweiz" diye anılan bir masa dağı (435 m). Yaklaşık on iki hektarlık platoda 29 m'lik taş bir kule, bir dağ lokantası, mağaralar, 3000 yıllık bir sur ve güney ucunda Barbarine kaya iğnesi var. Yukarı üç yol çıkıyor; kuzeyden Nadelöhr, batıdan Klammweg ve Bequemer Weg. Birinden çıkıp ötekinden inmek kolay.
+  facts:
+    - en: People lived on the plateau about 3000 years ago (Lusatian culture). Digs since 1896 found stone axes, pots, a grinding stone and two bronze arm rings.
+      de: Vor etwa 3000 Jahren war das Plateau besiedelt (Lausitzer Kultur). Seit 1896 fanden sich Steinbeile, Gefäße, ein Mahlstein und zwei bronzene Armringe.
+      tr: Plato yaklaşık 3000 yıl önce yerleşim yeriydi (Lusatia kültürü). 1896'dan beri yapılan kazılarda taş baltalar, kaplar, bir öğütme taşı ve iki bronz bilezik bulundu.
+    - en: Before the Second World War this was the best-known peregrine falcon site in the sandstone mountains. The falcons died out in the region by 1972 and have nested here again since 1993, mostly in the south-east walls.
+      de: Vor dem Zweiten Weltkrieg war der Pfaffenstein das bekannteste Wanderfalken-Brutrevier im Elbsandstein. 1972 war der Falke in der Region ausgestorben; seit 1993 brütet er wieder hier, vor allem in den Wänden der Südostseite.
+      tr: İkinci Dünya Savaşı'ndan önce burası kumtaşı dağlarının en bilinen gökdoğan yuvalama yeriydi. Gökdoğan 1972'de bölgede tükendi; 1993'ten beri yine burada, çoğunlukla güneydoğu duvarlarında yuva yapıyor.
+    - en: The mountain inn has a small exhibition on the geology and fossils of Saxon Switzerland, made with the Dresden Museum of Mineralogy and Geology.
+      de: Im Berggasthof gibt es eine kleine Ausstellung zu Geologie und Fossilien der Sächsischen Schweiz, gestaltet mit dem Museum für Mineralogie und Geologie Dresden.
+      tr: Dağ lokantasında, Dresden Mineraloji ve Jeoloji Müzesi ile birlikte hazırlanmış, Sächsische Schweiz'ın jeolojisi ve fosilleri üzerine küçük bir sergi var.
   warnings: [region-news]
   sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
   children:
-    - id: barbarine
-      name: { en: Barbarine, de: Barbarine, tr: Barbarine }
-      coords: [50.89654, 14.08191]
-      osm_id: node/251874449
-      info:
-        en: A 43 m rock needle. Climbing it has been banned since 1975 because of erosion.
-        de: 43 m hohe Felsnadel. Wegen Erosion seit 1975 für Kletterer gesperrt.
-        tr: 43 m yüksekliğinde kaya iğnesi. Aşınma yüzünden 1975'ten beri tırmanış yasak.
-      sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
     - id: nadeloehr-pfaffenstein
       name:
         { en: Nadelöhr (Pfaffenstein), de: Nadelöhr (Pfaffenstein), tr: Nadelöhr (Pfaffenstein) }
       coords: [50.90163, 14.08004]
       osm_id: way/340860383
       info:
-        en: A tight passage with steps up the rock, opened in 1897 to make the climb easier.
-        de: Enger Durchgang mit Stufen durch den Fels, 1897 für den leichteren Aufstieg erschlossen.
-        tr: Kayanın içinden basamaklarla geçen dar bir geçit; çıkışı kolaylaştırmak için 1897'de açıldı.
+        en: The quickest way up, from the north. About 570 uneven steps, so narrow near the top that two people cannot pass, then fixed iron ladders through a tight horizontal hole in the rock. Opened in 1897.
+        de: Der schnellste Aufstieg, von Norden. Rund 570 ungleich hohe Stufen, oben so eng, dass zwei Personen nicht nebeneinander passen, zuletzt über feste Eisenleitern durch ein enges waagerechtes Felsloch. 1897 erschlossen.
+        tr: Kuzeyden en kısa çıkış yolu. Yaklaşık 570 düzensiz basamak; yukarılarda iki kişinin yan yana sığamayacağı kadar dar, sonunda sabit demir merdivenlerle kayadaki dar, yatay bir delikten geçiliyor. 1897'de açıldı.
+      sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
+    - id: aussichtsturm-pfaffenstein
+      name:
+        {
+          en: Lookout tower (Pfaffenstein),
+          de: Aussichtsturm (Pfaffenstein),
+          tr: Seyir kulesi (Pfaffenstein),
+        }
+      coords: [50.89922, 14.08059]
+      osm_id: way/103846805
+      info:
+        en: A 29 m sandstone tower next to the inn, opened on 7 August 1904 in place of a wooden tower from 1894. The stone was cut on the spot during the winter before. The view is best to the east and west; trees block the rest.
+        de: 29 m hoher Sandsteinturm neben dem Gasthof, am 7. August 1904 anstelle eines Holzturms von 1894 geweiht. Die Steine wurden im Winter davor an Ort und Stelle gebrochen. Die Sicht ist nach Osten und Westen am besten, sonst stehen Bäume im Weg.
+        tr: Lokantanın yanında 29 m'lik kumtaşı kule; 1894'teki ahşap kulenin yerine 7 Ağustos 1904'te açıldı. Taşları bir önceki kış oracıkta kesildi. Manzara en iyi doğuya ve batıya; diğer yönleri ağaçlar kapatıyor.
+      sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
+    - id: barbarine
+      name: { en: Barbarine, de: Barbarine, tr: Barbarine }
+      coords: [50.89654, 14.08191]
+      osm_id: node/251874449
+      info:
+        en: A 43 m rock needle at the south tip and the landmark of the Pfaffenstein, best seen from the Barbarine viewpoint on the plateau edge opposite. First climbed in 1905; closed to climbers since 1975 because of erosion.
+        de: 43 m hohe Felsnadel an der Südspitze und Wahrzeichen des Pfaffensteins, am besten von der Barbarinen-Aussicht gegenüber zu sehen. 1905 erstmals bestiegen, wegen Erosion seit 1975 für Kletterer gesperrt.
+        tr: Güney uçta 43 m'lik kaya iğnesi ve Pfaffenstein'ın simgesi; en iyi karşıdaki plato kenarında bulunan Barbarine seyir noktasından görünüyor. İlk kez 1905'te tırmanıldı; aşınma yüzünden 1975'ten beri tırmanış yasak.
+      facts:
+        - en: The old name of the mountain, Jungfernstein, comes from a legend. A girl sent to church picked blueberries up here instead, and her mother cursed her into stone.
+          de: Der alte Name des Berges, Jungfernstein, geht auf eine Sage zurück. Ein Mädchen sollte zur Kirche, suchte aber hier oben Heidelbeeren, und die Mutter verfluchte es zu Stein.
+          tr: Dağın eski adı Jungfernstein bir efsaneden geliyor. Kiliseye gönderilen bir kız onun yerine burada yaban mersini toplamış, annesi de onu taşa dönmesi için lanetlemiş.
+      sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
+    - id: goldschmidthoehle
+      name: { en: Goldschmidthöhle, de: Goldschmidthöhle, tr: Goldschmidthöhle mağarası }
+      coords: [50.90097, 14.08112]
+      osm_id: node/297447582
+      info:
+        en: A cave about ten metres deep on the east side, the only one of the Pfaffenstein caves you can walk into without climbing gear.
+        de: Gut zehn Meter tiefe Höhle auf der Ostseite, die einzige Höhle am Pfaffenstein, die man ohne Kletterausrüstung betreten kann.
+        tr: Doğu tarafında, on metreyi biraz aşan derinlikte bir mağara; Pfaffenstein'da tırmanış ekipmanı olmadan girilebilen tek mağara.
+      facts:
+        - en: It is named after Friedrich Eduard Goldschmidt, a forger who broke out of Königstein jail in September 1854 and is said to have printed fake banknotes up here. He was caught in Dresden that November.
+          de: Benannt nach Friedrich Eduard Goldschmidt, einem Fälscher, der im September 1854 aus dem Gefängnis in Königstein floh und hier oben falsche Geldscheine hergestellt haben soll. Im November wurde er in Dresden gefasst.
+          tr: Adını, Eylül 1854'te Königstein hapishanesinden kaçıp burada sahte para bastığı söylenen kalpazan Friedrich Eduard Goldschmidt'ten alıyor. Aynı yılın kasımında Dresden'de yakalandı.
+      sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
+    - id: klammweg-pfaffenstein
+      name: { en: Klammweg, de: Klammweg, tr: Klammweg }
+      coords: [50.89936, 14.08022]
+      osm_id: way/103839332
+      info:
+        en: A way up from 1913 through rock clefts, with small bridges across them. It comes out right opposite the inn and the tower. Look for the Fallbeil, a block that got stuck in the cleft as it fell.
+        de: Aufstieg von 1913 durch Felsspalten, teils über Stege. Er endet direkt gegenüber von Gasthof und Turm. Markantester Fels ist das Fallbeil, ein beim Herabstürzen in der Klamm stecken gebliebener Block.
+        tr: 1913'ten kalma, kaya yarıklarının içinden ve üstlerindeki küçük köprülerden geçen bir çıkış yolu. Tam lokantanın ve kulenin karşısında çıkıyor. Düşerken yarığa sıkışıp kalmış Fallbeil kayasına bak.
+      sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
+    - id: jaeckel-medaillon
+      name: { en: Jäckel medallion, de: Jäckel-Medaillon, tr: Jäckel madalyonu }
+      coords: [50.89892, 14.07903]
+      osm_id: node/3123677759
+      info:
+        en: A marble medallion from 1881 on the Jäckelfels, where the Klammweg leaves the Bequemer Weg. It honours Carl Gottlob Jäckel, the guide who laid out the first paths and was called the "mountain spirit of the Pfaffenstein".
+        de: Marmormedaillon von 1881 am Jäckelfels, wo der Klammweg vom Bequemen Weg abzweigt. Es ehrt Carl Gottlob Jäckel, den Führer, der die ersten Wege anlegte und "Berggeist vom Pfaffenstein" genannt wurde.
+        tr: Klammweg'in Bequemer Weg'den ayrıldığı Jäckelfels kayasında 1881 tarihli mermer madalyon. İlk patikaları açan ve "Pfaffenstein'ın dağ ruhu" diye anılan rehber Carl Gottlob Jäckel'in anısına.
+      sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
+    - id: bronzezeit-wall
+      name: { en: Bronze Age wall, de: Bronzezeitlicher Wall, tr: Tunç Çağı suru }
+      coords: [50.89884, 14.07728]
+      osm_id: way/1450695663
+      info:
+        en: A 200 m half circle of earth by the Bequemer Weg on the west side, about 3000 years old. It probably closed off the only way onto the plateau. The only prehistoric thing on the mountain you can still see.
+        de: Etwa 200 m langer halbkreisförmiger Wall am Bequemen Weg auf der Westseite, rund 3000 Jahre alt. Er sperrte vermutlich den einzigen Zugang zum Plateau ab. Das einzige noch sichtbare vorgeschichtliche Relikt am Berg.
+        tr: Batı tarafında, Bequemer Weg'in yanında yaklaşık 3000 yıllık, 200 m'lik yarım daire biçiminde bir toprak sur. Muhtemelen platoya çıkan tek yolu kapatıyordu. Dağda hâlâ görülebilen tek tarih öncesi kalıntı.
+      sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
+    - id: kleiner-kuhstall-pfaffenstein
+      name: { en: Kleiner Kuhstall, de: Kleiner Kuhstall, tr: Kleiner Kuhstall }
+      coords: [50.89869, 14.07905]
+      osm_id: node/733165774
+      info:
+        en: A small cave of fallen blocks on the west side, open at both ends.
+        de: Kleine Trümmerhöhle auf der Westseite, nach zwei Seiten offen.
+        tr: Batı tarafında, iki ucu açık, düşmüş kaya bloklarından oluşan küçük bir mağara.
       sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
 
 - id: gohrisch
@@ -266,15 +402,57 @@
   beauty: 3
   tags: [table_mountain, quiet]
   info:
-    en: Table mountain (448 m). First written as "Gohrischer Stein" in 1496; the summit paths date from 1886.
-    de: Tafelberg (448 m). 1496 erstmals als "Gohrischer Stein" erwähnt; die Gipfelwege stammen von 1886.
-    tr: Masa dağı (448 m). İlk kez 1496'da "Gohrischer Stein" olarak geçiyor; zirve yolları 1886'dan.
+    en: Table mountain (448 m). First written as "Gohrischer Stein" in 1496; the summit paths date from 1886. On top there is a weather vane viewpoint, a shelter and a cave; the view takes in almost all of Saxon Switzerland.
+    de: Tafelberg (448 m). 1496 erstmals als "Gohrischer Stein" erwähnt; die Gipfelwege stammen von 1886. Oben gibt es die Wetterfahnenaussicht, eine Schutzhütte und eine Höhle; der Blick reicht über fast die ganze Sächsische Schweiz.
+    tr: Masa dağı (448 m). İlk kez 1496'da "Gohrischer Stein" olarak geçiyor; zirve yolları 1886'dan. Tepede rüzgârgüllü bir seyir noktası, bir sığınak ve bir mağara var; manzara neredeyse bütün Sächsische Schweiz'ı kapsıyor.
   facts:
-    - en: The Schwedenhöhle cave was a hiding place during the Thirty Years' War.
-      de: Die Schwedenhöhle war im Dreißigjährigen Krieg ein Versteck.
-      tr: Schwedenhöhle mağarası Otuz Yıl Savaşları'nda bir saklanma yeriydi.
+    - en: There are three ways up, fixed with steps and handles since 1886. The Alter Aufstieg in the south-west is the easiest, the one through the Falkenschlucht the hardest.
+      de: Drei Aufstiege, seit 1886 mit Trittstufen und Griffbügeln befestigt. Der Alte Aufstieg im Südwesten ist der bequemste, der durch die Falkenschlucht der anspruchsvollste.
+      tr: Yukarı üç yol çıkıyor; 1886'dan beri basamak ve tutamaklarla sağlamlaştırılmış. Güneybatıdaki Alter Aufstieg en kolayı, Falkenschlucht'tan geçen en zoru.
   warnings: [region-news]
   sources: ['https://de.wikipedia.org/wiki/Gohrisch_(Berg)']
+  children:
+    - id: wetterfahne-gohrisch
+      name:
+        {
+          en: Weather vane viewpoint,
+          de: Wetterfahnenaussicht,
+          tr: Rüzgârgülü seyir noktası,
+        }
+      coords: [50.90174, 14.11058]
+      osm_id: node/264143093
+      info:
+        en: The west viewpoint, named after its weather vane. The first one went up in the late 19th century; the one there now, the sixth, since 1985.
+        de: Die Westaussicht, benannt nach ihrer Wetterfahne. Die erste stand vermutlich schon Ende des 19. Jahrhunderts; die jetzige, die sechste, seit 1985.
+        tr: Adını rüzgârgülünden alan batı seyir noktası. İlki muhtemelen 19. yüzyılın sonunda kondu; şimdiki, altıncısı, 1985'ten beri orada.
+      sources: ['https://de.wikipedia.org/wiki/Gohrisch_(Berg)']
+    - id: schwedenhoehle-gohrisch
+      name: { en: Schwedenhöhle, de: Schwedenhöhle, tr: Schwedenhöhle mağarası }
+      coords: [50.90124, 14.11221]
+      osm_id: node/3123677297
+      info:
+        en: A cleft cave on the summit where people from the villages around hid for a while during the Thirty Years' War.
+        de: Klufthöhle auf dem Gipfel, im Dreißigjährigen Krieg kurzzeitig Zuflucht für die Bewohner der Umgebung.
+        tr: Zirvede bir yarık mağara; Otuz Yıl Savaşları sırasında çevre köylerin halkı bir süre burada saklandı.
+      sources: ['https://de.wikipedia.org/wiki/Gohrisch_(Berg)']
+    - id: pavillon-gohrisch
+      name: { en: Shelter (Gohrisch), de: Schutzhütte (Gohrisch), tr: Sığınak (Gohrisch) }
+      coords: [50.90075, 14.11258]
+      osm_id: node/3123677296
+      info:
+        en: Small octagonal shelter at the east view, first built in 1888 and rebuilt on the same spot in 1998.
+        de: Kleine achteckige Schutzhütte an der Ostaussicht, zuerst 1888 errichtet und 1998 an gleicher Stelle neu gebaut.
+        tr: Doğu manzarasında küçük, sekizgen bir sığınak; ilk kez 1888'de yapıldı, 1998'de aynı yere yeniden kuruldu.
+      sources: ['https://de.wikipedia.org/wiki/Gohrisch_(Berg)']
+    - id: specksteinstollen
+      name: { en: Specksteinstollen, de: Specksteinstollen, tr: Specksteinstollen galerisi }
+      coords: [50.90143, 14.11476]
+      osm_id: node/632600499
+      info:
+        en: An old mining tunnel on the east side, dug where a seam of basalt meets the sandstone, probably while looking for iron ore. It may be the mine mentioned in 1583. Closed off since the 1990s as a winter roost for bats.
+        de: Alter Stollen auf der Ostseite, dort angelegt, wo Basalt auf den Sandstein trifft, vermutlich als Suchstollen auf Eisenerz. Vielleicht die 1583 genannte Grube. Seit den 1990er Jahren als Winterquartier für Fledermäuse verschlossen.
+        tr: Doğu tarafında, bazaltın kumtaşıyla buluştuğu yerde açılmış eski bir maden galerisi; muhtemelen demir cevheri aramak için kazıldı. 1583'te adı geçen maden bu olabilir. 1990'lardan beri yarasaların kış barınağı olarak kapalı.
+      sources: ['https://de.wikipedia.org/wiki/Gohrisch_(Berg)']
 
 - id: papststein
   name: { en: Papststein, de: Papststein, tr: Papststein }
@@ -289,8 +467,22 @@
     en: Table mountain (451 m) on stage 6 of the Painters' Way. A rock fall of up to 4000 m³ came down in 1972.
     de: Tafelberg (451 m) auf Etappe 6 des Malerwegs. 1972 ging ein Felssturz von bis zu 4000 m³ nieder.
     tr: Ressamlar Yolu'nun 6. etabındaki masa dağı (451 m). 1972'de 4000 m³'e varan bir kaya düşmesi oldu.
+  facts:
+    - en: The mountain inn on top has been there since 1862. The concrete tower next to it is a fire lookout and not open to the public.
+      de: Das Berggasthaus oben besteht seit 1862. Der Betonturm daneben ist ein Feuerwachturm und nicht öffentlich zugänglich.
+      tr: Tepedeki dağ lokantası 1862'den beri var. Yanındaki beton kule bir yangın gözetleme kulesi ve halka açık değil.
   warnings: [region-news]
   sources: ['https://de.wikipedia.org/wiki/Papststein']
+  children:
+    - id: felssturz-papststein
+      name: { en: Rock fall of 1972, de: Felssturz von 1972, tr: 1972 kaya düşmesi }
+      coords: [50.90078, 14.12274]
+      osm_id: way/664216212
+      info:
+        en: On 17 January 1972 a wall about 15 m high and 12 m wide broke off the south side. The gap it tore through the forest, more than 30 m wide, can still be seen.
+        de: Am 17. Januar 1972 brach an der Südseite eine etwa 15 m hohe und 12 m breite Wand ab. Die über 30 m breite Schneise im Wald ist bis heute zu sehen.
+        tr: 17 Ocak 1972'de güney yüzünden yaklaşık 15 m yüksekliğinde, 12 m genişliğinde bir duvar koptu. Ormanda açtığı 30 m'den geniş boşluk hâlâ görülüyor.
+      sources: ['https://de.wikipedia.org/wiki/Papststein']
 
 - id: kaiserkrone
   name: { en: Kaiserkrone, de: Kaiserkrone, tr: Kaiserkrone }

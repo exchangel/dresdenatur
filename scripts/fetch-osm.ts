@@ -75,6 +75,16 @@ function metres(a: [number, number], b: [number, number]): number {
   return Math.hypot(dLat, dLon);
 }
 
+async function fromOsmApi(id: string): Promise<{ lat: string; lon: string } | undefined> {
+  if (!id.startsWith('node/')) return undefined;
+  const res = await fetch(`https://api.openstreetmap.org/api/0.6/${id}.json`, {
+    headers: UA,
+  });
+  if (!res.ok) return undefined;
+  const el = ((await res.json()) as { elements: { lat: number; lon: number }[] }).elements[0];
+  return el && { lat: String(el.lat), lon: String(el.lon) };
+}
+
 async function checkCoords() {
   const places = parse(readFileSync(join(root, 'data', 'places.yaml'), 'utf8')) as YPlace[];
   const all = places.flatMap((p) => [p, ...(p.children ?? [])]).filter((p) => p.osm_id);
@@ -84,7 +94,8 @@ async function checkCoords() {
     const rows = await lookup(chunk.map((p) => toNominatim(p.osm_id!)));
     const byId = new Map(rows.map((r) => [`${r.osm_type}/${r.osm_id}`, r]));
     for (const p of chunk) {
-      const r = byId.get(p.osm_id!);
+      // Nominatim leaves out some small things (an old mine adit, for one); ask the OSM API.
+      const r = byId.get(p.osm_id!) ?? (await fromOsmApi(p.osm_id!));
       if (!r) {
         // Nominatim does not index route relations (hiking trails), so those are skipped.
         if (p.osm_id!.startsWith('relation/')) console.log(`  ${p.id}: ${p.osm_id} skipped`);
