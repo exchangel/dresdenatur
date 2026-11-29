@@ -77,7 +77,17 @@ export function buildDigest(bundle: Bundle, today: string, weather: AlertResult[
     return !occ || occ.end >= start;
   });
 
-  const weatherInWeek = weather.filter((w) => inWeek(w.date, addDays(start, -1), end));
+  // Sea-of-clouds alerts are dated the evening before, so Sunday evening belongs to Monday morning.
+  // First frost only counts once.
+  const weatherInWeek = weather
+    .filter(
+      (w) =>
+        inWeek(w.date, start, end) || (w.type === 'sea_of_clouds' && w.date === addDays(start, -1)),
+    )
+    .filter(
+      (w, i, all) =>
+        w.type !== 'first_frost' || all.findIndex((x) => x.type === 'first_frost') === i,
+    );
 
   return {
     weekStart: start,

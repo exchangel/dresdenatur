@@ -98,6 +98,19 @@ describe('digest content', () => {
     ]);
     expect(d.weather).toHaveLength(1);
   });
+
+  it('keeps Sunday sea of clouds and only the first frost', () => {
+    const d = buildDigest(makeBundle(), '2027-10-15', [
+      { type: 'sea_of_clouds', date: '2027-10-17', level: 'possible', values: {} },
+      { type: 'first_frost', date: '2027-10-17', level: 'likely', values: {} },
+      { type: 'first_frost', date: '2027-10-19', level: 'likely', values: {} },
+      { type: 'first_frost', date: '2027-10-20', level: 'likely', values: {} },
+    ]);
+    expect(d.weather.map((w) => [w.type, w.date])).toEqual([
+      ['sea_of_clouds', '2027-10-17'],
+      ['first_frost', '2027-10-19'],
+    ]);
+  });
 });
 
 describe('Berlin time', () => {
