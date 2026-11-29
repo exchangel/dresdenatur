@@ -18,7 +18,9 @@ export interface SpotFile {
 
 const CELL_LAT = 0.01;
 const CELL_LON = 0.015;
-const KEEP = 8;
+// Enough squares for "which trees grow near this place"; event pages show the first eight.
+const KEEP = 60;
+const PAGES = 3;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 interface Obs {
@@ -27,7 +29,7 @@ interface Obs {
   observed_on: string | null;
 }
 
-async function observations(taxon: number): Promise<Obs[]> {
+async function page(taxon: number, n: number): Promise<Obs[]> {
   const q = new URLSearchParams({
     ...Object.fromEntries(Object.entries(INAT.box).map(([k, v]) => [k, String(v)])),
     taxon_id: String(taxon),
@@ -35,6 +37,7 @@ async function observations(taxon: number): Promise<Obs[]> {
     acc_below: '1000',
     per_page: '200',
     order_by: 'observed_on',
+    page: String(n),
   });
   for (let attempt = 0; attempt < 3; attempt++) {
     const res = await fetch(`https://api.inaturalist.org/v1/observations?${q}`, {
@@ -46,6 +49,17 @@ async function observations(taxon: number): Promise<Obs[]> {
     await sleep(10_000 * (attempt + 1));
   }
   throw new Error('iNaturalist kept failing');
+}
+
+// Newest first, up to 600 records per species.
+async function observations(taxon: number): Promise<Obs[]> {
+  const all: Obs[] = [];
+  for (let n = 1; n <= PAGES; n++) {
+    const got = await page(taxon, n);
+    all.push(...got);
+    if (got.length < 200) break;
+  }
+  return all;
 }
 
 export function cluster(obs: Obs[]): { total: number; spots: Spot[] } {
@@ -88,7 +102,11 @@ export function cluster(obs: Obs[]): { total: number; spots: Spot[] } {
 }
 
 export function taxaOf(b: Bundle): number[] {
-  const ids = [...b.events.map((e) => e.taxon_id), ...b.foraging.map((f) => f.taxon_id)];
+  const ids = [
+    ...b.events.map((e) => e.taxon_id),
+    ...b.foraging.map((f) => f.taxon_id),
+    ...b.trees.map((tr) => tr.taxon_id),
+  ];
   return [...new Set(ids.filter((x): x is number => x !== null))].sort((a, b) => a - b);
 }
 

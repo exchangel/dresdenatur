@@ -3,6 +3,7 @@ import { pick, t, treeNames } from '../i18n';
 import { useAppState } from '../store/state';
 import { CheckBlock, Sources, useLang, isChecked } from '../ui/parts';
 import { href } from '../ui/router';
+import { SpotList } from '../ui/spots';
 
 const svgs = import.meta.glob('../icons/trees/*.svg', {
   query: '?raw',
@@ -142,6 +143,11 @@ export function TreeView({ id }: { id: string }) {
           Flora Incognita
         </a>
       </div>
+      <section>
+        <h2>{t(lang, 'spots.title')}</h2>
+        <p class="muted">{t(lang, 'spots.hint')}</p>
+        <SpotList taxon={tr.taxon_id} bundle={bundle!} lang={lang} />
+      </section>
       <CheckBlock
         target={`tree:${tr.id}`}
         label={isChecked(`tree:${tr.id}`) ? undefined : t(lang, 'trees.lookedAt')}

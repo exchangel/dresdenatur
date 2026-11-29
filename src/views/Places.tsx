@@ -3,6 +3,7 @@ import { activeRange } from '../lib/season';
 import { eventName, pick, t } from '../i18n';
 import { beautyOverrides, saveRecord, useAppState, checksFor } from '../store/state';
 import { CheckBlock, CheckItem, Sources, WarningLinks, useLang, isChecked } from '../ui/parts';
+import { TreesNear } from '../ui/spots';
 import { href, go } from '../ui/router';
 import { todayISO } from '../ui/time';
 import type { Place } from '../lib/schema';
@@ -161,6 +162,8 @@ export function PlaceView({ id }: { id: string }) {
           </ul>
         </section>
       )}
+
+      <TreesNear coords={p.coords} bundle={bundle!} lang={lang} />
 
       {p.history && (
         <section>

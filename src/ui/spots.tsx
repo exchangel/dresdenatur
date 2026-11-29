@@ -35,10 +35,10 @@ export interface Spot {
   last: string;
   box: [number, number, number, number];
 }
-type SpotFile = { updated: string; taxa: Record<string, { total: number; spots: Spot[] }> };
+export type SpotFile = { updated: string; taxa: Record<string, { total: number; spots: Spot[] }> };
 
 let spotFile: Promise<SpotFile | null> | null = null;
-function loadSpots() {
+export function loadSpots() {
   spotFile ??= fetch(`${base}build-data/inat-spots.json`)
     .then((r) => (r.ok ? (r.json() as Promise<SpotFile>) : null))
     .catch(() => null);
@@ -78,6 +78,46 @@ export function describe(
   };
 }
 
+const NEAR_KM = 3;
+
+// Guide trees with iNaturalist records within 3 km of a place, most records first.
+export function TreesNear({
+  coords,
+  bundle,
+  lang,
+}: {
+  coords: [number, number];
+  bundle: Bundle;
+  lang: Lang;
+}) {
+  const [file, setFile] = useState<SpotFile | null>(null);
+  useEffect(() => void loadSpots().then(setFile), []);
+  if (!file) return null;
+  const found = bundle.trees
+    .map((tr) => ({
+      tr,
+      n: (file.taxa[tr.taxon_id]?.spots ?? [])
+        .filter((s) => km(coords, [s.lat, s.lon]) <= NEAR_KM)
+        .reduce((sum, s) => sum + s.n, 0),
+    }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n);
+  if (!found.length) return null;
+  return (
+    <section>
+      <h2>{t(lang, 'place.trees')}</h2>
+      <p class="muted">{t(lang, 'place.treesHint', { km: NEAR_KM })}</p>
+      <div class="chips">
+        {found.map(({ tr, n }) => (
+          <a class="chip" href={href('tree', tr.id)}>
+            {pick(tr.name, lang)} <span>{n}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function SpotList({
   taxon,
   label,
@@ -101,7 +141,7 @@ export function SpotList({
         <p class="muted">{t(lang, 'spots.none')}</p>
       ) : (
         <ul class="checks">
-          {data.spots.map((s) => {
+          {data.spots.slice(0, 8).map((s) => {
             const where = describe(bundle, s.lat, s.lon, lang);
             const [swlat, swlng, nelat, nelng] = s.box;
             return (
