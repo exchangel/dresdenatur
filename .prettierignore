@@ -4,3 +4,4 @@ dev-dist
 public/build-data
 package-lock.json
 src/icons/trees
+data

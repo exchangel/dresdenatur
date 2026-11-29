@@ -1,0 +1,32 @@
+{
+ "paintings/wanderer.jpg": {
+  "file": "Caspar David Friedrich - Wanderer above the Sea of Fog.jpeg",
+  "license": "Public domain",
+  "artist": "Caspar David Friedrich",
+  "page": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg"
+ },
+ "paintings/friedrich-uttewalde.jpg": {
+  "file": "Caspar David Friedrich - Felsentor im Uttewalder Grund.jpg",
+  "license": "Public domain",
+  "artist": "Caspar David Friedrich",
+  "page": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Felsentor_im_Uttewalder_Grund.jpg"
+ },
+ "paintings/friedrich-elbtal.jpg": {
+  "file": "Caspar David Friedrich - Ausblick ins Elbtal (1807).jpg",
+  "license": "Public domain",
+  "artist": "Caspar David Friedrich",
+  "page": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Ausblick_ins_Elbtal_(1807).jpg"
+ },
+ "paintings/dahl-schlucht.jpg": {
+  "file": "Johan Christian Claussen Dahl - Schlucht in der Sächsischen Schweiz (Neue Pinakothek, München).jpg",
+  "license": "Public domain",
+  "artist": "Johan Christian Dahl",
+  "page": "https://commons.wikimedia.org/wiki/File:Johan_Christian_Claussen_Dahl_-_Schlucht_in_der_S%C3%A4chsischen_Schweiz_(Neue_Pinakothek,_M%C3%BCnchen).jpg"
+ },
+ "paintings/hammer-amselfall.jpg": {
+  "file": "Hammer CG (C01)Amselfall.jpg",
+  "license": "Public domain",
+  "artist": "Christian Gottlob Hammer",
+  "page": "https://commons.wikimedia.org/wiki/File:Hammer_CG_(C01)Amselfall.jpg"
+ }
+}

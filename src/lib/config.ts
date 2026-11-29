@@ -12,8 +12,8 @@ export const ALERT_CONFIG = {
     maxWind: 3, // m/s
     minInversion: 1, // K, 925 hPa (or summit) warmer than the valley
     likelyHours: 2,
-    // Elbe at Bad Schandau and the Bastei; coordinates from OpenStreetMap.
-    valley: { lat: 50.9178, lon: 14.1525 },
+    // Elbe at the Bad Schandau Elbkai pier (OpenStreetMap node 27453043).
+    valley: { lat: 50.9166, lon: 14.1521 },
     viewpoints: ['bastei', 'lilienstein', 'schrammsteine', 'gamrig'],
   },
   frogNight: {

@@ -360,8 +360,8 @@
 - id: schrammsteine
   name: { en: Schrammsteine, de: Schrammsteine, tr: Schrammsteine }
   region: saxon_switzerland
-  coords: [50.91317, 14.20396]
-  osm_id: relation/11986773
+  coords: [50.91244, 14.20431]
+  osm_id: node/1608214522
   start_stops:
     - { name: 'Bad Schandau (S1)', coords: [50.91892, 14.13893], osm_id: node/2736023837 }
     - { name: 'Ostrauer Mühle (tram)', coords: [50.93016, 14.19057], osm_id: node/273089080 }
@@ -504,8 +504,8 @@
 - id: haentzschelstiege
   name: { en: Häntzschelstiege, de: Häntzschelstiege, tr: Häntzschelstiege }
   region: saxon_switzerland
-  coords: [50.91836, 14.2358]
-  osm_id: relation/6496849
+  coords: [50.9187, 14.23605]
+  osm_id: way/40393919
   start_stops:
     - { name: 'Beuthenfall (tram)', coords: [50.9265, 14.23786], osm_id: node/10822427173 }
     - {
