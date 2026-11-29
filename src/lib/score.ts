@@ -76,7 +76,7 @@ export function rank(input: ScoreInput): Row[] {
   const beautyOf = (p: Place) => input.beauty[p.id] ?? p.beauty;
 
   for (const e of active) {
-    if (input.hidden?.has(e.id)) continue;
+    if (input.hidden?.has(e.id) || !e.in_week) continue;
     const ws = windowScore(activeRange(e, date), date, wp);
     if (isAllYear(e.window) && !e.fixed_dates.length) ws.value = SCORE_DEFAULTS.allYearWindow;
     // An event at several places is listed once, at the place that scores best.

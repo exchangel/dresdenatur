@@ -1,12 +1,21 @@
 import { useState } from 'preact/hooks';
-import { activeRange } from '../lib/season';
+import { activeRange, isAllYear } from '../lib/season';
 import { eventName, pick, t } from '../i18n';
 import { beautyOverrides, saveRecord, useAppState, checksFor } from '../store/state';
-import { CheckBlock, CheckItem, Sources, WarningLinks, useLang, isChecked } from '../ui/parts';
+import {
+  CheckBlock,
+  CheckItem,
+  SeasonStrip,
+  Sources,
+  WarningLinks,
+  eventWindowText,
+  useLang,
+  isChecked,
+} from '../ui/parts';
 import { TreesNear } from '../ui/spots';
 import { href, go } from '../ui/router';
 import { todayISO } from '../ui/time';
-import type { Place } from '../lib/schema';
+import type { Bundle, Place } from '../lib/schema';
 
 const REGIONS = ['saxon_switzerland', 'near_dresden', 'bohemian_switzerland'] as const;
 
@@ -62,6 +71,7 @@ export function Places() {
                         )}
                       </div>
                       {p.info && <span class="where">{pick(p.info, lang)}</span>}
+                      <YearLine placeId={p.id} />
                     </a>
                   </li>
                 );
@@ -93,6 +103,61 @@ function Beauty({ place }: { place: Place }) {
           </button>
         ))}
       </div>
+    </section>
+  );
+}
+
+const eventsAt = (bundle: Bundle, placeId: string) =>
+  bundle.events.filter((e) => e.place_ids.includes(placeId));
+
+// One line in the list, so a place with a season stands out: "Mar 1 – Apr 30: Märzenbecher".
+function YearLine({ placeId }: { placeId: string }) {
+  const { bundle } = useAppState();
+  const lang = useLang();
+  const list = eventsAt(bundle!, placeId).filter(
+    (e) => !isAllYear(e.window) || e.fixed_dates.length,
+  );
+  if (!list.length) return null;
+  return (
+    <span class="year-line">
+      {list
+        .slice(0, 3)
+        .map((e) => `${eventWindowText(e, lang)}: ${pick(e.name, lang)}`)
+        .join('. ')}
+    </span>
+  );
+}
+
+// "When to go": everything tied to this place across the year, each with its season strip.
+function YearHere({ placeId }: { placeId: string }) {
+  const { bundle } = useAppState();
+  const lang = useLang();
+  const list = eventsAt(bundle!, placeId);
+  return (
+    <section>
+      <h2>{t(lang, 'place.whenToGo')}</h2>
+      {list.length === 0 ? (
+        <p class="muted">{t(lang, 'place.anyTime')}</p>
+      ) : (
+        <ul class="list">
+          {list.map((e) => (
+            <li class="row">
+              <a href={href('event', e.id)}>
+                <div class="row-title">
+                  <h3>{eventName(e, lang)}</h3>
+                  <span class="score">{eventWindowText(e, lang) || t(lang, 'place.allYear')}</span>
+                </div>
+                {e.notes && <span class="where">{pick(e.notes, lang)}</span>}
+                <SeasonStrip
+                  window={e.window}
+                  fixed={e.fixed_dates}
+                  unknown={e.confidence === 'date_unknown'}
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
@@ -134,6 +199,8 @@ export function PlaceView({ id }: { id: string }) {
           ))}
         </p>
       )}
+
+      <YearHere placeId={p.id} />
 
       <div class="btn-row">
         <CheckBlock target={`place:${p.id}`} />

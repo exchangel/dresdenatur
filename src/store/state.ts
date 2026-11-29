@@ -27,6 +27,8 @@ export const DEFAULT_SETTINGS: Settings = {
     children: true,
     paintings: true,
     forage: true,
+    trails: true,
+    relief: true,
     monuments: false,
     cityTrees: false,
     fog: true,
@@ -142,6 +144,7 @@ export async function init(): Promise<void> {
   );
   document.documentElement.lang = settings.lang;
   set({ ready: true, bundle, records, deviceId, settings, alerts, calibrated });
+  await migrateTargets();
   addEventListener('online', () => set({ online: true }));
   addEventListener('offline', () => set({ online: false }));
 }
@@ -157,6 +160,21 @@ export function liveRecords<T>(kind: SyncRecord['kind']): (SyncRecord<T> & { dat
   return state.records.filter((r) => r.kind === kind && !r.deleted) as (SyncRecord<T> & {
     data: T;
   })[];
+}
+
+// Cards that were split or renamed. A check on the old card moves to the new one.
+const RENAMED: Record<string, string> = { 'event:larch-sloes': 'event:sloes' };
+async function migrateTargets() {
+  const old = liveRecords<CheckData>('checkin').filter((r) => RENAMED[r.data.target]);
+  if (!old.length) return;
+  await write(
+    old.map((r) => ({
+      ...r,
+      data: { ...r.data, target: RENAMED[r.data.target] },
+      updatedAt: new Date().toISOString(),
+      deviceId: state.deviceId,
+    })),
+  );
 }
 
 async function write(recs: SyncRecord[]) {

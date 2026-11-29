@@ -84,6 +84,9 @@ export const Event = z
     sources,
     warnings: z.array(z.string()).default([]),
     alert: z.enum(ALERTS).nullable().default(null),
+    // false: shown on its places and pages but not as a row in the week (long seasons, or
+    // things an alert announces).
+    in_week: z.boolean().default(true),
     notes: L.nullable().default(null),
   })
   .refine((e) => e.confidence !== 'date_unknown' || e.google_from !== null, {

@@ -24,6 +24,7 @@ export function makeEvent(p: Partial<Event> = {}): Event {
     sources: ['general'],
     warnings: [],
     alert: null,
+    in_week: true,
     notes: null,
     ...p,
   };

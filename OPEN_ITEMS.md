@@ -64,6 +64,14 @@ These are standard field marks but are not in the linked English Wikipedia artic
 
 The hairy leaf edge of the beech from the brief was not in the article and was left out.
 
+## Seasons of places
+
+- Boat seasons on the Obere Schleuse and through the Edmundsklamm are set to April to October as
+  a guess. Wikipedia only says "summer months" for the Obere Schleuse and nothing about the
+  Edmundsklamm season. Check the operators before relying on the dates.
+- Heather bloom in the Königsbrücker Heide is not in the app: I found no source for it.
+- The sea of fog card is not shown as a row in the week; the evening alert announces it.
+
 ## Alert thresholds
 
 All numbers in `src/lib/config.ts` are starting guesses. After a season of "seen it / didn't see

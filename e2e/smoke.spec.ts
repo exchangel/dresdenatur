@@ -68,7 +68,7 @@ test('a check can get a new date and be taken back', async ({ page }) => {
 });
 
 test('larch and sloe card shows photos, tips and where they were recorded', async ({ page }) => {
-  await page.goto('#/event/larch-sloes');
+  await page.goto('#/event/larch-gold');
   await expect(page.locator('.photo img').first()).toBeVisible();
   await expect(page.getByText('How to tell').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Where it was recorded' })).toBeVisible();

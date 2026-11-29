@@ -10,7 +10,7 @@ describe('data files', () => {
   });
 
   it('cover every event from the plan', () => {
-    expect(bundle.events).toHaveLength(39);
+    expect(bundle.events).toHaveLength(44);
   });
 
   it('put every foraging item in the week, but not the yew', () => {
@@ -129,8 +129,8 @@ describe('calibration', () => {
   });
 
   it('skips events marked calibrate: false', () => {
-    const larch = bundle.events.find((e) => e.id === 'larch-sloes')!;
-    const b = applyCalibration(bundle, { 'larch-sloes': c(59747) });
-    expect(b.events.find((e) => e.id === 'larch-sloes')!.window).toEqual(larch.window);
+    const larch = bundle.events.find((e) => e.id === 'larch-gold')!;
+    const b = applyCalibration(bundle, { 'larch-gold': c(59747) });
+    expect(b.events.find((e) => e.id === 'larch-gold')!.window).toEqual(larch.window);
   });
 });

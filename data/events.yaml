@@ -604,22 +604,21 @@
   confidence: general
   sources: [general]
 
-- id: larch-sloes
+- id: larch-gold
   name:
-    en: Golden larches; sloes after first frost
-    de: Lärchengold, Schlehen
-    tr: Avrupa melezinin altın rengi; ilk dondan sonra çakal eriği
+    en: Golden larches
+    de: Lärchengold
+    tr: Avrupa melezinin altın rengi
   category: tree
   window: { start: '11-01', end: '11-30' }
   confidence: general
   taxon_id: 59747
   wiki: https://en.wikipedia.org/wiki/Larix_decidua
-  foraging_id: sloes
   calibrate: false
   look:
-    en: "The only conifer here that turns yellow and drops its needles in autumn. Soft needles 2–4 cm long in little bunches; upright cones 2–6 cm that stay on the branches for years, so even a bare larch can be recognised. The sloes are on the card above."
-    de: "Der einzige Nadelbaum hier, der im Herbst gelb wird und die Nadeln abwirft. Weiche Nadeln von 2–4 cm in kleinen Büscheln; aufrechte Zapfen von 2–6 cm, die jahrelang an den Zweigen bleiben, sodass man auch eine kahle Lärche erkennt. Die Schlehen stehen in der Karte oben."
-    tr: "Buradaki kozalaklılar içinde sonbaharda sararıp iğne yapraklarını döken tek ağaç. 2–4 cm'lik yumuşak iğneler küçük demetler halinde; 2–6 cm'lik dik kozalaklar yıllarca dalda kalır, yani yaprağını dökmüş bir melez de tanınır. Çakal erikleri yukarıdaki kartta."
+    en: "The only conifer here that turns yellow and drops its needles in autumn. Soft needles 2–4 cm long in little bunches; upright cones 2–6 cm that stay on the branches for years, so even a bare larch can be recognised."
+    de: "Der einzige Nadelbaum hier, der im Herbst gelb wird und die Nadeln abwirft. Weiche Nadeln von 2–4 cm in kleinen Büscheln; aufrechte Zapfen von 2–6 cm, die jahrelang an den Zweigen bleiben, sodass man auch eine kahle Lärche erkennt."
+    tr: "Buradaki kozalaklılar içinde sonbaharda sararıp iğne yapraklarını döken tek ağaç. 2–4 cm'lik yumuşak iğneler küçük demetler halinde; 2–6 cm'lik dik kozalaklar yıllarca dalda kalır, yani yaprağını dökmüş bir melez de tanınır."
   where:
     en: "Larch needs light. Look along forest edges, clearings and sunny slopes, not on gorge floors. From a viewpoint the larches show as yellow patches among dark spruce and pine; the gold lasts until the needles fall."
     de: "Die Lärche braucht Licht. An Waldrändern, Lichtungen und sonnigen Hängen suchen, nicht auf Schluchtböden. Von einer Aussicht aus sind Lärchen gelbe Flecken zwischen dunklen Fichten und Kiefern; das Gold hält, bis die Nadeln fallen."
@@ -638,5 +637,97 @@
   sources:
     - 'general'
     - 'https://en.wikipedia.org/wiki/Larix_decidua'
-    - 'https://de.wikipedia.org/wiki/Schlehdorn'
+
+- id: sloes
+  name:
+    en: "Sloes after the first frost"
+    de: "Schlehen nach dem ersten Frost"
+    tr: "İlk dondan sonra çakal eriği"
+  category: foraging
+  window: { start: '11-01', end: '11-30' }
+  confidence: general
+  taxon_id: 55811
+  wiki: https://en.wikipedia.org/wiki/Prunus_spinosa
+  foraging_id: sloes
+  calibrate: false
+  sources:
+    - 'general'
+    - 'https://en.wikipedia.org/wiki/Prunus_spinosa'
   alert: first_frost
+
+- id: sea-of-fog
+  name:
+    en: "Sea of fog at sunrise"
+    de: "Nebelmeer am Morgen"
+    tr: "Sabah bulut denizi"
+  category: landscape
+  window: { start: '09-15', end: '03-31' }
+  confidence: general
+  place_ids: [bastei, lilienstein, schrammsteine, gamrig, kaiserkrone]
+  where:
+    en: "Viewpoints high above the Elbe valley, as in Friedrich’s “Wanderer above the Sea of Fog”."
+    de: "Aussichtspunkte hoch über dem Elbtal, wie in Friedrichs „Wanderer über dem Nebelmeer“."
+    tr: "Friedrich’in “Sis Denizi Üzerindeki Gezgin” tablosundaki gibi, Elbe vadisinin çok üstündeki seyir noktaları."
+  wiki: https://en.wikipedia.org/wiki/Wanderer_above_the_Sea_of_Fog
+  in_week: false
+  notes:
+    en: "Not a date but a weather situation: fog lying in the valley under warmer, still air. The app checks the forecast every evening and sends a notification when the next morning looks right. Be up top early."
+    de: "Kein Termin, sondern eine Wetterlage: Nebel im Tal unter wärmerer, ruhiger Luft. Die App prüft jeden Abend die Vorhersage und schickt eine Benachrichtigung, wenn der nächste Morgen passt. Früh oben sein."
+    tr: "Bir tarih değil, bir hava durumu: vadide, üstündeki daha ılık ve durgun havanın altında kalan sis. Uygulama her akşam tahmine bakıyor, ertesi sabah uygun görünürse bildirim gönderiyor. Erkenden yukarıda ol."
+  sources:
+    - 'general'
+    - 'https://en.wikipedia.org/wiki/Wanderer_above_the_Sea_of_Fog'
+  warnings: [region-news]
+  alert: sea_of_clouds
+
+- id: obere-schleuse-boats
+  name:
+    en: "Boat trips on the Obere Schleuse"
+    de: "Kahnfahrt Obere Schleuse"
+    tr: "Obere Schleuse kayık turu"
+  category: boat
+  window: { start: '04-01', end: '10-31' }
+  confidence: general
+  place_ids: [obere-schleuse]
+  in_week: false
+  notes:
+    en: "Only in the summer months. In winter the water is not dammed and the Kirnitzsch runs in its old bed, so there is nothing to row on. Check the exact season before going."
+    de: "Nur in den Sommermonaten. Im Winter wird nicht angestaut, die Kirnitzsch fließt dann im alten Bett, es gibt also keine Kahnfahrt. Die genaue Saison vorher prüfen."
+    tr: "Yalnızca yaz aylarında. Kışın su biriktirilmiyor, Kirnitzsch eski yatağında akıyor; yani kayık turu yok. Gitmeden önce sezonu kontrol et."
+  sources:
+    - 'general'
+    - 'https://de.wikipedia.org/wiki/Obere_Schleuse'
+
+- id: edmundsklamm-boats
+  name:
+    en: "Boat trips through the Edmundsklamm"
+    de: "Kahnfahrt Edmundsklamm"
+    tr: "Edmundsklamm kayık geçişi"
+  category: boat
+  window: { start: '04-01', end: '10-31' }
+  confidence: general
+  place_ids: [edmundsklamm]
+  in_week: false
+  notes:
+    en: "The gorge is passed partly by boat, so the trip depends on the boat season. Check the exact dates before going."
+    de: "Die Klamm wird teils mit dem Kahn befahren, der Besuch hängt also von der Kahnsaison ab. Die genauen Termine vorher prüfen."
+    tr: "Boğazın bir kısmı kayıkla geçiliyor; yani gezi kayık sezonuna bağlı. Gitmeden önce tarihleri kontrol et."
+  sources:
+    - 'general'
+    - 'https://de.wikipedia.org/wiki/Edmundsklamm'
+
+- id: uttewalde-cool
+  name:
+    en: "A cool gorge on hot days"
+    de: "Kühle Schlucht an heißen Tagen"
+    tr: "Sıcak günlerde serin vadi"
+  category: landscape
+  window: { start: '06-15', end: '08-31' }
+  confidence: sourced
+  place_ids: [uttewalder-grund]
+  notes:
+    en: "The valley floor gets little or no sun: damp and cool in summer, mild in winter, with small differences between day and night."
+    de: "Die Talsohle bekommt kaum Sonne: feucht und kühl im Sommer, mild im Winter, mit geringen Unterschieden zwischen Tag und Nacht."
+    tr: "Vadi tabanı neredeyse hiç güneş almıyor: yazın nemli ve serin, kışın ılıman; gece ile gündüz arasındaki fark az."
+  sources:
+    - 'https://de.wikipedia.org/wiki/Uttewalder_Grund'
