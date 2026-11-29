@@ -356,7 +356,7 @@
     de: Warme Waldränder und Hecken abseits von Laternen. Noch kein fester Ort.
     tr: Sokak lambalarından uzak, ılık orman kenarları ve çalılıklar. Henüz belli bir yer yok.
   taxon_id: 343351
-  wiki: https://en.wikipedia.org/wiki/Lamprohiza_splendidula
+  wiki: https://en.wikipedia.org/wiki/Firefly
   sources:
     - https://www.volksstimme.de/panorama/wo-und-wann-die-kleinen-gluhwurmchen-jetzt-leuchten-4273725
   alert: firefly_night
