@@ -20,7 +20,8 @@
     "draw:trees": "tsx scripts/draw-trees.ts",
     "job:digest": "tsx jobs/weekly-digest.ts",
     "job:alerts": "tsx jobs/daily-alerts.ts",
-    "job:refresh": "tsx jobs/refresh-data.ts"
+    "job:refresh": "tsx jobs/refresh-data.ts",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource/lato": "^5.3.0",

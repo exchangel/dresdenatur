@@ -125,7 +125,7 @@ export function MapView({ initial }: { initial?: string }) {
   const [region, setRegion] = useState<Area | null>(null);
   const [monuments, setMonuments] = useState<Feature[]>([]);
   const [sheet, setSheet] = useState<'route' | 'layers' | 'trees' | null>(initial ? 'route' : null);
-  const [picked, setPicked] = useState<string[]>(initial ? [initial] : []);
+  const [picked, setPicked] = useState<string[]>(initial ? initial.split(',') : []);
   const [startId, setStartId] = useState<string>('');
   const [endId, setEndId] = useState<string>('');
   const [result, setResult] = useState<RouteResult | null>(null);

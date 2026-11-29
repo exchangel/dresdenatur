@@ -243,8 +243,10 @@ export function CheckBlock({ target, label }: { target: string; label?: string }
               value={note}
               onInput={(e) => setNote(e.currentTarget.value)}
             />
-            <small>{t(lang, 'check.count', { n: MAX_NOTE - note.length })}</small>
           </label>
+          <small class="muted" aria-live="polite">
+            {t(lang, 'check.count', { n: MAX_NOTE - note.length })}
+          </small>
           <div class="btn-row">
             <button class="btn" onClick={() => void save()} disabled={!date}>
               {t(lang, 'check.save')}
