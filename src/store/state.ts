@@ -1,0 +1,202 @@
+import { useEffect, useState } from 'preact/hooks';
+import type { Bundle, Lang } from '../lib/schema';
+import type { SyncRecord } from '../lib/merge';
+import type { Weights } from '../lib/score';
+import { FOG, ROUTE, SCORE_DEFAULTS } from '../lib/config';
+import { allRecords, getKV, newId, putRecords, setKV } from './db';
+
+export interface Settings {
+  lang: Lang;
+  weights: Weights;
+  fogOpacity: number;
+  revealMeters: number;
+  nearbyMeters: number;
+  orsKey: string;
+  layers: Record<string, boolean>;
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  lang: 'en',
+  weights: { ...SCORE_DEFAULTS.weights },
+  fogOpacity: FOG.opacity,
+  revealMeters: FOG.revealMeters,
+  nearbyMeters: ROUTE.nearbyChildMeters,
+  orsKey: '',
+  layers: {
+    places: true,
+    children: true,
+    paintings: true,
+    monuments: false,
+    cityTrees: false,
+    fog: true,
+  },
+};
+
+export interface CheckData {
+  target: string; // "event:toad-migration", "place:bastei", "child:schwedenloecher", "tree:..."
+  date: string;
+  note: string;
+}
+
+export interface RouteData {
+  name: string;
+  stops: string[]; // place and child ids
+  coords: [number, number, number][]; // lon, lat, elevation
+  distance: number; // m
+  ascent: number;
+  descent: number;
+  duration: number; // minutes, provider
+  din: number; // minutes, DIN 33466
+  provider: string;
+  doneOn: string | null;
+}
+
+export interface AlertEntry {
+  id: string;
+  type: string;
+  date: string;
+  level: string;
+  sentAt: string;
+}
+
+interface State {
+  ready: boolean;
+  bundle: Bundle | null;
+  settings: Settings;
+  records: SyncRecord[];
+  deviceId: string;
+  alerts: AlertEntry[];
+  calibrated: Set<string>;
+  online: boolean;
+}
+
+let state: State = {
+  ready: false,
+  bundle: null,
+  settings: DEFAULT_SETTINGS,
+  records: [],
+  deviceId: '',
+  alerts: [],
+  calibrated: new Set(),
+  online: typeof navigator === 'undefined' ? true : navigator.onLine,
+};
+
+const listeners = new Set<() => void>();
+const changeHooks = new Set<() => void>();
+
+export function getState(): State {
+  return state;
+}
+
+function set(patch: Partial<State>) {
+  state = { ...state, ...patch };
+  listeners.forEach((l) => l());
+}
+
+export function useAppState(): State {
+  const [, force] = useState(0);
+  useEffect(() => {
+    const l = () => force((n) => n + 1);
+    listeners.add(l);
+    return () => void listeners.delete(l);
+  }, []);
+  return state;
+}
+
+export function onRecordsChanged(fn: () => void) {
+  changeHooks.add(fn);
+}
+
+const base = import.meta.env.BASE_URL;
+
+export async function init(): Promise<void> {
+  let deviceId = await getKV<string>('deviceId');
+  if (!deviceId) {
+    deviceId = newId('device');
+    await setKV('deviceId', deviceId);
+  }
+  const saved = (await getKV<Partial<Settings>>('settings')) ?? {};
+  const browserLang = navigator.language.slice(0, 2);
+  const settings: Settings = {
+    ...DEFAULT_SETTINGS,
+    lang: (['de', 'tr'].includes(browserLang) ? browserLang : 'en') as Lang,
+    ...saved,
+    weights: { ...DEFAULT_SETTINGS.weights, ...saved.weights },
+    layers: { ...DEFAULT_SETTINGS.layers, ...saved.layers },
+  };
+  const [bundle, records, alerts, cal] = await Promise.all([
+    fetch(`${base}build-data/data.json`).then((r) => r.json() as Promise<Bundle>),
+    allRecords(),
+    fetch(`${base}build-data/alerts-log.json`)
+      .then((r) => (r.ok ? r.json() : []))
+      .catch(() => []),
+    fetch(`${base}build-data/inat-windows.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({})),
+  ]);
+  const calibrated = new Set<string>(
+    Object.entries(cal as Record<string, { used: boolean }>)
+      .filter(([, c]) => c.used)
+      .map(([id]) => id),
+  );
+  document.documentElement.lang = settings.lang;
+  set({ ready: true, bundle, records, deviceId, settings, alerts, calibrated });
+  addEventListener('online', () => set({ online: true }));
+  addEventListener('offline', () => set({ online: false }));
+}
+
+export async function updateSettings(patch: Partial<Settings>) {
+  const settings = { ...state.settings, ...patch };
+  if (patch.lang) document.documentElement.lang = patch.lang;
+  set({ settings });
+  await setKV('settings', settings);
+}
+
+export function liveRecords<T>(kind: SyncRecord['kind']): (SyncRecord<T> & { data: T })[] {
+  return state.records.filter((r) => r.kind === kind && !r.deleted) as (SyncRecord<T> & {
+    data: T;
+  })[];
+}
+
+async function write(recs: SyncRecord[]) {
+  await putRecords(recs);
+  const byId = new Map(state.records.map((r) => [r.id, r]));
+  for (const r of recs) byId.set(r.id, r);
+  set({ records: [...byId.values()] });
+  changeHooks.forEach((f) => f());
+}
+
+export async function saveRecord<T>(kind: SyncRecord['kind'], data: T, id = newId(kind)) {
+  await write([{ id, kind, data, updatedAt: new Date().toISOString(), deviceId: state.deviceId }]);
+  return id;
+}
+
+export async function deleteRecord(id: string) {
+  const r = state.records.find((x) => x.id === id);
+  if (!r) return;
+  await write([
+    { ...r, deleted: true, updatedAt: new Date().toISOString(), deviceId: state.deviceId },
+  ]);
+}
+
+// Used by sync and backup import: records arrive already merged.
+export async function replaceRecords(recs: SyncRecord[], notify = false) {
+  await putRecords(recs);
+  const byId = new Map(state.records.map((r) => [r.id, r]));
+  for (const r of recs) byId.set(r.id, r);
+  set({ records: [...byId.values()] });
+  if (notify) changeHooks.forEach((f) => f());
+}
+
+export function checksFor(target: string) {
+  return liveRecords<CheckData>('checkin')
+    .filter((r) => r.data.target === target)
+    .sort((a, b) => b.data.date.localeCompare(a.data.date));
+}
+
+export function beautyOverrides(): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const r of liveRecords<{ place: string; beauty: number }>('rating'))
+    out[r.data.place] = r.data.beauty;
+  return out;
+}
