@@ -1,0 +1,55 @@
+name: Daily alerts
+
+on:
+  schedule:
+    - cron: '0 16 * * *'
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Run now, whatever the time
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: jobs
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run data
+      - run: npm run job:alerts
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+          DIGEST_LANG: ${{ vars.DIGEST_LANG }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
+      - id: commit
+        name: Commit alert log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/build-data/alerts-log.json public/build-data/job-state.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else
+            git commit -m "Log alerts" && git push && echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+  # Pushes made with GITHUB_TOKEN do not trigger other workflows, so deploy from here.
+  deploy:
+    needs: alerts
+    if: needs.alerts.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml

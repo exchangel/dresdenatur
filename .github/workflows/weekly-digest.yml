@@ -1,0 +1,49 @@
+name: Weekly digest
+
+# Friday 18:00 in Berlin. Cron runs in UTC, so both 16:00 (summer) and 17:00 (winter) are
+# scheduled and the script only sends in the Berlin 18:00 hour.
+on:
+  schedule:
+    - cron: '0 16 * * 5'
+    - cron: '0 17 * * 5'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Send now, whatever the time
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jobs
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run data
+      - run: npm run job:digest
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+          DIGEST_LANG: ${{ vars.DIGEST_LANG }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
+      - name: Commit state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/build-data/job-state.json
+          git diff --cached --quiet || (git commit -m "Record weekly digest" && git push)
