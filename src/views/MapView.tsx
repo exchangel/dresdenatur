@@ -3,6 +3,7 @@ import * as maplibregl from 'maplibre-gl';
 import type { GeoJSONSource, Map as MLMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import mlcontour from 'maplibre-contour';
 import type { Feature, FeatureCollection } from 'geojson';
 import type { Place, Bundle, Lang } from '../lib/schema';
 import { fogMask, percentSeen, revealed, type Area } from '../lib/fog';
@@ -35,6 +36,177 @@ const base = import.meta.env.BASE_URL;
 // MapLibre finds its worker next to its own module, which breaks once Vite bundles it.
 maplibregl.setWorkerUrl(workerUrl);
 const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+
+// Relief: elevation tiles from the AWS open data terrain set, used for the hillshade and, through
+// maplibre-contour, for contour lines drawn in the browser.
+const DEM_URL = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+const dem = new mlcontour.DemSource({
+  url: DEM_URL,
+  encoding: 'terrarium',
+  maxzoom: 13,
+  worker: true,
+});
+dem.setupMaplibre(maplibregl);
+const TRAILS_URL = 'https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png';
+
+// The dark base map is all greys with paths almost invisible. Tint it with the app colours.
+const DARK_TINT: [string, string, string | number][] = [
+  ['background', 'background-color', '#111914'],
+  ['landcover_wood', 'fill-color', '#1b2e22'],
+  ['landuse_park', 'fill-color', '#1b2e22'],
+  ['landuse_residential', 'fill-color', '#1a211c'],
+  ['water', 'fill-color', '#12262b'],
+  ['waterway', 'line-color', '#1d3a40'],
+  ['highway_path', 'line-color', '#6f8f78'],
+  ['highway_minor', 'line-color', '#33443a'],
+  ['highway_major_casing', 'line-color', '#4a5e50'],
+  ['highway_major_inner', 'line-color', '#26342b'],
+  ['highway_major_subtle', 'line-color', '#3a4a40'],
+  ['railway', 'line-color', '#4a5e50'],
+  ['railway_minor', 'line-color', '#4a5e50'],
+  ['railway_transit', 'line-color', '#4a5e50'],
+];
+
+function addBase(
+  m: MLMap,
+  isDark: boolean,
+  c: { ink: string; soft: string; surface: string; moss: string },
+) {
+  const layers = m.getStyle().layers;
+  if (isDark)
+    for (const [id, prop, value] of DARK_TINT)
+      if (m.getLayer(id))
+        m.setPaintProperty(id, prop as keyof maplibregl.AllPaintProperties, value);
+  const firstSymbol = layers.find((l) => l.type === 'symbol')?.id;
+  const firstRoad =
+    layers.find(
+      (l) =>
+        'source-layer' in l && ['transportation', 'building'].includes(l['source-layer'] as string),
+    )?.id ?? firstSymbol;
+
+  if (!m.getSource('dem'))
+    m.addSource('dem', {
+      type: 'raster-dem',
+      tiles: [dem.sharedDemProtocolUrl],
+      encoding: 'terrarium',
+      tileSize: 256,
+      maxzoom: 13,
+      attribution: 'Relief: Terrain Tiles (Mapzen, AWS Open Data)',
+    });
+  if (!m.getLayer('hillshade'))
+    m.addLayer(
+      {
+        id: 'hillshade',
+        type: 'hillshade',
+        source: 'dem',
+        paint: {
+          'hillshade-exaggeration': isDark ? 0.45 : 0.3,
+          'hillshade-shadow-color': isDark ? '#050806' : '#2f4a38',
+          'hillshade-highlight-color': isDark ? '#3d5a46' : '#ffffff',
+          'hillshade-accent-color': isDark ? '#0b120e' : '#2f4a38',
+        },
+      },
+      firstRoad,
+    );
+
+  if (!m.getSource('contours'))
+    m.addSource('contours', {
+      type: 'vector',
+      tiles: [
+        dem.contourProtocolUrl({
+          thresholds: { 11: [100, 500], 12: [50, 200], 13: [20, 100], 15: [10, 50] },
+          elevationKey: 'ele',
+          levelKey: 'level',
+          contourLayer: 'contours',
+        }),
+      ],
+      maxzoom: 15,
+    });
+  if (!m.getLayer('contour-lines'))
+    m.addLayer(
+      {
+        id: 'contour-lines',
+        type: 'line',
+        source: 'contours',
+        'source-layer': 'contours',
+        minzoom: 11,
+        paint: {
+          'line-color': c.moss,
+          'line-opacity': ['match', ['get', 'level'], 1, 0.55, 0.3],
+          'line-width': ['match', ['get', 'level'], 1, 1, 0.5],
+        },
+      },
+      firstSymbol,
+    );
+  if (!m.getLayer('contour-labels'))
+    m.addLayer(
+      {
+        id: 'contour-labels',
+        type: 'symbol',
+        source: 'contours',
+        'source-layer': 'contours',
+        minzoom: 12,
+        filter: ['>', ['get', 'level'], 0],
+        layout: {
+          'symbol-placement': 'line',
+          'text-field': ['concat', ['number-format', ['get', 'ele'], {}], ' m'],
+          'text-size': 10,
+          'text-font': ['Noto Sans Regular'],
+        },
+        paint: { 'text-color': c.soft, 'text-halo-color': c.surface, 'text-halo-width': 1 },
+      },
+      firstSymbol,
+    );
+
+  if (!m.getSource('trails'))
+    m.addSource('trails', {
+      type: 'raster',
+      tiles: [TRAILS_URL],
+      tileSize: 256,
+      maxzoom: 17,
+      attribution:
+        'Hiking routes: <a href="https://hiking.waymarkedtrails.org" target="_blank" rel="noopener">Waymarked Trails</a> (CC BY-SA)',
+    });
+  if (!m.getLayer('trails'))
+    m.addLayer(
+      {
+        id: 'trails',
+        type: 'raster',
+        source: 'trails',
+        minzoom: 9,
+        paint: { 'raster-opacity': 0.75 },
+      },
+      firstSymbol,
+    );
+
+  // Peaks with their height, from the same OpenMapTiles data the base map uses.
+  if (!m.getLayer('peaks'))
+    m.addLayer({
+      id: 'peaks',
+      type: 'symbol',
+      source: 'openmaptiles',
+      'source-layer': 'mountain_peak',
+      minzoom: 10.5,
+      filter: ['has', 'ele'],
+      layout: {
+        'text-field': [
+          'format',
+          ['coalesce', ['get', 'name:de'], ['get', 'name'], ''],
+          {},
+          '\n',
+          {},
+          ['concat', ['to-string', ['get', 'ele']], ' m'],
+          { 'font-scale': 0.85 },
+        ],
+        'text-size': 11,
+        'text-font': ['Noto Sans Regular'],
+        'text-anchor': 'top',
+        'text-offset': [0, 0.4],
+        'text-optional': true,
+      },
+      paint: { 'text-color': c.soft, 'text-halo-color': c.surface, 'text-halo-width': 1.2 },
+    });
+}
 const styleUrl = () => `https://tiles.openfreemap.org/styles/${dark() ? 'dark' : 'liberty'}`;
 const css = (name: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -240,6 +412,8 @@ export function MapView({ initial }: { initial?: string }) {
     const rust = css('--rust') || '#9e3f2b';
     const berry = css('--berry') || '#7b3f8f';
     const soft = css('--ink-soft') || '#4f5e53';
+
+    addBase(m, dark(), { ink, soft: css('--ink-soft') || '#4f5e53', surface, moss });
 
     const set = (id: string, data: FeatureCollection) => {
       const s = m.getSource(id) as GeoJSONSource | undefined;
@@ -473,6 +647,8 @@ export function MapView({ initial }: { initial?: string }) {
       monuments: ['monuments'],
       cityTrees: ['trees'],
       fog: ['fog', 'region'],
+      relief: ['hillshade', 'contour-lines', 'contour-labels', 'peaks'],
+      trails: ['trails'],
     };
     for (const [k, ids] of Object.entries(vis))
       for (const id of ids) m.setLayoutProperty(id, 'visibility', layers[k] ? 'visible' : 'none');
@@ -777,7 +953,17 @@ export function MapView({ initial }: { initial?: string }) {
         <div class="sheet layer-list">
           <h3>{t(lang, 'map.layers')}</h3>
           {(
-            ['places', 'children', 'forage', 'paintings', 'monuments', 'cityTrees', 'fog'] as const
+            [
+              'places',
+              'children',
+              'forage',
+              'paintings',
+              'trails',
+              'relief',
+              'monuments',
+              'cityTrees',
+              'fog',
+            ] as const
           ).map((k) => (
             <label>
               <input type="checkbox" checked={layers[k]} onChange={() => toggle(k)} />

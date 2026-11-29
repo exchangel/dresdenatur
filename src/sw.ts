@@ -14,7 +14,11 @@ precacheAndRoute(self.__WB_MANIFEST);
 
 // Map tiles, glyphs and sprites: whatever was viewed once stays available offline.
 registerRoute(
-  ({ url }) => url.origin === 'https://tiles.openfreemap.org',
+  // Base map, relief and trail tiles: kept for two months so viewed areas work offline.
+  ({ url }) =>
+    url.origin === 'https://tiles.openfreemap.org' ||
+    url.origin === 'https://tile.waymarkedtrails.org' ||
+    url.href.startsWith('https://s3.amazonaws.com/elevation-tiles-prod/'),
   new CacheFirst({
     cacheName: 'map-tiles',
     plugins: [new ExpirationPlugin({ maxEntries: 6000, maxAgeSeconds: 60 * 24 * 3600 })],

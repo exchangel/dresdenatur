@@ -4,7 +4,13 @@
 
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
   The attribution is shown on the map at all times.
-- Map tiles, styles and fonts: [OpenFreeMap](https://openfreemap.org/) (styles `liberty` and `dark`).
+- Map tiles, styles and fonts: [OpenFreeMap](https://openfreemap.org/) (styles `liberty` and `dark`;
+  the dark one is recoloured in the app to the green theme).
+- Relief and contour lines: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) on AWS Open
+  Data (Mapzen, terrarium encoding), contours drawn in the browser by
+  [maplibre-contour](https://github.com/onthegomap/maplibre-contour) (BSD-3-Clause).
+- Marked hiking routes: [Waymarked Trails](https://hiking.waymarkedtrails.org/) overlay, CC BY-SA, from
+  OpenStreetMap route relations.
 - Place and stop coordinates were looked up once with the Overpass API and Nominatim and are
   stored with their OSM ids in `data/places.yaml`. `npm run fetch:osm` checks them again.
 - Region outline for "% of Saxon Switzerland seen": the union of OSM relations
