@@ -36,7 +36,7 @@ registerRoute(
   }),
 );
 
-// Web Push fallback for when ntfy does not deliver on the phone.
+// Notifications from the scheduled jobs (Friday digest and alerts).
 self.addEventListener('push', (event) => {
   const data = (() => {
     try {

@@ -36,7 +36,6 @@ jobs:
         env:
           FORCE: ${{ inputs.force && '1' || '' }}
           DIGEST_LANG: ${{ vars.DIGEST_LANG }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}

@@ -4,10 +4,9 @@ Things I could not verify or decide yet. Each one says what is known and what to
 
 ## Needs me (tests on my own devices)
 
-- **ntfy on the iPhone.** Some iOS users say notifications only arrive while the ntfy app is
-  open. Test: install ntfy, subscribe to the topic, run the "Daily alerts" workflow by hand with
-  `force` on (or `DRY_RUN` off locally) and lock the phone. If nothing arrives, set up the Web
-  Push fallback (README, secrets table).
+- **Notifications on the iPhone.** Turn them on in the installed app, copy the list into
+  `PUSH_SUBSCRIPTION`, run "Test push" and lock the phone. Then wait for a real alert or the
+  Friday digest and check it also arrives when the app has not been opened for a few days.
 - **openrouteservice foot profiles.** I have no key, so I could only test BRouter, which works
   (Rathen → Bastei → Schwedenlöcher → Rathen: 3.5 km, 154 m up, 49 min). With a key set as
   `ORS_KEY` the app tries `foot-hiking` first and falls back to BRouter on any error. Test once
@@ -15,18 +14,6 @@ Things I could not verify or decide yet. Each one says what is known and what to
 - **GPX in mapy.com.** The file is plain GPX 1.1 with a track and waypoints. Open one in
   mapy.com to be sure.
 - **Beauty ratings.** Every place starts at 3. Rate them in the app; the ratings sync.
-
-## Which Nadelöhr
-
-There are at least two places called Nadelöhr nearby in OpenStreetMap:
-
-1. **Pfaffenstein** (Saxon Switzerland), `way/340860383`, 50.9016, 14.0800: the narrow stair
-   passage up the rock, opened in 1897 (German Wikipedia, "Pfaffenstein"). It is in the app as
-   a small thing inside Pfaffenstein.
-2. **Near Tharandt / Freital (Weißeritz valley)**, `node/5169623557`, 50.9693, 13.6211, tagged
-   as a tourist attraction.
-
-Which one did I visit? If it was the second one, it needs its own place.
 
 ## Data
 

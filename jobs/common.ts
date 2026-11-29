@@ -76,37 +76,33 @@ export async function sendEmail(subject: string, text: string) {
 export async function sendPhone(title: string, body: string, path = '') {
   const url = APP_URL + path;
   if (DRY) return console.log(`--- phone: ${title}\n${body}\n${url}`);
-  const {
-    NTFY_TOPIC,
-    NTFY_SERVER,
-    VAPID_PUBLIC_KEY,
-    VAPID_PRIVATE_KEY,
-    VAPID_SUBJECT,
-    PUSH_SUBSCRIPTION,
-  } = process.env;
-  let sent = false;
-  if (NTFY_TOPIC) {
-    // Header values must be Latin-1; RFC 2047 encoding keeps umlauts and Turkish letters intact.
-    const res = await fetch(`${NTFY_SERVER || 'https://ntfy.sh'}/${NTFY_TOPIC}`, {
-      method: 'POST',
-      body,
-      headers: {
-        Title: `=?UTF-8?B?${Buffer.from(title).toString('base64')}?=`,
-        Click: url,
-        Tags: 'deciduous_tree',
-      },
-    });
-    console.log(`ntfy: ${res.status}`);
-    sent = res.ok;
+  const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, PUSH_SUBSCRIPTION } = process.env;
+  if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY || !PUSH_SUBSCRIPTION)
+    return console.log('push skipped: VAPID keys or PUSH_SUBSCRIPTION missing');
+  webpush.setVapidDetails(VAPID_SUBJECT || APP_URL, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+  const subs = parseSubscriptions(PUSH_SUBSCRIPTION);
+  const payload = JSON.stringify({ title, body, url });
+  let ok = 0;
+  for (const [i, sub] of subs.entries()) {
+    const where = `device ${i + 1}/${subs.length} (${new URL(sub.endpoint).host})`;
+    try {
+      // A day is plenty: a digest or alert that arrives later than that is useless anyway.
+      await webpush.sendNotification(sub, payload, { TTL: 24 * 3600, urgency: 'high' });
+      console.log(`push sent to ${where}`);
+      ok++;
+    } catch (e) {
+      const code = (e as { statusCode?: number }).statusCode;
+      if (code === 404 || code === 410)
+        console.log(`push to ${where} gone (${code}): turn notifications on again in the app`);
+      else console.log(`push to ${where} failed: ${code ?? ''} ${(e as Error).message}`);
+    }
   }
-  if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && PUSH_SUBSCRIPTION) {
-    webpush.setVapidDetails(VAPID_SUBJECT || APP_URL, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
-    await webpush.sendNotification(
-      JSON.parse(PUSH_SUBSCRIPTION),
-      JSON.stringify({ title, body, url }),
-    );
-    console.log('web push sent');
-    sent = true;
-  }
-  if (!sent) console.log('phone skipped: no ntfy topic or push subscription');
+  // A red run in Actions is the only way I notice that nothing arrives.
+  if (ok === 0) process.exitCode = 1;
+}
+
+// The secret holds one subscription or the list the app copies (one per device).
+export function parseSubscriptions(raw: string): webpush.PushSubscription[] {
+  const v = JSON.parse(raw) as webpush.PushSubscription | webpush.PushSubscription[];
+  return (Array.isArray(v) ? v : [v]).filter((s) => s?.endpoint && s.keys?.p256dh && s.keys.auth);
 }

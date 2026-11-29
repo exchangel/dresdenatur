@@ -53,14 +53,20 @@ The scheduled jobs need these, under Settings → Secrets and variables → Acti
 | `GMAIL_USER`         | secret   | Gmail address that sends the digest                       |
 | `GMAIL_APP_PASSWORD` | secret   | Gmail app password (not the account password)             |
 | `MAIL_TO`            | secret   | where the digest goes; defaults to `GMAIL_USER`           |
-| `NTFY_TOPIC`         | secret   | long random ntfy topic for the phone                      |
-| `VAPID_PRIVATE_KEY`  | secret   | only for the Web Push fallback                            |
-| `PUSH_SUBSCRIPTION`  | secret   | the JSON the app shows after "Subscribe" in settings      |
+| `VAPID_PRIVATE_KEY`  | secret   | Web Push private key                                      |
+| `PUSH_SUBSCRIPTION`  | secret   | the list settings shows after turning notifications on    |
 | `VAPID_PUBLIC_KEY`   | variable | Web Push public key; also built into the app              |
 | `ORS_KEY`            | variable | openrouteservice key; without it routes come from BRouter |
 | `DIGEST_LANG`        | variable | `en`, `de` or `tr`                                        |
 
 VAPID keys: `npx web-push generate-vapid-keys`.
+
+Notifications go straight to the installed app, no extra app needed. On the iPhone that means
+iOS 16.4 or later and the app opened from the home screen. Once the keys are set and the site is
+redeployed: open the app on each device, Settings, "Turn on notifications". The push addresses
+sync to the other devices, so on the PC settings shows the whole list; copy it into
+`PUSH_SUBSCRIPTION` and run the "Test push" workflow. If a device stops getting notifications
+(the job log says "gone"), turn them on again there and copy the list again.
 
 The Friday digest is scheduled at 16:00 and 17:00 UTC, because cron on GitHub runs in UTC and
 Berlin switches between UTC+1 and UTC+2. Only the run that lands in the 18:00 Berlin hour sends.
