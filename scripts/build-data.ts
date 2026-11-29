@@ -87,12 +87,24 @@ export function applyForagingEvents(b: Bundle): Bundle {
       sources: f.sources,
       warnings: [],
       alert: null,
+      in_week: true,
       notes: null,
     }));
   return { ...b, events: [...b.events, ...extra] };
 }
 
 type Credits = Record<string, { artist: string; license: string; page: string }>;
+
+// Commons author fields can be long (notes, e-mail addresses, "no machine-readable author").
+// The name is enough next to the photo; the link goes to the full file page.
+export function shortArtist(a: string): string {
+  let s = a
+    .replace(/^No machine-readable author provided\.\s*/i, '')
+    .replace(/\s+assumed \(based on copyright claims\)\.?\s*$/i, '');
+  s = s.split(/\s\(|\s-\s|;|\n/)[0].trim();
+  if (s.length > 40) s = s.slice(0, 38).trimEnd() + '…';
+  return s || 'Wikimedia Commons';
+}
 
 // Photos get their local path and credit line. One that has not been downloaded yet
 // (npm run fetch:photos) is left out with a warning instead of showing a broken image.
@@ -104,7 +116,9 @@ export function applyPhotos(b: Bundle, credits: Credits): Bundle {
         console.warn(`  ${owner}: ${ph.file} not downloaded, run npm run fetch:photos`);
         return [];
       }
-      return [{ ...ph, image: photoPath(ph.file), credit: c }];
+      return [
+        { ...ph, image: photoPath(ph.file), credit: { ...c, artist: shortArtist(c.artist) } },
+      ];
     });
   return {
     ...b,

@@ -765,11 +765,40 @@ input[type='checkbox'] {
 .maplibregl-ctrl-attrib {
   font-size: 11px;
 }
-.maplibregl-popup-content {
+/* The MapLibre stylesheet loads after ours and would win with its white card, so these
+   selectors carry the map wrapper as well. */
+.map-wrap .maplibregl-popup-content {
   background: var(--surface);
   color: var(--ink);
   font: 400 14px/1.4 var(--sans);
   border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.map-wrap .maplibregl-popup-content a {
+  color: var(--moss);
+}
+.map-wrap .maplibregl-popup-close-button {
+  color: var(--ink-soft);
+  font-size: 18px;
+}
+.map-wrap .maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--surface);
+}
+.map-wrap .maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: var(--surface);
+}
+.map-wrap .maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--surface);
+}
+.map-wrap .maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--surface);
+}
+.map-wrap .maplibregl-ctrl-attrib {
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  color: var(--ink-soft);
+}
+.map-wrap .maplibregl-ctrl-attrib a {
+  color: var(--ink-soft);
 }
 
 /* Menu lists */
@@ -955,4 +984,21 @@ input[type='checkbox'] {
   border-radius: 3px;
   background: var(--fog);
   opacity: 0.5;
+}
+
+.swatch.trails {
+  border-radius: 2px;
+  height: 4px;
+  background: linear-gradient(90deg, #d33 0 33%, #33d 33% 66%, #dd3 66%);
+}
+.swatch.relief {
+  border-radius: 3px;
+  background: linear-gradient(135deg, var(--surface), var(--moss));
+}
+
+.year-line {
+  display: block;
+  font-size: 13px;
+  color: var(--moss);
+  margin-top: 4px;
 }

@@ -1,5 +1,5 @@
 {
-  "app.name": "Dresdner Naturjahr",
+  "app.name": "dresdenatur",
   "nav.week": "Woche",
   "nav.map": "Karte",
   "nav.places": "Orte",
@@ -293,5 +293,10 @@
   "route.visitedDone": "Für heute abgehakt.",
   "layer.forage": "Jetzt zu sammeln (iNaturalist-Funde)",
   "place.trees": "Bäume in der Nähe",
-  "place.treesHint": "Bäume aus dem Bestimmungsteil mit iNaturalist-Funden im Umkreis von {km} km, mit Anzahl der Funde. Bäume, die niemand eingetragen hat, fehlen; das ist ein Anfang, keine vollständige Liste."
+  "place.treesHint": "Bäume aus dem Bestimmungsteil mit iNaturalist-Funden im Umkreis von {km} km, mit Anzahl der Funde. Bäume, die niemand eingetragen hat, fehlen; das ist ein Anfang, keine vollständige Liste.",
+  "layer.trails": "Markierte Wanderwege",
+  "layer.relief": "Relief, Höhenlinien, Gipfel",
+  "place.whenToGo": "Wann hinfahren",
+  "place.anyTime": "Hier hängt nichts an der Jahreszeit; jede Zeit passt. Das Wetter zählt mehr.",
+  "place.allYear": "ganzjährig"
 }

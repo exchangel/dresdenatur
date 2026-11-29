@@ -1,5 +1,5 @@
 {
-  "app.name": "Dresden doğa yılı",
+  "app.name": "dresdenatur",
   "nav.week": "Hafta",
   "nav.map": "Harita",
   "nav.places": "Yerler",
@@ -293,5 +293,10 @@
   "route.visitedDone": "Bugün için işaretlendi.",
   "layer.forage": "Şu an toplanabilir (iNaturalist kayıtları)",
   "place.trees": "Yakında kaydedilen ağaçlar",
-  "place.treesHint": "Rehberdeki ağaçlardan {km} km içinde iNaturalist kaydı olanlar ve kayıt sayıları. Kimsenin kaydetmediği ağaçlar burada yok; yani tam liste değil, bir başlangıç."
+  "place.treesHint": "Rehberdeki ağaçlardan {km} km içinde iNaturalist kaydı olanlar ve kayıt sayıları. Kimsenin kaydetmediği ağaçlar burada yok; yani tam liste değil, bir başlangıç.",
+  "layer.trails": "İşaretli yürüyüş yolları",
+  "layer.relief": "Kabartma, eş yükselti çizgileri, zirveler",
+  "place.whenToGo": "Ne zaman gidilir",
+  "place.anyTime": "Burada mevsime bağlı bir şey yok; her zaman gidilebilir. Hava durumu daha önemli.",
+  "place.allYear": "bütün yıl"
 }

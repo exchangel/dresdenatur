@@ -1,5 +1,5 @@
 {
-  "app.name": "Dresden nature year",
+  "app.name": "dresdenatur",
   "nav.week": "Week",
   "nav.map": "Map",
   "nav.places": "Places",
@@ -293,5 +293,10 @@
   "route.visitedDone": "Checked for today.",
   "layer.forage": "To pick now (iNaturalist records)",
   "place.trees": "Trees recorded nearby",
-  "place.treesHint": "Trees from the guide with iNaturalist records within {km} km, with the number of records. Trees nobody logged are missing, so this is a start, not a full list."
+  "place.treesHint": "Trees from the guide with iNaturalist records within {km} km, with the number of records. Trees nobody logged are missing, so this is a start, not a full list.",
+  "layer.trails": "Marked hiking routes",
+  "layer.relief": "Relief, contour lines, peaks",
+  "place.whenToGo": "When to go",
+  "place.anyTime": "Nothing here depends on the season; any time works. The weather matters more.",
+  "place.allYear": "all year"
 }
