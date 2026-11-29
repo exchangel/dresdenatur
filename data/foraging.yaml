@@ -1,0 +1,215 @@
+# Foraging. Look-alikes come first on every card. The app does not put farms on a map;
+# search_names are only mentioned in the Friday digest a week before the season starts.
+
+- id: wild-garlic
+  name: { en: Wild garlic, de: Bärlauch, tr: Ayı sarımsağı }
+  latin: Allium ursinum
+  taxon_id: 56152
+  wiki: https://en.wikipedia.org/wiki/Allium_ursinum
+  window: { start: '03-15', end: '05-10' }
+  confidence: general
+  lookalikes:
+    - name: { en: Lily of the valley, de: Maiglöckchen, tr: Müge (inci çiçeği) }
+      latin: Convallaria majalis
+      taxon_id: 48206
+      wiki: https://en.wikipedia.org/wiki/Lily_of_the_valley
+      toxicity: deadly
+      tell:
+        en: No garlic smell. Often grows in the same spots.
+        de: Kein Knoblauchgeruch. Wächst oft am selben Ort.
+        tr: Sarımsak kokusu yok. Çoğu zaman aynı yerde biter.
+    - name: { en: Autumn crocus, de: Herbstzeitlose, tr: Güz çiğdemi }
+      latin: Colchicum autumnale
+      taxon_id: 131586
+      wiki: https://en.wikipedia.org/wiki/Colchicum_autumnale
+      toxicity: deadly
+      tell:
+        en: No garlic smell. Leaves have no stalk and grow straight out of the ground in a bunch.
+        de: Kein Knoblauchgeruch. Blätter ohne Stiel, wachsen büschelig direkt aus dem Boden.
+        tr: Sarımsak kokusu yok. Yapraklar sapsız, topraktan demet hâlinde çıkar.
+    - name: { en: Lords-and-ladies, de: Gefleckter Aronstab, tr: Yılan yastığı }
+      latin: Arum maculatum
+      taxon_id: 61318
+      wiki: https://en.wikipedia.org/wiki/Arum_maculatum
+      toxicity: toxic
+      tell:
+        en: No garlic smell. Arrow-shaped leaves with a net of veins.
+        de: Kein Knoblauchgeruch. Pfeilförmige Blätter mit netzartigen Adern.
+        tr: Sarımsak kokusu yok. Ok biçimli, ağ gibi damarlı yapraklar.
+  safety:
+    en: Rub every single leaf and smell it. Once your hands smell of garlic the test stops working. Go the first time with someone who knows the plant. Mix-ups can be fatal.
+    de: Jedes einzelne Blatt zerreiben und daran riechen. Sobald die Hände nach Knoblauch riechen, funktioniert der Test nicht mehr. Das erste Mal mit jemandem gehen, der die Pflanze kennt. Verwechslungen können tödlich sein.
+    tr: Her yaprağı tek tek ovup kokla. Ellerin sarımsak kokmaya başlayınca test işe yaramaz. İlk seferinde bitkiyi tanıyan biriyle git. Karıştırmak ölümcül olabilir.
+  sources:
+    - https://web.de/magazine/ratgeber/utopia/teuer-baerlauch-maximal-sammeln-42102098
+    - https://www.oekotest.de/essen-trinken/Baerlauch-erkennen-und-ernten-So-verwechseln-Sie-ihn-nicht-mit-giftigen-Doppelgaengern_600879_1.html?preview=true
+
+- id: elderflower
+  name: { en: Elderflower, de: Holunderblüten, tr: Mürver çiçeği }
+  latin: Sambucus nigra
+  taxon_id: 765394
+  wiki: https://en.wikipedia.org/wiki/Sambucus_nigra
+  window: { start: '05-01', end: '06-30' }
+  confidence: general
+  safety:
+    en: Use only the flowers. Leaves and bark contain a toxin.
+    de: Nur die Blüten verwenden. Blätter und Rinde enthalten einen Giftstoff.
+    tr: Sadece çiçekleri kullan. Yaprak ve kabukta zehirli bir madde var.
+  sources:
+    - https://utopia.de/ratgeber/wildobst-in-der-natur-pfluecken-oder-selbst-anbauen-so-gehts_258850
+    - https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/essen-und-trinken/natur/02698.html
+
+- id: strawberries
+  name: { en: Strawberries, de: Erdbeeren, tr: Çilek }
+  window: { start: '05-01', end: '07-31' }
+  confidence: general
+  search_names: ['Erlebnisplantage Dresden-Lockwitz', 'Erdbeerfeld Pesterwitz']
+  sources: [general]
+
+- id: cherries
+  name: { en: Cherries, de: Kirschen, tr: Kiraz ve vişne }
+  latin: Prunus avium
+  taxon_id: 61964
+  wiki: https://en.wikipedia.org/wiki/Prunus_avium
+  window: { start: '06-01', end: '07-31' }
+  confidence: general
+  search_names: ['mundraub.org']
+  sources: [general, 'https://mundraub.org/']
+
+- id: blueberries
+  name: { en: Blueberries, de: Heidelbeeren, tr: Yaban mersini }
+  latin: Vaccinium myrtillus
+  taxon_id: 127029
+  wiki: https://en.wikipedia.org/wiki/Vaccinium_myrtillus
+  window: { start: '07-01', end: '08-31' }
+  confidence: general
+  search_names: ['Erlebnisplantage Dresden-Lockwitz']
+  sources: [general]
+
+- id: summer-fruit
+  name:
+    en: Blackberries, raspberries, plums, mirabelles
+    de: Brombeeren, Himbeeren, Pflaumen, Mirabellen
+    tr: Böğürtlen, ahududu, erik, mirabel
+  window: { start: '08-01', end: '09-30' }
+  confidence: general
+  search_names: ['mundraub.org']
+  sources: [general]
+
+- id: elderberries
+  name: { en: Elderberries, de: Holunderbeeren, tr: Mürver meyvesi }
+  latin: Sambucus nigra
+  taxon_id: 765394
+  wiki: https://en.wikipedia.org/wiki/Sambucus_nigra
+  window: { start: '08-01', end: '10-31' }
+  confidence: general
+  safety:
+    en: Unripe berries, leaves and bark contain a toxin. Pick only clusters that are fully black-blue.
+    de: Unreife Beeren, Blätter und Rinde enthalten einen Giftstoff. Nur vollständig schwarzblaue Dolden pflücken.
+    tr: Olgunlaşmamış meyve, yaprak ve kabukta zehirli bir madde var. Sadece tamamen siyah-mavi salkımları topla.
+  sources:
+    [
+      'https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/essen-und-trinken/natur/02698.html',
+    ]
+
+- id: apples-pears
+  name: { en: Apples and pears, de: Äpfel und Birnen, tr: Elma ve armut }
+  window: { start: '09-01', end: '10-31' }
+  confidence: general
+  search_names: ["Beck's Obstscheune", 'mundraub.org']
+  sources: [general]
+
+- id: nuts
+  name:
+    {
+      en: Walnuts,
+      hazelnuts,
+      sweet chestnuts,
+      de: Walnüsse,
+      Haselnüsse,
+      Esskastanien,
+      tr: Ceviz,
+      fındık,
+      kestane,
+    }
+  window: { start: '09-01', end: '10-31' }
+  confidence: general
+  lookalikes:
+    - name: { en: Horse chestnut, de: Rosskastanie, tr: At kestanesi }
+      latin: Aesculus hippocastanum
+      taxon_id: 84298
+      wiki: https://en.wikipedia.org/wiki/Aesculus_hippocastanum
+      toxicity: harmful
+      tell:
+        en: Edible chestnuts have a very spiny husk and a pointed tip; horse chestnuts are round with a few blunt spikes.
+        de: Esskastanien haben eine sehr stachelige Hülle und eine Spitze; Rosskastanien sind rund mit wenigen stumpfen Stacheln.
+        tr: Yenen kestanenin kabuğu çok dikenli ve ucu sivri; at kestanesi yuvarlak ve az, küt dikenli.
+  sources: [general, 'https://en.wikipedia.org/wiki/Aesculus_hippocastanum']
+
+- id: rosehips
+  name: { en: Rose hips, de: Hagebutten, tr: Kuşburnu }
+  latin: Rosa canina
+  taxon_id: 55884
+  wiki: https://en.wikipedia.org/wiki/Rosa_canina
+  window: { start: '09-01', end: '11-30' }
+  confidence: general
+  sources: [general]
+
+- id: sloes
+  name: { en: Sloes, de: Schlehen, tr: Çakal eriği }
+  latin: Prunus spinosa
+  taxon_id: 55811
+  wiki: https://en.wikipedia.org/wiki/Prunus_spinosa
+  window: { start: '11-01', end: '11-30' }
+  confidence: general
+  safety:
+    en: Pick after the first frost; they taste less sour then.
+    de: Nach dem ersten Frost pflücken; dann schmecken sie weniger herb.
+    tr: İlk dondan sonra topla; o zaman daha az buruk olur.
+  sources:
+    ['https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/essen-und-trinken/06897.html']
+
+- id: rowan
+  name: { en: Rowan berries, de: Vogelbeeren, tr: Kuş üvezi meyvesi }
+  latin: Sorbus aucuparia
+  taxon_id: 56063
+  wiki: https://en.wikipedia.org/wiki/Sorbus_aucuparia
+  window: { start: '09-01', end: '10-31' }
+  confidence: general
+  safety:
+    en: Do not eat them raw; raw berries upset the stomach. Only cooked.
+    de: Nicht roh essen; rohe Beeren reizen den Magen. Nur gekocht.
+    tr: Çiğ yeme; çiğ meyve mideyi bozar. Sadece pişmiş olarak.
+  sources:
+    ['https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/essen-und-trinken/06897.html']
+
+- id: yew
+  name: { en: Yew, de: Eibe, tr: Porsuk }
+  latin: Taxus baccata
+  taxon_id: 47553
+  wiki: https://en.wikipedia.org/wiki/Taxus_baccata
+  window: { start: '09-01', end: '10-31' }
+  confidence: general
+  in_digest: false
+  safety:
+    en: Very toxic. Do not taste. It is here only so you recognise it.
+    de: Sehr giftig. Nicht probieren. Steht nur hier, damit man sie erkennt.
+    tr: Çok zehirli. Tadına bakma. Sadece tanıman için burada.
+  sources: ['https://en.wikipedia.org/wiki/Taxus_baccata']
+
+- id: mushrooms
+  name: { en: Mushrooms, de: Pilze, tr: Mantar }
+  window: { start: '08-01', end: '10-31' }
+  confidence: general
+  safety:
+    en: Deadly look-alikes exist for many edible mushrooms. Only on guided walks, and show everything to an expert before eating.
+    de: Viele Speisepilze haben tödliche Doppelgänger. Nur bei geführten Wanderungen sammeln und alles vor dem Essen einem Pilzberater zeigen.
+    tr: Yenen birçok mantarın ölümcül benzeri var. Sadece rehberli yürüyüşlerde topla ve yemeden önce hepsini bir uzmana göster.
+  rules:
+    - en: In the national park mushrooms may be picked for personal use, from the paths only.
+      de: Im Nationalpark dürfen Pilze für den Eigenbedarf gesammelt werden, nur von den Wegen aus.
+      tr: Milli parkta mantar kişisel kullanım için toplanabilir, sadece patikalardan.
+  sources:
+    [
+      'https://www.wehlen-online.de/wp-content/uploads/2025/08/38-25-Gebote-zum-Pilze-sammeln-in-der-Nationalparkregion-Saechsische-Schweiz.pdf',
+    ]

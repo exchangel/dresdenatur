@@ -1,0 +1,638 @@
+# Seasonal things to see. Windows are MM-DD and inclusive.
+# confidence: sourced (dates from a cited page), general (seasonal knowledge, calibrated with
+# iNaturalist where there is a taxon), date_unknown (organiser has not published it yet).
+# google_from: from this month on the Friday digest asks to look up the date or tickets.
+
+- id: winter-tree-id
+  name:
+    en: 'Winter tree ID: buds and bark'
+    de: Bäume im Winter an Knospen und Rinde erkennen
+    tr: 'Kış ağaç tanıma: tomurcuk ve kabuk'
+  category: tree
+  window: { start: '12-01', end: '02-29' }
+  confidence: general
+  place_ids: [tharandt]
+  where:
+    en: Any park; the Forest Botanical Garden in Tharandt has labelled trees.
+    de: In jedem Park; im Forstbotanischen Garten Tharandt sind die Bäume beschildert.
+    tr: Herhangi bir park; Tharandt Orman Botanik Bahçesi'nde ağaçların üzerinde isim levhası var.
+  calibrate: false
+  sources: [general]
+  notes:
+    en: The tree guide in this app has a winter section for every species.
+    de: Der Baumführer in der App hat für jede Art einen Winterabschnitt.
+    tr: Uygulamadaki ağaç rehberinde her tür için bir kış bölümü var.
+
+- id: winter-hike
+  name:
+    en: 'Winter hike: snow and hoar frost'
+    de: Winterwanderung
+    tr: 'Kış yürüyüşü: kar ve kırağı'
+  category: landscape
+  window: { start: '12-01', end: '02-29' }
+  confidence: general
+  where:
+    en: Anywhere in Saxon Switzerland; stairs and ladders can be icy.
+    de: Überall in der Sächsischen Schweiz; Stiegen und Leitern können vereist sein.
+    tr: Sächsische Schweiz'ın her yeri; merdivenler ve demir basamaklar buzlu olabilir.
+  sources: [general]
+  warnings: [np-trails, region-news]
+
+- id: koala-weighing
+  name:
+    en: Koala weighing (with commentary)
+    de: Koala-Wiegen
+    tr: Koala tartımı
+  category: animal
+  window: { start: '01-01', end: '12-31' }
+  recurrence: { weekdays: [3, 7], time: '11:00' }
+  confidence: sourced
+  place_ids: [zoo-dresden]
+  where:
+    en: Zoo Dresden, Prof. Brandes house
+    de: Zoo Dresden, Prof.-Brandes-Haus
+    tr: Dresden Hayvanat Bahçesi, Prof. Brandes binası
+  taxon_id: 42983
+  wiki: https://en.wikipedia.org/wiki/Koala
+  sources:
+    - https://www.dresden.de/de/tourismus/sehen/sehenswuerdigkeiten/stadtgebiet/zoo-dresden.php
+    - https://www.zoo-dresden.de/
+  notes:
+    en: Wednesdays and Sundays at 11:00.
+    de: Mittwochs und sonntags um 11 Uhr.
+    tr: Çarşamba ve pazar günleri saat 11:00'de.
+
+- id: goerlitz-feeding
+  name:
+    en: Feeding the animals yourself ("Gras macht Spaß")
+    de: Gras macht Spaß
+    tr: Hayvanları elinle beslemek
+  category: animal
+  window: { start: '01-01', end: '12-31' }
+  confidence: sourced
+  place_ids: [tierpark-goerlitz]
+  sources:
+    - https://www.tierpark-goerlitz.de/uploads/Dokumente/Ciconia/Ciconia2021-Webversion.pdf
+  notes:
+    en: Source is the 2021 zoo magazine; ask at the entrance whether it still runs.
+    de: Quelle ist das Tierpark-Magazin von 2021; an der Kasse fragen, ob es das noch gibt.
+    tr: Kaynak 2021 tarihli hayvanat bahçesi dergisi; hâlâ yapılıyor mu, girişte sor.
+
+- id: winter-bird-count
+  name:
+    en: Winter bird count
+    de: Stunde der Wintervögel
+    tr: Kış kuşları sayımı
+  category: animal
+  window: { start: '01-08', end: '01-10' }
+  fixed_dates: ['2027-01-08', '2027-01-09', '2027-01-10']
+  confidence: sourced
+  where:
+    en: Any garden, park or window; count for one hour and report to NABU.
+    de: Garten, Park oder Fenster; eine Stunde zählen und an den NABU melden.
+    tr: Bahçe, park ya da pencere; bir saat say ve NABU'ya bildir.
+  sources:
+    - https://www.nabu.de/tiere-und-pflanzen/aktionen-und-projekte/stunde-der-wintervoegel/ueber-die-aktion/medieninfos.html
+
+- id: stallion-presentation
+  name:
+    en: Stallion presentation
+    de: Hengstpräsentation
+    tr: Aygır tanıtımı
+  category: culture_nature
+  window: { start: '02-06', end: '02-07' }
+  fixed_dates: ['2027-02-06', '2027-02-07']
+  confidence: sourced
+  place_ids: [moritzburg]
+  where:
+    en: State stud Moritzburg
+    de: Landgestüt Moritzburg
+    tr: Moritzburg devlet harası
+  sources:
+    - https://www.saechsische-gestuetsverwaltung.de/en/events/stallion-presentation/
+
+- id: pillnitz-camellia
+  name:
+    en: Pillnitz camellia in bloom
+    de: Kamelienblüte in Pillnitz
+    tr: Pillnitz kamelyasının çiçeklenmesi
+  category: plant
+  window: { start: '02-15', end: '04-15' }
+  confidence: sourced
+  place_ids: [pillnitz]
+  taxon_id: 83056
+  wiki: https://en.wikipedia.org/wiki/Camellia_japonica
+  sources:
+    - https://www.dresden.de/de/tourismus/sehen/sehenswuerdigkeiten/stadtgebiet/schloss-und-park-pillnitz.php
+  notes:
+    en: Peak is usually in March. The plant sits in a movable glass house in winter.
+    de: Höhepunkt meist im März. Im Winter steht die Pflanze in einem fahrbaren Glashaus.
+    tr: En güzel hâli genelde martta. Kışın bitki yürüyebilen bir cam evin içinde durur.
+
+- id: cranes-spring
+  name:
+    en: Crane migration north
+    de: Kranichzug nach Norden
+    tr: Turnaların kuzeye dönüşü
+  category: animal
+  window: { start: '02-01', end: '03-31' }
+  confidence: general
+  where:
+    en: Overhead; listen for the trumpeting calls. No resting site near Dresden was found that is reachable by public transport.
+    de: Über einem; auf die trompetenden Rufe achten. Ein mit Bus und Bahn erreichbarer Rastplatz bei Dresden wurde nicht gefunden.
+    tr: Başının üstünde; boru sesine benzeyen çağrılarını dinle. Dresden yakınında toplu taşımayla gidilen bir dinlenme alanı bulunamadı.
+  taxon_id: 41
+  wiki: https://en.wikipedia.org/wiki/Common_crane
+  sources: [general]
+  warnings: [nabu-cranes]
+
+- id: toad-migration
+  name:
+    en: Toad migration (volunteer carrying)
+    de: Krötenwanderung
+    tr: 'Kurbağa göçü: gönüllü taşıma'
+  category: animal
+  window: { start: '03-01', end: '04-30' }
+  confidence: sourced
+  where:
+    en: Toad fences run by NABU groups around Saxony; volunteers carry the toads across the road.
+    de: Krötenzäune der NABU-Gruppen in Sachsen; Freiwillige tragen die Kröten über die Straße.
+    tr: Saksonya'da NABU gruplarının kurduğu kurbağa çitleri; gönüllüler kurbağaları yolun karşısına taşır.
+  taxon_id: 326296
+  wiki: https://en.wikipedia.org/wiki/Common_toad
+  sources:
+    - https://www.l-iz.de/melder/wortmelder/2025/02/amphibienwanderung-steht-kurz-bevor-nabu-sachsen-schuetzt-heimische-lurche-an-zahlreichen-standorten-618159
+  alert: frog_night
+  notes:
+    en: Mild, rainy evenings are the trigger. Wear something reflective.
+    de: Auslöser sind milde, regnerische Abende. Etwas Reflektierendes anziehen.
+    tr: Ilık ve yağmurlu akşamlar göçü başlatır. Üzerine yansıtıcı bir şey giy.
+
+- id: maerzenbecher
+  name:
+    en: Spring snowflake meadows, Polenztal
+    de: Märzenbecherwiesen im Polenztal
+    tr: Polenztal'daki ilkbahar göl soğanı çayırları
+  category: plant
+  window: { start: '03-01', end: '04-30' }
+  confidence: sourced
+  place_ids: [polenztal]
+  taxon_id: 57510
+  wiki: https://en.wikipedia.org/wiki/Leucojum_vernum
+  sources:
+    - https://www.saechsische-schweiz.de/ausflugsziele/polenztal-hohnstein
+    - https://de.wikipedia.org/wiki/Polenz_(Fluss)
+  warnings: [np-trails]
+  notes:
+    en: Stay on the path; the meadows are protected.
+    de: Auf dem Weg bleiben; die Wiesen sind geschützt.
+    tr: Patikadan çıkma; çayırlar koruma altında.
+
+- id: baerlauch
+  name:
+    en: Wild garlic
+    de: Bärlauch
+    tr: Ayı sarımsağı toplama
+  category: foraging
+  window: { start: '03-15', end: '05-10' }
+  confidence: general
+  foraging_id: wild-garlic
+  taxon_id: 56152
+  wiki: https://en.wikipedia.org/wiki/Allium_ursinum
+  sources: [general]
+
+- id: maerzenbecher-fest
+  name:
+    en: Snowflake meadow festival
+    de: Märzenbecher-Wiesenfest
+    tr: Göl soğanı çayırı şenliği
+  category: culture_nature
+  window: { start: '04-01', end: '04-30' }
+  confidence: date_unknown
+  google_from: '2027-03'
+  place_ids: [polenztal]
+  sources: [general]
+  notes:
+    en: Usually a Sunday in April. Search for "Märzenbecher-Wiesenfest" with the year.
+    de: Meist ein Sonntag im April. Nach "Märzenbecher-Wiesenfest" und Jahr suchen.
+    tr: Genelde nisanda bir pazar günü. "Märzenbecher-Wiesenfest" ve yılı aratarak bul.
+
+- id: zoo-easter
+  name:
+    en: Easter and young animals
+    de: Ostern im Tierpark
+    tr: Paskalya'da hayvan yavruları
+  category: animal
+  window: { start: '03-26', end: '03-29' }
+  confidence: date_unknown
+  google_from: '2027-03'
+  place_ids: [tierpark-goerlitz]
+  sources: [general]
+  notes:
+    en: Easter Sunday 2027 is 28 March.
+    de: Ostersonntag 2027 ist der 28. März.
+    tr: 2027'de Paskalya pazarı 28 Mart.
+
+- id: fruit-blossom
+  name:
+    en: Fruit tree blossom
+    de: Obstblüte
+    tr: Meyve ağaçlarının çiçeklenmesi
+  category: plant
+  window: { start: '04-01', end: '05-31' }
+  confidence: general
+  where:
+    en: Orchards on the Elbe slopes, e.g. around Pillnitz and Radebeul.
+    de: Obstwiesen an den Elbhängen, z. B. um Pillnitz und Radebeul.
+    tr: Elbe yamaçlarındaki meyve bahçeleri, ör. Pillnitz ve Radebeul çevresi.
+  sources: [general]
+
+- id: fleet-parade
+  name:
+    en: Fleet parade on the Elbe
+    de: Flottenparade
+    tr: Gemi filosu geçidi
+  category: boat
+  window: { start: '05-01', end: '05-01' }
+  fixed_dates: ['2027-05-01']
+  confidence: sourced
+  google_from: '2027-03'
+  where:
+    en: Dresden old town riverbank (Terrassenufer) and on board.
+    de: Terrassenufer in Dresden und an Bord.
+    tr: Dresden'de Terrassenufer rıhtımı ve gemide.
+  sources:
+    - https://www.saechsische-dampfschifffahrt.de/wp-content/media/2025/05/2025-05-01-Weisse-Flotte-Sachsen-GmbH-Flottenparade.pdf
+  notes:
+    en: 1 May is a tradition; ticket sales are not announced yet.
+    de: Der 1. Mai ist Tradition; der Ticketverkauf ist noch nicht bekannt.
+    tr: 1 Mayıs gelenek; bilet satışı henüz açıklanmadı.
+
+- id: garden-bird-count
+  name:
+    en: Garden bird count
+    de: Stunde der Gartenvögel
+    tr: Bahçe kuşları sayımı
+  category: animal
+  window: { start: '05-07', end: '05-09' }
+  fixed_dates: ['2027-05-07', '2027-05-08', '2027-05-09']
+  confidence: sourced
+  sources:
+    - https://www.nabu.de/tiere-und-pflanzen/aktionen-und-projekte/stunde-der-wintervoegel/ueber-die-aktion/medieninfos.html
+
+- id: dawn-chorus
+  name:
+    en: Dawn chorus
+    de: Morgenkonzert der Vögel
+    tr: Şafak korosu
+  category: animal
+  window: { start: '05-01', end: '05-31' }
+  confidence: general
+  where:
+    en: Any wood or large park, from about an hour before sunrise.
+    de: Jeder Wald oder große Park, ab etwa einer Stunde vor Sonnenaufgang.
+    tr: Herhangi bir orman ya da büyük park, gün doğumundan yaklaşık bir saat önce.
+  sources: [general]
+  notes:
+    en: Merlin can name the songs; this app does not try to.
+    de: Merlin erkennt die Gesänge; diese App versucht das nicht.
+    tr: Şarkıları Merlin tanıyabilir; bu uygulama bunu denemiyor.
+
+- id: elder-flower
+  name:
+    en: Elderflower
+    de: Holunderblüte
+    tr: Mürver çiçeği
+  category: foraging
+  window: { start: '05-01', end: '06-30' }
+  confidence: general
+  foraging_id: elderflower
+  taxon_id: 765394
+  wiki: https://en.wikipedia.org/wiki/Sambucus_nigra
+  phenology: flowering
+  sources:
+    - general
+    - https://utopia.de/ratgeber/wildobst-in-der-natur-pfluecken-oder-selbst-anbauen-so-gehts_258850
+
+- id: elbe-boat-ss
+  name:
+    en: Boat to Saxon Switzerland
+    de: Linienfahrt Dresden-Königstein
+    tr: Elbe'de gemiyle Sächsische Schweiz'a gitmek
+  category: boat
+  window: { start: '05-01', end: '10-31' }
+  confidence: general
+  place_ids: [bastei, lilienstein]
+  sources: [general, 'https://www.saechsische-dampfschifffahrt.de/']
+  warnings: [vvo]
+  notes:
+    en: Trips are cancelled at low water; check the timetable on the day.
+    de: Bei Niedrigwasser fallen Fahrten aus; am Tag selbst den Fahrplan prüfen.
+    tr: Su seviyesi düşükken seferler iptal edilir; o gün tarifeye bak.
+
+- id: strawberries
+  name:
+    en: Strawberry picking
+    de: Erdbeeren selbst pflücken
+    tr: Çilek toplama
+  category: foraging
+  window: { start: '05-01', end: '07-31' }
+  confidence: general
+  foraging_id: strawberries
+  sources: [general]
+
+- id: fireflies
+  name:
+    en: Fireflies
+    de: Glühwürmchen
+    tr: Ateşböcekleri
+  category: animal
+  window: { start: '06-10', end: '07-10' }
+  confidence: sourced
+  where:
+    en: Warm forest edges and hedges away from street lights. No fixed spot yet.
+    de: Warme Waldränder und Hecken abseits von Laternen. Noch kein fester Ort.
+    tr: Sokak lambalarından uzak, ılık orman kenarları ve çalılıklar. Henüz belli bir yer yok.
+  taxon_id: 343351
+  wiki: https://en.wikipedia.org/wiki/Lamprohiza_splendidula
+  sources:
+    - https://www.volksstimme.de/panorama/wo-und-wann-die-kleinen-gluhwurmchen-jetzt-leuchten-4273725
+  alert: firefly_night
+  notes:
+    en: Best around 21-24 June, roughly 22:00-24:00. No torch; artificial light disturbs them.
+    de: Am besten um den 21.-24. Juni, etwa 22-24 Uhr. Keine Taschenlampe; künstliches Licht stört sie.
+    tr: En iyi 21-24 Haziran civarı, saat 22:00-24:00 arası. El feneri kullanma; yapay ışık onları rahatsız eder.
+
+- id: lime-blossom
+  name:
+    en: Lime blossom
+    de: Lindenblüte
+    tr: Ihlamur çiçeği
+  category: tree
+  window: { start: '06-01', end: '07-31' }
+  confidence: general
+  taxon_id: 132600
+  wiki: https://en.wikipedia.org/wiki/Tilia_cordata
+  where:
+    en: City streets and parks; the tree map shows where limes grow.
+    de: Straßen und Parks in der Stadt; die Baumkarte zeigt, wo Linden stehen.
+    tr: Şehirdeki caddeler ve parklar; ağaç haritası ıhlamurların yerini gösterir.
+  phenology: flowering
+  sources: [general]
+
+- id: cherries
+  name:
+    en: Cherries
+    de: Kirschen
+    tr: Kiraz ve vişne
+  category: foraging
+  window: { start: '06-01', end: '07-31' }
+  confidence: general
+  foraging_id: cherries
+  taxon_id: 61964
+  wiki: https://en.wikipedia.org/wiki/Prunus_avium
+  phenology: fruiting
+  sources: [general, 'https://mundraub.org/']
+
+- id: blueberries
+  name:
+    en: Blueberries
+    de: Heidelbeeren
+    tr: Yaban mersini
+  category: foraging
+  window: { start: '07-01', end: '08-31' }
+  confidence: general
+  foraging_id: blueberries
+  taxon_id: 127029
+  wiki: https://en.wikipedia.org/wiki/Vaccinium_myrtillus
+  phenology: fruiting
+  sources: [general]
+
+- id: goerlitz-summer
+  name:
+    en: Zoo summer programme
+    de: Sommerprogramm im Tierpark
+    tr: Hayvanat bahçesi yaz programı
+  category: animal
+  window: { start: '07-04', end: '08-15' }
+  confidence: date_unknown
+  google_from: '2027-05'
+  place_ids: [tierpark-goerlitz]
+  sources: ['https://www.tierpark-goerlitz.de/de/Veranstaltungen.html']
+  notes:
+    en: In 2026 it ran from 4 July to 15 August.
+    de: 2026 lief es vom 4. Juli bis 15. August.
+    tr: 2026'da 4 Temmuz - 15 Ağustos arasındaydı.
+
+- id: open-wineries
+  name:
+    en: Open winery days
+    de: Tage des offenen Weingutes
+    tr: Açık şarap evi günleri
+  category: culture_nature
+  window: { start: '08-28', end: '08-29' }
+  fixed_dates: ['2027-08-28', '2027-08-29']
+  confidence: sourced
+  place_ids: [radebeul]
+  sources:
+    - https://www.radebeul.de/radebeulmedia-pl/Dokumente/Tourismus/Broschueren-und-Flyer/Objevte-Radebeul-2027.pdf
+
+- id: steamer-parade
+  name:
+    en: Steamer parade (city festival)
+    de: Dampferparade zum Stadtfest
+    tr: Buharlı gemi geçidi
+  category: boat
+  window: { start: '08-01', end: '08-31' }
+  confidence: date_unknown
+  google_from: '2027-06'
+  sources: [general]
+
+- id: summer-fruit
+  name:
+    en: Blackberries, raspberries, plums, mirabelles
+    de: Brombeeren, Himbeeren, Pflaumen, Mirabellen
+    tr: Böğürtlen, ahududu, erik, mirabel
+  category: foraging
+  window: { start: '08-01', end: '09-30' }
+  confidence: general
+  foraging_id: summer-fruit
+  sources: [general]
+
+- id: elderberries
+  name:
+    en: Elderberries (only fully black clusters)
+    de: Holunderbeeren
+    tr: Mürver meyvesi
+  category: foraging
+  window: { start: '08-01', end: '10-31' }
+  confidence: general
+  foraging_id: elderberries
+  taxon_id: 765394
+  wiki: https://en.wikipedia.org/wiki/Sambucus_nigra
+  phenology: fruiting
+  sources:
+    - general
+    - https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/essen-und-trinken/natur/02698.html
+
+- id: mushroom-walk
+  name:
+    en: Guided mushroom walk
+    de: Geführte Pilzwanderung
+    tr: Rehberli mantar yürüyüşü
+  category: foraging
+  window: { start: '08-01', end: '10-31' }
+  confidence: date_unknown
+  google_from: '2027-07'
+  foraging_id: mushrooms
+  sources: [general]
+  warnings: [np-events]
+
+- id: red-deer-rut
+  name:
+    en: Red deer rut (listening)
+    de: Hirschbrunft
+    tr: Geyik çiftleşme sezonu
+  category: animal
+  window: { start: '09-01', end: '10-31' }
+  confidence: date_unknown
+  google_from: '2027-08'
+  taxon_id: 204113
+  wiki: https://en.wikipedia.org/wiki/Red_deer
+  sources: [general]
+  warnings: [np-events, nsg-koenigsbrueck]
+  notes:
+    en: The season is general knowledge; dates of guided listening walks are not out yet.
+    de: Die Zeit ist allgemein bekannt; Termine für geführte Brunftwanderungen fehlen noch.
+    tr: Sezon genel bilgi; rehberli dinleme yürüyüşlerinin tarihleri henüz açıklanmadı.
+
+- id: stallion-parade
+  name:
+    en: Stallion parade
+    de: Hengstparade
+    tr: Aygır geçidi
+  category: culture_nature
+  window: { start: '09-01', end: '09-30' }
+  confidence: date_unknown
+  google_from: '2027-07'
+  place_ids: [moritzburg]
+  sources: [general]
+
+- id: wine-festival
+  name:
+    en: Harvest and wine festival
+    de: Herbst- und Weinfest
+    tr: Hasat ve şarap festivali
+  category: culture_nature
+  window: { start: '09-17', end: '09-19' }
+  fixed_dates: ['2027-09-17', '2027-09-18', '2027-09-19']
+  confidence: sourced
+  place_ids: [radebeul]
+  sources:
+    - https://www.radebeul.de/radebeulmedia-pl/Dokumente/Tourismus/Broschueren-und-Flyer/Objevte-Radebeul-2027.pdf
+
+- id: red-panda-day
+  name:
+    en: Red panda day
+    de: Roter-Panda-Tag
+    tr: Kızıl panda günü
+  category: animal
+  window: { start: '09-20', end: '09-30' }
+  confidence: date_unknown
+  google_from: '2027-08'
+  taxon_id: 41653
+  wiki: https://en.wikipedia.org/wiki/Red_panda
+  sources: [general]
+  notes:
+    en: In 2026 it was on 27 September.
+    de: 2026 war es am 27. September.
+    tr: 2026'da 27 Eylül'deydi.
+
+- id: apples-pears
+  name:
+    en: Apples and pears
+    de: Äpfel, Birnen
+    tr: Elma ve armut
+  category: foraging
+  window: { start: '09-01', end: '10-31' }
+  confidence: general
+  foraging_id: apples-pears
+  sources: [general]
+
+- id: nuts
+  name:
+    en: Walnuts, hazelnuts, sweet chestnuts
+    de: Walnüsse, Haselnüsse, Esskastanien
+    tr: Ceviz, fındık, kestane
+  category: foraging
+  window: { start: '09-01', end: '10-31' }
+  confidence: general
+  foraging_id: nuts
+  sources: [general]
+
+- id: rosehips
+  name:
+    en: Rose hips
+    de: Hagebutten
+    tr: Kuşburnu
+  category: foraging
+  window: { start: '09-01', end: '11-30' }
+  confidence: general
+  foraging_id: rosehips
+  taxon_id: 55884
+  wiki: https://en.wikipedia.org/wiki/Rosa_canina
+  phenology: fruiting
+  sources: [general]
+
+- id: fish-harvest
+  name:
+    en: Pond harvest and fish festival
+    de: Abfischen, Fisch- und Waldfest
+    tr: Balık hasadı ve Balık-Orman Şenliği
+  category: culture_nature
+  window: { start: '10-15', end: '10-31' }
+  confidence: date_unknown
+  google_from: '2027-09'
+  sources: [general]
+
+- id: cranes-autumn
+  name:
+    en: Crane migration south
+    de: Kranichzug nach Süden
+    tr: Turnaların güneye göçü
+  category: animal
+  window: { start: '10-01', end: '11-30' }
+  confidence: general
+  where:
+    en: Overhead; listen for the trumpeting calls.
+    de: Über einem; auf die trompetenden Rufe achten.
+    tr: Başının üstünde; boru sesine benzeyen çağrılarını dinle.
+  taxon_id: 41
+  wiki: https://en.wikipedia.org/wiki/Common_crane
+  sources: [general]
+  warnings: [nabu-cranes]
+
+- id: autumn-leaves
+  name:
+    en: Autumn leaves
+    de: Herbstlaub
+    tr: Sonbahar yaprakları
+  category: landscape
+  window: { start: '10-01', end: '10-31' }
+  confidence: general
+  sources: [general]
+
+- id: larch-sloes
+  name:
+    en: Golden larches; sloes after first frost
+    de: Lärchengold, Schlehen
+    tr: Avrupa melezinin altın rengi; ilk dondan sonra çakal eriği
+  category: tree
+  window: { start: '11-01', end: '11-30' }
+  confidence: general
+  taxon_id: 59747
+  wiki: https://en.wikipedia.org/wiki/Larix_decidua
+  foraging_id: sloes
+  calibrate: false
+  sources: [general]
+  alert: first_frost

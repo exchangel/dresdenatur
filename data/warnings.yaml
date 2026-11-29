@@ -1,0 +1,57 @@
+# There is no API for trail closures, so every card ends with the right links.
+
+- id: np-trails
+  label:
+    en: 'National park: closed and impassable trails'
+    de: 'Nationalpark: gesperrte und unpassierbare Wege'
+    tr: 'Milli park: kapalı ve geçilemeyen yollar'
+  url: https://www.nationalpark-saechsische-schweiz.de/en/trail-information
+
+- id: region-news
+  label:
+    en: 'Region: closures, falling-tree warnings, transport'
+    de: 'Region: Sperrungen, Baumbruchgefahr, Verkehr'
+    tr: 'Bölge: kapanmalar, ağaç devrilme uyarıları, ulaşım'
+  url: https://www.saechsische-schweiz.de/gut-zu-wissen/aktuelles
+
+- id: np-events
+  label:
+    en: National park events (guided tours, mushrooms)
+    de: Nationalpark-Veranstaltungen (Führungen, Pilze)
+    tr: Milli park etkinlikleri (rehberli turlar, mantar)
+  url: https://www.nationalpark-saechsische-schweiz.de/aktuelles/veranstaltungen/
+
+- id: vvo
+  label:
+    en: Public transport
+    de: Öffentlicher Verkehr
+    tr: Toplu taşıma
+  url: https://www.vvo-online.de
+
+- id: nsg-koenigsbrueck
+  label:
+    en: Königsbrücker Heide events
+    de: Veranstaltungen Königsbrücker Heide
+    tr: Königsbrück fundalığı etkinlikleri
+  url: https://www.nsgkoenigsbrueckerheide-gohrischheide.eu
+
+- id: wildgehege-moritzburg
+  label:
+    en: Wildgehege Moritzburg
+    de: Wildgehege Moritzburg
+    tr: Moritzburg yaban hayatı parkı
+  url: http://www.wildgehege-moritzburg.sachsen.de
+
+- id: nabu-cranes
+  label:
+    en: Live crane migration
+    de: Aktueller Kranichzug
+    tr: Canlı turna göçü
+  url: https://www.nabu.de/aktueller-kranichzug
+
+- id: bohemian-switzerland
+  label:
+    en: 'Czech side: closed trails and safety'
+    de: 'Tschechische Seite: Sperrungen und Sicherheit'
+    tr: 'Çek tarafı: kapalı yollar ve güvenlik'
+  url: https://www.npcs.cz/en/bezpecnost

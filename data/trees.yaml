@@ -1,0 +1,424 @@
+# Tree guide. Each feature was checked against the linked English Wikipedia article.
+# Where a feature is common field knowledge but not in that article, the item also lists
+# "general" and the feature is named in OPEN_ITEMS.md.
+
+- id: tilia-cordata
+  taxon_id: 132600
+  latin: Tilia cordata
+  wiki: https://en.wikipedia.org/wiki/Tilia_cordata
+  name: { en: Small-leaved lime, de: Winter-Linde, tr: Küçük yapraklı ıhlamur }
+  group: broadleaf
+  id_features:
+    - en: Heart-shaped leaf.
+      de: Herzförmiges Blatt.
+      tr: Kalp biçimli yaprak.
+    - en: Small tufts of brown hair in the angles of the veins underneath.
+      de: Kleine braune Haarbüschel in den Aderwinkeln der Blattunterseite.
+      tr: Yaprağın altında, damarların birleştiği köşelerde küçük kahverengi tüy demetleri.
+  winter_features:
+    - en: Egg-shaped, pointed buds with red scales, set alternately. No bud at the very tip of the twig.
+      de: Eiförmige, spitze Knospen mit roten Schuppen, wechselständig. Keine Endknospe.
+      tr: Kırmızı pullu, yumurta biçimli, sivri tomurcuklar; dalda sırayla dizilir. Dalın ucunda tomurcuk yok.
+    - en: Bark smooth and grey when young, later with vertical ridges.
+      de: Rinde jung glatt und grau, später mit Längsrippen.
+      tr: Kabuk gençken düz ve gri, sonra dikey sırtlı.
+  interesting:
+    en: The flower stalk is joined to a long, pale leafy bract, which stays on the fruit cluster.
+    de: Der Blütenstiel ist mit einem langen, hellen Hochblatt verwachsen, das am Fruchtstand bleibt.
+    tr: Çiçek sapı uzun, açık renkli yaprak benzeri bir brakteye bağlı; bu brakte meyve salkımında da kalır.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Tilia_cordata']
+
+- id: quercus-robur
+  taxon_id: 56133
+  latin: Quercus robur
+  wiki: https://en.wikipedia.org/wiki/Quercus_robur
+  name: { en: Pedunculate oak, de: Stieleiche, tr: Saplı meşe }
+  group: broadleaf
+  id_features:
+    - en: Leaf stalk very short, 2-3 mm.
+      de: Blattstiel sehr kurz, 2-3 mm.
+      tr: Yaprak sapı çok kısa, 2-3 mm.
+    - en: Acorns hang on long stalks, 4-8 cm.
+      de: Eicheln an langen Stielen, 4-8 cm.
+      tr: Palamutlar 4-8 cm'lik uzun saplarda asılı.
+  winter_features:
+    - en: Rounded, brownish, pointed buds on hairless twigs.
+      de: Rundliche, bräunliche, spitze Knospen an kahlen Zweigen.
+      tr: Tüysüz dallarda yuvarlak, kahverengimsi, sivri tomurcuklar.
+    - en: Grey-brown bark in narrow vertical plates.
+      de: Graubraune Rinde mit schmalen Längsplatten.
+      tr: Dar dikey plakalı, gri-kahverengi kabuk.
+  interesting:
+    en: The long stalk belongs to the acorn, not the leaf. Most people remember it the wrong way round.
+    de: Der lange Stiel gehört zur Eichel, nicht zum Blatt. Die meisten merken es sich andersherum.
+    tr: Uzun sap yaprağa değil palamuda ait. Çoğu kişi bunu ters hatırlar.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Quercus_robur']
+
+- id: quercus-petraea
+  taxon_id: 200942
+  latin: Quercus petraea
+  wiki: https://en.wikipedia.org/wiki/Quercus_petraea
+  name: { en: Sessile oak, de: Traubeneiche, tr: Sapsız meşe }
+  group: broadleaf
+  id_features:
+    - en: Leaf has a clear stalk.
+      de: Blatt mit deutlichem Stiel.
+      tr: Yaprağın belirgin bir sapı var.
+    - en: Acorns sit directly on the twig, without a stalk.
+      de: Eicheln sitzen ohne Stiel direkt am Zweig.
+      tr: Palamutlar sapsız, doğrudan dala oturur.
+  winter_features:
+    - en: Look under the tree for acorn cups; on this oak they have no stalks.
+      de: Unter dem Baum nach Eichelbechern suchen; bei dieser Eiche haben sie keinen Stiel.
+      tr: Ağacın altında palamut kadehlerine bak; bu meşede sapları yok.
+  interesting:
+    en: The mirror image of the pedunculate oak.
+    de: Das Spiegelbild der Stieleiche.
+    tr: Saplı meşenin ayna görüntüsü.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Quercus_petraea', general]
+
+- id: fagus-sylvatica
+  taxon_id: 54227
+  latin: Fagus sylvatica
+  wiki: https://en.wikipedia.org/wiki/Fagus_sylvatica
+  name: { en: European beech, de: Rotbuche, tr: Avrupa kayını }
+  group: broadleaf
+  id_features:
+    - en: Smooth, silvery-grey bark.
+      de: Glatte, silbergraue Rinde.
+      tr: Düz, gümüşi gri kabuk.
+    - en: Long, slender buds, 15-30 mm.
+      de: Lange, schlanke Knospen, 15-30 mm.
+      tr: Uzun, ince tomurcuklar, 15-30 mm.
+  winter_features:
+    - en: The long slender buds stand out from the twig like thin cigars.
+      de: Die langen, schlanken Knospen stehen wie dünne Zigarren vom Zweig ab.
+      tr: Uzun ince tomurcuklar daldan ince purolar gibi çıkar.
+    - en: Young beeches often keep their dry brown leaves until spring.
+      de: Junge Buchen behalten ihr trockenes braunes Laub oft bis zum Frühjahr.
+      tr: Genç kayınlar kuru kahverengi yapraklarını çoğu zaman bahara kadar tutar.
+  interesting:
+    en: Keeping dead leaves through winter is called marcescence; it is most common in saplings.
+    de: Das Behalten toter Blätter über den Winter heißt Marzeszenz; am häufigsten bei Jungbäumen.
+    tr: Ölü yaprakları kış boyunca tutmaya marsesans denir; en çok fidanlarda görülür.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Fagus_sylvatica']
+
+- id: acer-platanoides
+  taxon_id: 54763
+  latin: Acer platanoides
+  wiki: https://en.wikipedia.org/wiki/Acer_platanoides
+  name: { en: Norway maple, de: Spitzahorn, tr: Norveç akçaağacı }
+  group: broadleaf
+  id_features:
+    - en: Leaf lobes end in sharp points.
+      de: Blattlappen laufen in scharfe Spitzen aus.
+      tr: Yaprak dilimleri sivri uçlarla biter.
+    - en: Milky sap comes out when the leaf stalk is broken.
+      de: Beim Abbrechen des Blattstiels tritt Milchsaft aus.
+      tr: Yaprak sapı kırılınca süt gibi beyaz özsu çıkar.
+  winter_features:
+    - en: Shiny red-brown buds in opposite pairs.
+      de: Glänzend rotbraune, gegenständige Knospen.
+      tr: Karşılıklı çiftler hâlinde parlak kırmızı-kahverengi tomurcuklar.
+    - en: Grey-brown bark with shallow grooves.
+      de: Graubraune, flach gefurchte Rinde.
+      tr: Sığ oluklu gri-kahverengi kabuk.
+  interesting:
+    en: The fruit is a pair of winged seeds that spin as they fall.
+    de: Die Frucht ist ein Paar geflügelter Samen, die sich beim Fallen drehen.
+    tr: Meyvesi, düşerken dönen bir çift kanatlı tohum.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Acer_platanoides']
+
+- id: acer-pseudoplatanus
+  taxon_id: 119791
+  latin: Acer pseudoplatanus
+  wiki: https://en.wikipedia.org/wiki/Acer_pseudoplatanus
+  name: { en: Sycamore maple, de: Bergahorn, tr: Dağ akçaağacı }
+  group: broadleaf
+  id_features:
+    - en: Old bark flakes off in irregular patches.
+      de: Alte Rinde blättert in unregelmäßigen Stücken ab.
+      tr: Yaşlı kabuk düzensiz parçalar hâlinde dökülür.
+    - en: Green buds with dark brown edges and tips.
+      de: Grüne Knospen mit dunkelbraunen Rändern und Spitzen.
+      tr: Kenarları ve uçları koyu kahverengi olan yeşil tomurcuklar.
+  winter_features:
+    - en: Green buds in opposite pairs.
+      de: Grüne Knospen, gegenständig.
+      tr: Karşılıklı çiftler hâlinde yeşil tomurcuklar.
+    - en: Horseshoe-shaped leaf scars under the buds.
+      de: Hufeisenförmige Blattnarben unter den Knospen.
+      tr: Tomurcukların altında at nalı biçimli yaprak izleri.
+  interesting:
+    en: Pseudoplatanus means "false plane"; leaves and bark look a bit like a plane tree.
+    de: Pseudoplatanus heißt "falsche Platane"; Blätter und Rinde erinnern an eine Platane.
+    tr: Pseudoplatanus "sahte çınar" demek; yaprakları ve kabuğu çınara benziyor.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Acer_pseudoplatanus']
+
+- id: betula-pendula
+  taxon_id: 83992
+  latin: Betula pendula
+  wiki: https://en.wikipedia.org/wiki/Betula_pendula
+  name: { en: Silver birch, de: Hänge-Birke, tr: Ak huş }
+  group: broadleaf
+  id_features:
+    - en: White bark with scattered black cracks.
+      de: Weiße Rinde mit verstreuten schwarzen Rissen.
+      tr: Dağınık siyah çatlaklı beyaz kabuk.
+    - en: Slender twigs that often hang down.
+      de: Schlanke, oft hängende Zweige.
+      tr: İnce, çoğu zaman sarkan dallar.
+  winter_features:
+    - en: Small sticky buds; whitish resin warts on young twigs.
+      de: Kleine klebrige Knospen; weißliche Harzwarzen an jungen Zweigen.
+      tr: Küçük yapışkan tomurcuklar; genç dallarda beyazımsı reçine kabarcıkları.
+    - en: The male catkins are already on the tree all winter.
+      de: Die männlichen Kätzchen hängen schon den ganzen Winter am Baum.
+      tr: Erkek kedicikler kış boyunca ağaçta asılı durur.
+  interesting:
+    en: A pioneer tree, one of the first to grow on bare or burnt ground.
+    de: Eine Pionierbaumart, eine der ersten auf kahlem oder abgebranntem Boden.
+    tr: Öncü bir ağaç; çıplak ya da yanmış toprakta ilk büyüyenlerden.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Betula_pendula']
+
+- id: aesculus-hippocastanum
+  taxon_id: 84298
+  latin: Aesculus hippocastanum
+  wiki: https://en.wikipedia.org/wiki/Aesculus_hippocastanum
+  name: { en: Horse chestnut, de: Gewöhnliche Rosskastanie, tr: At kestanesi }
+  group: broadleaf
+  id_features:
+    - en: Hand-shaped leaf with 5-7 leaflets.
+      de: Handförmiges Blatt mit 5-7 Teilblättern.
+      tr: 5-7 yaprakçıklı, el biçimli yaprak.
+    - en: Large, sticky buds.
+      de: Große, klebrige Knospen.
+      tr: Büyük, yapışkan tomurcuklar.
+  winter_features:
+    - en: Horseshoe-shaped leaf scars with seven dots like nails.
+      de: Hufeisenförmige Blattnarben mit sieben Punkten wie Nägel.
+      tr: Çivi gibi yedi noktası olan at nalı biçimli yaprak izleri.
+  interesting:
+    en: Its chestnuts are slightly poisonous and not for eating. The edible chestnut is a different tree, Castanea sativa.
+    de: Ihre Kastanien sind leicht giftig und nicht essbar. Die Esskastanie ist ein anderer Baum, Castanea sativa.
+    tr: Kestaneleri hafif zehirli ve yenmez. Yenen kestane başka bir ağaç, Castanea sativa.
+  toxic: true
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Aesculus_hippocastanum', general]
+
+- id: platanus-hispanica
+  taxon_id: 552449
+  latin: Platanus × hispanica
+  wiki: https://en.wikipedia.org/wiki/London_plane
+  name: { en: London plane, de: Ahornblättrige Platane, tr: Londra çınarı }
+  group: broadleaf
+  id_features:
+    - en: Bark peels off and leaves pale patches.
+      de: Rinde blättert ab und hinterlässt helle Flecken.
+      tr: Kabuk soyulur ve açık renkli lekeler bırakır.
+    - en: Round seed balls hanging on long stalks.
+      de: Runde Fruchtbälle an langen Stielen.
+      tr: Uzun saplarda asılı yuvarlak tohum topları.
+  winter_features:
+    - en: The seed balls stay on the tree and break up slowly over the winter.
+      de: Die Fruchtbälle bleiben am Baum und zerfallen langsam über den Winter.
+      tr: Tohum topları ağaçta kalır ve kış boyunca yavaşça dağılır.
+  interesting:
+    en: A hybrid of the oriental and the American plane, and very tolerant of city air.
+    de: Eine Kreuzung aus Morgenländischer und Amerikanischer Platane, sehr tolerant gegenüber Stadtluft.
+    tr: Doğu çınarı ile Amerikan çınarının melezi; şehir havasına çok dayanıklı.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/London_plane']
+
+- id: fraxinus-excelsior
+  taxon_id: 125440
+  latin: Fraxinus excelsior
+  wiki: https://en.wikipedia.org/wiki/Fraxinus_excelsior
+  name: { en: European ash, de: Gemeine Esche, tr: Adi dişbudak }
+  group: broadleaf
+  id_features:
+    - en: Jet-black buds.
+      de: Tiefschwarze Knospen.
+      tr: Simsiyah tomurcuklar.
+    - en: Feather-like compound leaf with 7-13 leaflets.
+      de: Gefiedertes Blatt mit 7-13 Teilblättern.
+      tr: 7-13 yaprakçıklı, tüy biçimli bileşik yaprak.
+  winter_features:
+    - en: Black buds in opposite pairs.
+      de: Schwarze, gegenständige Knospen.
+      tr: Karşılıklı çiftler hâlinde siyah tomurcuklar.
+    - en: Bunches of winged seeds often hang on through winter.
+      de: Büschel geflügelter Samen hängen oft den Winter über.
+      tr: Kanatlı tohum salkımları çoğu zaman kış boyunca asılı kalır.
+  interesting:
+    en: Ash dieback, caused by the fungus Hymenoscyphus fraxineus, is killing many ash trees.
+    de: Das Eschentriebsterben, verursacht durch den Pilz Hymenoscyphus fraxineus, tötet viele Eschen.
+    tr: Hymenoscyphus fraxineus mantarının neden olduğu dişbudak geriye ölümü birçok ağacı öldürüyor.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Fraxinus_excelsior']
+
+- id: sorbus-aucuparia
+  taxon_id: 56063
+  latin: Sorbus aucuparia
+  wiki: https://en.wikipedia.org/wiki/Sorbus_aucuparia
+  name: { en: Rowan, de: Eberesche (Vogelbeere), tr: Kuş üvezi }
+  group: broadleaf
+  id_features:
+    - en: Feather-like compound leaf with four to nine pairs of leaflets.
+      de: Gefiedertes Blatt mit vier bis neun Fiederpaaren.
+      tr: Dört ile dokuz çift yaprakçıklı, tüy biçimli bileşik yaprak.
+    - en: Orange to scarlet berries in large clusters.
+      de: Orange bis scharlachrote Beeren in großen Dolden.
+      tr: Büyük salkımlarda turuncu ile kırmızı arası meyveler.
+  winter_features:
+    - en: Buds with dark brown to black scales.
+      de: Knospen mit dunkelbraunen bis schwarzen Schuppen.
+      tr: Koyu kahverengi ile siyah arası pullu tomurcuklar.
+  interesting:
+    en: About 60 bird species eat the berries. The Latin name refers to using them as bait to catch birds.
+    de: Etwa 60 Vogelarten fressen die Beeren. Der lateinische Name bezieht sich auf ihre Nutzung als Köder beim Vogelfang.
+    tr: Yaklaşık 60 kuş türü bu meyveleri yer. Latince adı, kuş yakalamak için yem olarak kullanılmasından geliyor.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Sorbus_aucuparia']
+
+- id: picea-abies
+  taxon_id: 63567
+  latin: Picea abies
+  wiki: https://en.wikipedia.org/wiki/Picea_abies
+  name: { en: Norway spruce, de: Gemeine Fichte, tr: Avrupa ladini }
+  group: conifer
+  id_features:
+    - en: Needles four-sided and green all round; they roll between your fingers.
+      de: Nadeln vierkantig und rundum grün; sie lassen sich zwischen den Fingern rollen.
+      tr: İğneler dört köşeli ve her yanı yeşil; parmakların arasında yuvarlanabilir.
+    - en: Cones hang down and fall whole.
+      de: Zapfen hängen und fallen als Ganzes ab.
+      tr: Kozalaklar aşağı sarkar ve bütün hâlde düşer.
+  winter_features:
+    - en: Evergreen; orange-brown hairless shoots.
+      de: Immergrün; orangebraune, kahle Triebe.
+      tr: Her dem yeşil; turuncu-kahverengi tüysüz sürgünler.
+  interesting:
+    en: Drought and bark beetles have left large areas of dead spruce in Saxon Switzerland.
+    de: Dürre und Borkenkäfer haben in der Sächsischen Schweiz große Flächen abgestorbener Fichten hinterlassen.
+    tr: Kuraklık ve kabuk böcekleri Sächsische Schweiz'da geniş alanlarda ladinleri kuruttu.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Picea_abies', general]
+
+- id: abies-alba
+  taxon_id: 136319
+  latin: Abies alba
+  wiki: https://en.wikipedia.org/wiki/Abies_alba
+  name: { en: Silver fir, de: Weißtanne, tr: Ak göknar }
+  group: conifer
+  id_features:
+    - en: Two whitish stripes under each needle.
+      de: Zwei weißliche Streifen unter jeder Nadel.
+      tr: Her iğnenin altında iki beyazımsı çizgi.
+    - en: Cones stand upright on the branches.
+      de: Zapfen stehen aufrecht auf den Zweigen.
+      tr: Kozalaklar dalların üzerinde dik durur.
+  winter_features:
+    - en: Needles spread to both sides of the shoot, so the shoot is visible from above.
+      de: Nadeln stehen zu beiden Seiten ab, der Trieb ist von oben sichtbar.
+      tr: İğneler sürgünün iki yanına açılır; sürgün yukarıdan görünür.
+  interesting:
+    en: The cones fall apart on the tree to release the seeds, so you almost never find a whole fir cone on the ground.
+    de: Die Zapfen zerfallen am Baum, um die Samen freizugeben; einen ganzen Tannenzapfen findet man am Boden fast nie.
+    tr: Kozalaklar tohumları bırakmak için ağaçta dağılır; bu yüzden yerde bütün bir göknar kozalağı neredeyse hiç bulunmaz.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Abies_alba', general]
+
+- id: pinus-sylvestris
+  taxon_id: 58722
+  latin: Pinus sylvestris
+  wiki: https://en.wikipedia.org/wiki/Pinus_sylvestris
+  name: { en: Scots pine, de: Waldkiefer, tr: Sarıçam }
+  group: conifer
+  id_features:
+    - en: Needles in pairs.
+      de: Nadeln zu zweit.
+      tr: İğneler ikişerli.
+    - en: Upper trunk orange-red and flaky.
+      de: Oberer Stamm orangerot und schuppig.
+      tr: Gövdenin üst kısmı turuncu-kırmızı ve pul pul.
+  winter_features:
+    - en: Needles turn a darker, yellowish green in winter.
+      de: Die Nadeln werden im Winter dunkler und gelblich grün.
+      tr: İğneler kışın koyulaşır ve sarımsı yeşile döner.
+  interesting:
+    en: It grows on the sandstone tops of Saxon Switzerland where there is very little soil.
+    de: Sie wächst auf den Sandsteinriffen der Sächsischen Schweiz, wo kaum Boden ist.
+    tr: Sächsische Schweiz'da toprağın çok az olduğu kumtaşı tepelerde yetişir.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Pinus_sylvestris', general]
+
+- id: larix-decidua
+  taxon_id: 59747
+  latin: Larix decidua
+  wiki: https://en.wikipedia.org/wiki/Larix_decidua
+  name: { en: European larch, de: Europäische Lärche, tr: Avrupa melezi }
+  group: conifer
+  id_features:
+    - en: Soft needles in bunches on short shoots.
+      de: Weiche Nadeln in Büscheln an Kurztrieben.
+      tr: Kısa sürgünlerde demet hâlinde yumuşak iğneler.
+  winter_features:
+    - en: Bare, pale yellow-buff shoots with small knobs (the short shoots).
+      de: Kahle, hell gelbbraune Triebe mit kleinen Höckern (den Kurztrieben).
+      tr: Küçük yumrulu (kısa sürgünler), çıplak, açık sarı-bej dallar.
+    - en: Old cones stay on the tree for years.
+      de: Alte Zapfen bleiben jahrelang am Baum.
+      tr: Eski kozalaklar yıllarca ağaçta kalır.
+  interesting:
+    en: A conifer that drops its needles. They turn bright yellow before they fall.
+    de: Ein Nadelbaum, der seine Nadeln abwirft. Vorher werden sie leuchtend gelb.
+    tr: İğnelerini döken bir iğne yapraklı. Düşmeden önce parlak sarıya döner.
+  toxic: false
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Larix_decidua', general]
+
+- id: taxus-baccata
+  taxon_id: 47553
+  latin: Taxus baccata
+  wiki: https://en.wikipedia.org/wiki/Taxus_baccata
+  name: { en: Yew, de: Eibe, tr: Porsuk }
+  group: conifer
+  id_features:
+    - en: Flat, dark green needles in two rows.
+      de: Flache, dunkelgrüne Nadeln in zwei Reihen.
+      tr: İki sıra hâlinde dizili, düz, koyu yeşil iğneler.
+    - en: Bright red, berry-like fruit open at the end.
+      de: Leuchtend rote, beerenartige Frucht, vorne offen.
+      tr: Ucu açık, parlak kırmızı, meyve benzeri kılıf.
+  winter_features:
+    - en: Evergreen; thin, scaly reddish-brown bark that comes off in small flakes.
+      de: Immergrün; dünne, schuppige rotbraune Rinde, die in kleinen Stücken abblättert.
+      tr: Her dem yeşil; küçük pullar hâlinde dökülen ince, kırmızı-kahverengi kabuk.
+  interesting:
+    en: Every part is poisonous except the red flesh, and the seed inside it is poisonous too. Do not taste.
+    de: Alle Teile sind giftig außer dem roten Fruchtfleisch, und der Samen darin ist auch giftig. Nicht probieren.
+    tr: Kırmızı etli kısım dışında her yeri zehirli; içindeki tohum da zehirli. Tadına bakma.
+  toxic: true
+  icons: [leaf, silhouette, bark, fruit, bud]
+  sources: ['https://en.wikipedia.org/wiki/Taxus_baccata']

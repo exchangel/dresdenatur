@@ -1,0 +1,48 @@
+- id: zoo-dresden
+  name: { en: Zoo Dresden, de: Zoo Dresden, tr: Dresden Hayvanat Bahçesi }
+  place_id: zoo-dresden
+  events_url: https://www.zoo-dresden.de/neuigkeiten/veranstaltungen/
+  recurring:
+    - text:
+        en: Koala weighing, Wednesday and Sunday 11:00, Prof. Brandes house
+        de: Koala-Wiegen, Mittwoch und Sonntag 11 Uhr, Prof.-Brandes-Haus
+        tr: Koala tartımı, çarşamba ve pazar 11:00, Prof. Brandes binası
+      event_id: koala-weighing
+    - text:
+        en: Koala feeding, daily 9:30
+        de: Koala-Fütterung, täglich 9:30 Uhr
+        tr: Koala besleme, her gün 9:30
+  seasonal: []
+  sources: ['https://www.zoo-dresden.de/']
+
+- id: tierpark-goerlitz
+  name:
+    {
+      en: Görlitz nature conservation zoo,
+      de: Naturschutz-Tierpark Görlitz,
+      tr: Görlitz Doğa Koruma Hayvanat Bahçesi,
+    }
+  place_id: tierpark-goerlitz
+  events_url: https://www.tierpark-goerlitz.de/de/Veranstaltungen.html
+  recurring:
+    - text:
+        en: Feeding animals yourself ("Gras macht Spaß"), as described in 2021
+        de: Tiere selbst füttern ("Gras macht Spaß"), Stand 2021
+        tr: Hayvanları elinle beslemek ("Gras macht Spaß"), 2021'deki bilgiye göre
+      event_id: goerlitz-feeding
+  seasonal:
+    - text:
+        en: Easter programme
+        de: Ostern im Tierpark
+        tr: Paskalya programı
+      event_id: zoo-easter
+    - text:
+        en: Summer programme (2026 ran 4 July - 15 August)
+        de: Sommerprogramm (2026 vom 4. Juli bis 15. August)
+        tr: Yaz programı (2026'da 4 Temmuz - 15 Ağustos)
+      event_id: goerlitz-summer
+  sources:
+    [
+      'https://www.tierpark-goerlitz.de/',
+      'https://www.tierpark-goerlitz.de/de/Veranstaltungen.html',
+    ]

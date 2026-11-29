@@ -1,0 +1,747 @@
+# Places and the small things worth seeing inside them (children).
+# Coordinates and osm_id come from OpenStreetMap; `npm run fetch:osm` checks they still match.
+# beauty is my own 1-5 rating. Everything starts at 3 and gets changed in the app.
+
+- id: bastei
+  name: { en: Bastei, de: Bastei, tr: Bastei }
+  region: saxon_switzerland
+  coords: [50.96171, 14.07201]
+  osm_id: node/10855402546
+  start_stops:
+    - { name: 'Kurort Rathen (S1) + ferry', coords: [50.95673, 14.07557], osm_id: node/2731457306 }
+    - { name: 'Bastei (bus 237)', coords: [50.96545, 14.0661], osm_id: node/8345336018 }
+  beauty: 3
+  tags: [viewpoint, crowded_weekends]
+  info:
+    en: Sandstone rocks 194 m above the Elbe at Rathen, with the sandstone bridge and the view everyone knows.
+    de: Felsen 194 m über der Elbe bei Rathen, mit der Sandsteinbrücke und dem bekannten Ausblick.
+    tr: Rathen'de Elbe'nin 194 m üzerinde yükselen kayalar; kumtaşı köprüsü ve herkesin bildiği manzarasıyla.
+  history:
+    en: First written as "Pastey" in 1592. The name comes from the rocks being part of the defences of Neurathen rock castle. The stone bridge replaced a wooden one in 1851.
+    de: 1592 erstmals als "Pastey" erwähnt. Der Name kommt daher, dass die Felsen zur Befestigung der Felsenburg Neurathen gehörten. Die Steinbrücke ersetzte 1851 eine Holzbrücke.
+    tr: İlk kez 1592'de "Pastey" olarak geçer. Adı, kayaların Neurathen kaya kalesinin savunmasına dahil olmasından gelir. Taş köprü 1851'de ahşap köprünün yerini aldı.
+  facts:
+    - en: Neurathen is the largest rock castle in Saxon Switzerland; you can still see carved rooms and a cistern.
+      de: Neurathen ist die größte Felsenburg der Sächsischen Schweiz; Felsräume und eine Zisterne sind noch zu sehen.
+      tr: Neurathen, Sächsische Schweiz'ın en büyük kaya kalesi; oyulmuş odalar ve bir sarnıç hâlâ görülebiliyor.
+  warnings: [np-trails, region-news, vvo]
+  rules: true
+  sources: ['https://en.wikipedia.org/wiki/Bastei']
+  children:
+    - id: basteibruecke
+      name: { en: Bastei Bridge, de: Basteibrücke, tr: Bastei Köprüsü }
+      coords: [50.96174, 14.073]
+      osm_id: way/35426942
+      info:
+        en: Sandstone bridge from 1851 across the gorge of the Mardertelle.
+        de: Sandsteinbrücke von 1851 über die Mardertelle.
+        tr: Mardertelle vadisi üzerindeki 1851 tarihli kumtaşı köprü.
+      sources: ['https://en.wikipedia.org/wiki/Bastei']
+    - id: neurathener-felsentor
+      name: { en: Neurathen rock gate, de: Neurathener Felsentor, tr: Neurathen kaya kapısı }
+      coords: [50.96156, 14.07363]
+      osm_id: node/4779331373
+      info:
+        en: Rock gate on the way up from Rathen; the main motif of a Friedrich drawing called "Felsenschlucht".
+        de: Felsentor am Aufstieg von Rathen; Hauptmotiv von Friedrichs "Felsenschlucht".
+        tr: Rathen'den çıkış yolundaki kaya kapısı; Friedrich'in "Felsenschlucht" adlı çiziminin ana motifi.
+      sources: ['https://de.wikipedia.org/wiki/Malerweg']
+    - id: schwedenloecher
+      name: { en: Schwedenlöcher, de: Schwedenlöcher, tr: Schwedenlöcher }
+      coords: [50.96999, 14.07399]
+      osm_id: node/1085302386
+      info:
+        en: Narrow side gorge of the Amselgrund, just under a kilometre long, climbed by a long flight of steps.
+        de: Knapp einen Kilometer lange Seitenschlucht des Amselgrunds mit langer Treppe.
+        tr: Amselgrund'un bir kilometreye yakın dar yan vadisi; uzun bir merdivenle çıkılıyor.
+      facts:
+        - en: In 1639, during the Thirty Years' War, farmers from Rathewalde hid here from Swedish soldiers.
+          de: 1639, im Dreißigjährigen Krieg, versteckten sich hier Bauern aus Rathewalde vor schwedischen Soldaten.
+          tr: 1639'da, Otuz Yıl Savaşları sırasında Rathewalde köylüleri İsveç askerlerinden burada saklandı.
+        - en: The steps path opened on 1 May 1886.
+          de: Der Treppenweg wurde am 1. Mai 1886 eröffnet.
+          tr: Merdivenli yol 1 Mayıs 1886'da açıldı.
+      sources: ['https://de.wikipedia.org/wiki/Schwedenl%C3%B6cher']
+    - id: amselfall
+      name: { en: Amselfall, de: Amselfall, tr: Amselfall şelalesi }
+      coords: [50.97222, 14.07382]
+      osm_id: node/4381173456
+      info:
+        en: Small waterfall in the Amselgrund that drops over the Amselloch grotto. One of the first motifs of the Painters' Way.
+        de: Kleiner Wasserfall im Amselgrund über der Grotte Amselloch. Eines der ersten Motive des Malerwegs.
+        tr: Amselgrund'da, Amselloch mağarasının üzerinden dökülen küçük şelale. Ressamlar Yolu'nun ilk motiflerinden.
+      sources:
+        ['https://de.wikipedia.org/wiki/Amselgrund', 'https://de.wikipedia.org/wiki/Malerweg']
+
+- id: gamrig
+  name: { en: Gamrig, de: Gamrig, tr: Gamrig }
+  region: saxon_switzerland
+  coords: [50.95834, 14.09706]
+  osm_id: node/282326809
+  start_stops:
+    - { name: 'Kurort Rathen (S1)', coords: [50.95673, 14.07557], osm_id: node/2731457306 }
+  beauty: 3
+  tags: [viewpoint, quiet]
+  info:
+    en: Low rock (253 m) near Rathen with a short climb and a view over the Elbe valley.
+    de: Niedriger Fels (253 m) bei Rathen, kurzer Aufstieg mit Blick über das Elbtal.
+    tr: Rathen yakınında alçak bir kaya (253 m); kısa bir tırmanış ve Elbe vadisi manzarası.
+  facts:
+    - en: Caspar David Friedrich drew the Gamrig in 1808 and used it in the Wanderer above the Sea of Fog.
+      de: Caspar David Friedrich zeichnete den Gamrig 1808 und nutzte ihn im Wanderer über dem Nebelmeer.
+      tr: Caspar David Friedrich, Gamrig'i 1808'de çizdi ve Sis Denizi Üzerindeki Gezgin tablosunda kullandı.
+  painter_motif_ids: [wanderer-gamrig]
+  warnings: [np-trails, region-news]
+  sources: ['https://de.wikipedia.org/wiki/Gamrig']
+
+- id: uttewalder-grund
+  name: { en: Uttewalder Grund, de: Uttewalder Grund, tr: Uttewalder Grund }
+  region: saxon_switzerland
+  coords: [50.9699, 14.03392]
+  osm_id: way/23086494
+  start_stops:
+    - { name: 'Stadt Wehlen (S1)', coords: [50.95372, 14.03223], osm_id: node/2731039807 }
+    - { name: 'Lohmen', coords: [50.98918, 13.98769], osm_id: node/253983582 }
+  beauty: 3
+  tags: [gorge, painters_way]
+  info:
+    en: A cool, narrow gorge of about 900 m near Lohmen with the Uttewalder rock gate in a side valley.
+    de: Kühle, enge Schlucht von etwa 900 m bei Lohmen; das Uttewalder Felsentor liegt im Schleifgrund.
+    tr: Lohmen yakınında yaklaşık 900 m uzunluğunda serin ve dar bir vadi; Uttewalder kaya kapısı yan vadide.
+  facts:
+    - en: A rare fern, the Tunbridge filmy fern, was found here in 1847; it is now thought to be gone from the region.
+      de: 1847 wurde hier der Englische Hautfarn gefunden; heute gilt er in der Region als verschollen.
+      tr: 1847'de burada nadir bir eğrelti (Hymenophyllum tunbrigense) bulundu; bugün bölgede yok olduğu düşünülüyor.
+  painter_motif_ids: [friedrich-uttewalde]
+  warnings: [region-news]
+  sources: ['https://de.wikipedia.org/wiki/Uttewalder_Grund']
+  children:
+    - id: uttewalder-felsentor
+      name: { en: Uttewalder rock gate, de: Uttewalder Felsentor, tr: Uttewalder kaya kapısı }
+      coords: [50.97449, 14.03509]
+      osm_id: node/1367076568
+      info:
+        en: A boulder jammed between two rock walls. Friedrich drew it around 1801.
+        de: Ein zwischen zwei Felswänden eingeklemmter Block. Friedrich zeichnete ihn um 1801.
+        tr: İki kaya duvarı arasına sıkışmış bir kaya bloğu. Friedrich 1801 civarında çizmiş.
+      sources: ['https://de.wikipedia.org/wiki/Uttewalder_Grund']
+
+- id: liebethaler-grund
+  name: { en: Liebethaler Grund, de: Liebethaler Grund, tr: Liebethaler Grund }
+  region: saxon_switzerland
+  coords: [50.99595, 13.97104]
+  osm_id: node/4195072481
+  start_stops:
+    - { name: 'Liebethaler Grund (bus)', coords: [50.99631, 13.9572], osm_id: node/343564186 }
+    - { name: 'Lohmen', coords: [50.98918, 13.98769], osm_id: node/253983582 }
+  beauty: 3
+  tags: [valley, painters_way]
+  info:
+    en: The Wesenitz valley between Lohmen and Liebethal, where the Painters' Way starts.
+    de: Das Tal der Wesenitz zwischen Lohmen und Liebethal; hier beginnt der Malerweg.
+    tr: Lohmen ile Liebethal arasındaki Wesenitz vadisi; Ressamlar Yolu burada başlıyor.
+  history:
+    en: Richard Wagner worked on parts of Lohengrin at the Lochmühle in the summer of 1846.
+    de: Richard Wagner arbeitete im Sommer 1846 in der Lochmühle an Teilen des Lohengrin.
+    tr: Richard Wagner 1846 yazında Lochmühle'de Lohengrin'in bazı bölümleri üzerinde çalıştı.
+  painter_motif_ids: [dahl-schlucht]
+  warnings: [region-news]
+  sources:
+    ['https://de.wikipedia.org/wiki/Liebethaler_Grund', 'https://de.wikipedia.org/wiki/Malerweg']
+  children:
+    - id: wagner-denkmal
+      name: { en: Richard Wagner monument, de: Richard-Wagner-Denkmal, tr: Richard Wagner anıtı }
+      coords: [50.99528, 13.97626]
+      osm_id: node/344485923
+      info:
+        en: Large Wagner monument in the valley, unveiled on 21 May 1933.
+        de: Großes Wagner-Denkmal im Tal, enthüllt am 21. Mai 1933.
+        tr: Vadideki büyük Wagner anıtı; 21 Mayıs 1933'te açıldı.
+      sources: ['https://de.wikipedia.org/wiki/Liebethaler_Grund']
+    - id: lochmuehle
+      name: { en: Lochmühle, de: Lochmühle, tr: Lochmühle değirmeni }
+      coords: [50.995, 13.97728]
+      osm_id: way/136285922
+      sources: ['https://de.wikipedia.org/wiki/Liebethaler_Grund']
+
+- id: polenztal
+  name: { en: Polenz valley, de: Polenztal, tr: Polenz vadisi }
+  region: saxon_switzerland
+  coords: [51.01615, 14.12726]
+  osm_id: way/43896756
+  start_stops:
+    - { name: 'Porschdorf (Kr Pirna)', coords: [50.94318, 14.1383], osm_id: node/3653183091 }
+  beauty: 3
+  tags: [valley, spring_flowers]
+  info:
+    en: The Polenz runs 31 km and cuts a canyon-like lower valley. Near the Bockmühle there is a large wild population of spring snowflakes.
+    de: Die Polenz ist 31 km lang und hat ein schluchtartiges Unterlauf-Tal. Bei der Bockmühle wachsen große wilde Märzenbecherbestände.
+    tr: Polenz deresi 31 km uzunluğunda; alt kısmında kanyona benzer bir vadi oluşturuyor. Bockmühle yakınında büyük bir yabani ilkbahar göl soğanı topluluğu var.
+  facts:
+    - en: In the 2010 flood the water rose from about 30 cm to 2 m in 18 hours.
+      de: Beim Hochwasser 2010 stieg das Wasser in 18 Stunden von etwa 30 cm auf 2 m.
+      tr: 2010 selinde su 18 saatte yaklaşık 30 cm'den 2 m'ye çıktı.
+  warnings: [np-trails, region-news]
+  sources:
+    [
+      'https://de.wikipedia.org/wiki/Polenz_(Fluss)',
+      'https://www.saechsische-schweiz.de/ausflugsziele/polenztal-hohnstein',
+    ]
+  children:
+    - id: maerzenbecherwiesen
+      name: { en: Snowflake meadows, de: Märzenbecherwiesen, tr: Göl soğanı çayırları }
+      coords: [51.01615, 14.12726]
+      osm_id: way/43896756
+      sources: ['https://de.wikipedia.org/wiki/Polenz_(Fluss)']
+
+- id: lilienstein
+  name: { en: Lilienstein, de: Lilienstein, tr: Lilienstein }
+  region: saxon_switzerland
+  coords: [50.93017, 14.08616]
+  osm_id: node/251874843
+  start_stops:
+    - { name: 'Königstein (S1) + ferry', coords: [50.91938, 14.07833], osm_id: node/2733379605 }
+  beauty: 3
+  tags: [table_mountain, viewpoint]
+  info:
+    en: The only table mountain on the right bank of the Elbe (415 m) and the symbol of the national park.
+    de: Der einzige rechtselbische Tafelberg (415 m) und Symbol des Nationalparks.
+    tr: Elbe'nin sağ kıyısındaki tek masa dağı (415 m) ve milli parkın simgesi.
+  history:
+    en: Augustus the Strong had steps cut into the south side in 1708. In 1756 the Saxon army surrendered to Prussia on the plain at its foot.
+    de: August der Starke ließ 1708 Stufen in die Südseite schlagen. 1756 kapitulierte die sächsische Armee auf der Ebenheit am Fuß vor Preußen.
+    tr: Güçlü August 1708'de güney yüzüne basamaklar oydurdu. 1756'da Sakson ordusu dağın eteğindeki düzlükte Prusya'ya teslim oldu.
+  warnings: [np-trails, region-news]
+  rules: true
+  sources: ['https://de.wikipedia.org/wiki/Lilienstein']
+
+- id: pfaffenstein
+  name:
+    {
+      en: Pfaffenstein and Barbarine,
+      de: Pfaffenstein und Barbarine,
+      tr: Pfaffenstein ve Barbarine,
+    }
+  region: saxon_switzerland
+  coords: [50.89748, 14.08056]
+  osm_id: node/251814135
+  start_stops:
+    - { name: 'Königstein (S1)', coords: [50.91938, 14.07833], osm_id: node/2733379605 }
+  beauty: 3
+  tags: [table_mountain, rock_needle]
+  info:
+    en: Table mountain (435 m) south of Königstein with a 1904 stone tower and the Barbarine rock needle.
+    de: Tafelberg (435 m) südlich von Königstein mit Steinturm von 1904 und der Felsnadel Barbarine.
+    tr: Königstein'ın güneyinde bir masa dağı (435 m); 1904 yapımı taş kule ve Barbarine kaya iğnesi burada.
+  warnings: [region-news]
+  sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
+  children:
+    - id: barbarine
+      name: { en: Barbarine, de: Barbarine, tr: Barbarine }
+      coords: [50.89654, 14.08191]
+      osm_id: node/251874449
+      info:
+        en: A 43 m rock needle. Climbing it has been banned since 1975 because of erosion.
+        de: 43 m hohe Felsnadel. Wegen Erosion seit 1975 für Kletterer gesperrt.
+        tr: 43 m yüksekliğinde kaya iğnesi. Aşınma yüzünden 1975'ten beri tırmanış yasak.
+      sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
+    - id: nadeloehr-pfaffenstein
+      name:
+        { en: Nadelöhr (Pfaffenstein), de: Nadelöhr (Pfaffenstein), tr: Nadelöhr (Pfaffenstein) }
+      coords: [50.90163, 14.08004]
+      osm_id: way/340860383
+      info:
+        en: A tight passage with steps up the rock, opened in 1897 to make the climb easier.
+        de: Enger Durchgang mit Stufen durch den Fels, 1897 für den leichteren Aufstieg erschlossen.
+        tr: Kayanın içinden basamaklarla geçen dar bir geçit; çıkışı kolaylaştırmak için 1897'de açıldı.
+      sources: ['https://de.wikipedia.org/wiki/Pfaffenstein']
+
+- id: gohrisch
+  name: { en: Gohrisch, de: Gohrisch, tr: Gohrisch }
+  region: saxon_switzerland
+  coords: [50.90109, 14.11201]
+  osm_id: node/251874616
+  start_stops:
+    - { name: 'Königstein (S1)', coords: [50.91938, 14.07833], osm_id: node/2733379605 }
+  beauty: 3
+  tags: [table_mountain, quiet]
+  info:
+    en: Table mountain (448 m). First written as "Gohrischer Stein" in 1496; the summit paths date from 1886.
+    de: Tafelberg (448 m). 1496 erstmals als "Gohrischer Stein" erwähnt; die Gipfelwege stammen von 1886.
+    tr: Masa dağı (448 m). İlk kez 1496'da "Gohrischer Stein" olarak geçiyor; zirve yolları 1886'dan.
+  facts:
+    - en: The Schwedenhöhle cave was a hiding place during the Thirty Years' War.
+      de: Die Schwedenhöhle war im Dreißigjährigen Krieg ein Versteck.
+      tr: Schwedenhöhle mağarası Otuz Yıl Savaşları'nda bir saklanma yeriydi.
+  warnings: [region-news]
+  sources: ['https://de.wikipedia.org/wiki/Gohrisch_(Berg)']
+
+- id: papststein
+  name: { en: Papststein, de: Papststein, tr: Papststein }
+  region: saxon_switzerland
+  coords: [50.90101, 14.12042]
+  osm_id: node/251874900
+  start_stops:
+    - { name: 'Königstein (S1)', coords: [50.91938, 14.07833], osm_id: node/2733379605 }
+  beauty: 3
+  tags: [table_mountain, viewpoint]
+  info:
+    en: Table mountain (451 m) on stage 6 of the Painters' Way. A rock fall of up to 4000 m³ came down in 1972.
+    de: Tafelberg (451 m) auf Etappe 6 des Malerwegs. 1972 ging ein Felssturz von bis zu 4000 m³ nieder.
+    tr: Ressamlar Yolu'nun 6. etabındaki masa dağı (451 m). 1972'de 4000 m³'e varan bir kaya düşmesi oldu.
+  warnings: [region-news]
+  sources: ['https://de.wikipedia.org/wiki/Papststein']
+
+- id: kaiserkrone
+  name: { en: Kaiserkrone, de: Kaiserkrone, tr: Kaiserkrone }
+  region: saxon_switzerland
+  coords: [50.88667, 14.2181]
+  osm_id: node/251874718
+  start_stops:
+    - { name: 'Schöna (S1)', coords: [50.87588, 14.23468], osm_id: node/2736597774 }
+    - { name: 'Krippen (S1)', coords: [50.91314, 14.1602], osm_id: node/2736132837 }
+  beauty: 3
+  tags: [viewpoint, painters_way]
+  info:
+    en: Rock (351 m) whose three pinnacles look like a crown; it was called Kahlstein before the 19th century.
+    de: Fels (351 m), dessen drei Zinnen an eine Krone erinnern; vor dem 19. Jahrhundert hieß er Kahlstein.
+    tr: Üç sivri tepesi taca benzeyen kaya (351 m); 19. yüzyıldan önce adı Kahlstein'dı.
+  facts:
+    - en: Friedrich sketched the rocks at its foot; they became the rock the wanderer stands on.
+      de: Friedrich zeichnete die Felsgruppe am Fuß; sie wurde zum Standfelsen des Wanderers.
+      tr: Friedrich eteğindeki kaya grubunu çizdi; gezginin üzerinde durduğu kaya bu oldu.
+  painter_motif_ids: [wanderer-kaiserkrone]
+  warnings: [region-news]
+  sources: ['https://de.wikipedia.org/wiki/Kaiserkrone_(Berg)']
+
+- id: zirkelstein
+  name: { en: Zirkelstein, de: Zirkelstein, tr: Zirkelstein }
+  region: saxon_switzerland
+  coords: [50.87866, 14.22075]
+  osm_id: node/251875235
+  start_stops:
+    - { name: 'Schöna (S1)', coords: [50.87588, 14.23468], osm_id: node/2736597774 }
+  beauty: 3
+  tags: [table_mountain, viewpoint]
+  info:
+    en: The smallest table mountain in Saxon Switzerland (384.5 m), first written as "Circkelstein" in 1592.
+    de: Der kleinste Tafelberg der Sächsischen Schweiz (384,5 m), 1592 erstmals als "Circkelstein" erwähnt.
+    tr: Sächsische Schweiz'ın en küçük masa dağı (384,5 m); ilk kez 1592'de "Circkelstein" olarak geçiyor.
+  facts:
+    - en: It is the table mountain in the right background of the Wanderer above the Sea of Fog.
+      de: Er ist der Tafelberg rechts im Hintergrund des Wanderers über dem Nebelmeer.
+      tr: Sis Denizi Üzerindeki Gezgin tablosunda sağ arkadaki masa dağı bu.
+  painter_motif_ids: [wanderer-zirkelstein]
+  warnings: [region-news]
+  sources: ['https://de.wikipedia.org/wiki/Zirkelstein']
+
+- id: cdf-weg
+  name:
+    {
+      en: Caspar David Friedrich trail,
+      de: Caspar-David-Friedrich-Weg,
+      tr: Caspar David Friedrich yolu,
+    }
+  region: saxon_switzerland
+  coords: [50.89746, 14.19853]
+  osm_id: relation/1681639
+  start_stops:
+    - { name: 'Krippen (S1)', coords: [50.91314, 14.1602], osm_id: node/2736132837 }
+    - { name: 'Schöna (S1)', coords: [50.87588, 14.23468], osm_id: node/2736597774 }
+  beauty: 3
+  tags: [loop, painters_way]
+  info:
+    en: Loop around Krippen, Reinhardtsdorf and Schöna past places Friedrich drew. At the Kaiserkrone it runs on the Painters' Way.
+    de: Rundweg um Krippen, Reinhardtsdorf und Schöna zu Orten, die Friedrich gezeichnet hat. An der Kaiserkrone deckt er sich mit dem Malerweg.
+    tr: Krippen, Reinhardtsdorf ve Schöna çevresinde, Friedrich'in çizdiği yerlerden geçen bir tur. Kaiserkrone'de Ressamlar Yolu ile birleşiyor.
+  warnings: [region-news]
+  sources: ['https://de.wikipedia.org/wiki/Kaiserkrone_(Berg)']
+
+- id: schrammsteine
+  name: { en: Schrammsteine, de: Schrammsteine, tr: Schrammsteine }
+  region: saxon_switzerland
+  coords: [50.91317, 14.20396]
+  osm_id: relation/11986773
+  start_stops:
+    - { name: 'Bad Schandau (S1)', coords: [50.91892, 14.13893], osm_id: node/2736023837 }
+    - { name: 'Ostrauer Mühle (tram)', coords: [50.93016, 14.19057], osm_id: node/273089080 }
+    - { name: 'Schmilka-Hirschmühle (S1)', coords: [50.88982, 14.22858], osm_id: node/2736467689 }
+  beauty: 3
+  tags: [ridge, viewpoint, ladders]
+  info:
+    en: A chain of about 80 rock towers east of Bad Schandau; the highest is the Hoher Torstein (425 m).
+    de: Eine Kette aus etwa 80 Felsgipfeln östlich von Bad Schandau; der höchste ist der Hohe Torstein (425 m).
+    tr: Bad Schandau'nun doğusunda yaklaşık 80 kaya kulesinden oluşan bir sıra; en yükseği Hoher Torstein (425 m).
+  history:
+    en: A medieval watchtower stood on the Vorderer Torstein; a list of castles from 1456 already calls it a ruin.
+    de: Auf dem Vorderen Torstein stand eine mittelalterliche Warte; ein Burgenverzeichnis von 1456 nennt sie schon wüst.
+    tr: Vorderer Torstein üzerinde bir ortaçağ gözetleme kulesi vardı; 1456 tarihli bir kale listesi onu zaten harabe olarak anıyor.
+  warnings: [np-trails, region-news]
+  rules: true
+  sources: ['https://de.wikipedia.org/wiki/Schrammsteine']
+  children:
+    - id: schrammsteinaussicht
+      name: { en: Schrammstein viewpoint, de: Schrammsteinaussicht, tr: Schrammstein seyir noktası }
+      coords: [50.91245, 14.20433]
+      osm_id: node/251875058
+      sources: ['https://de.wikipedia.org/wiki/Schrammsteine']
+
+- id: carolafelsen
+  name:
+    {
+      en: Carolafelsen and Affensteine,
+      de: Carolafelsen und Affensteine,
+      tr: Carolafelsen ve Affensteine,
+    }
+  region: saxon_switzerland
+  coords: [50.91299, 14.23445]
+  osm_id: node/3088923510
+  start_stops:
+    - { name: 'Schmilka-Hirschmühle (S1)', coords: [50.88982, 14.22858], osm_id: node/2736467689 }
+    - { name: 'Beuthenfall (tram)', coords: [50.9265, 14.23786], osm_id: node/10822427173 }
+  beauty: 3
+  tags: [viewpoint, ladders]
+  info:
+    en: The Carolafelsen (458 m) is the highest point of the Affensteine. From Schmilka you go up the Heilige Stiege.
+    de: Der Carolafelsen (458 m) ist der höchste Punkt der Affensteine. Von Schmilka geht es über die Heilige Stiege hinauf.
+    tr: Carolafelsen (458 m) Affensteine'nin en yüksek noktası. Schmilka'dan Heilige Stiege merdivenleriyle çıkılıyor.
+  facts:
+    - en: Named after Queen Carola, wife of King Albert of Saxony.
+      de: Benannt nach Königin Carola, der Frau von König Albert von Sachsen.
+      tr: Adını Saksonya Kralı Albert'in eşi Kraliçe Carola'dan alıyor.
+  warnings: [np-trails, region-news]
+  rules: true
+  sources: ['https://de.wikipedia.org/wiki/Carolafelsen']
+
+- id: kuhstall
+  name:
+    {
+      en: Kuhstall and Himmelsleiter,
+      de: Kuhstall und Himmelsleiter,
+      tr: Kuhstall ve Himmelsleiter,
+    }
+  region: saxon_switzerland
+  coords: [50.92567, 14.25704]
+  osm_id: node/1085361951
+  start_stops:
+    - {
+        name: 'Lichtenhainer Wasserfall (tram)',
+        coords: [50.92889, 14.24394],
+        osm_id: node/1994116322,
+      }
+  beauty: 3
+  tags: [rock_gate, ladders]
+  info:
+    en: Rock gate 11 m high, 17 m wide and 24 m deep; the second largest after the Prebischtor. A narrow stair, the Himmelsleiter, leads to the top.
+    de: Felsentor, 11 m hoch, 17 m breit und 24 m tief; das zweitgrößte nach dem Prebischtor. Eine schmale Treppe, die Himmelsleiter, führt nach oben.
+    tr: 11 m yüksekliğinde, 17 m genişliğinde ve 24 m derinliğinde kaya kapısı; Prebischtor'dan sonra ikinci büyük. Dar bir merdiven, Himmelsleiter, tepeye çıkıyor.
+  history:
+    en: The name may come from cattle hidden here from Swedish soldiers in the Thirty Years' War, or from robber knights' cattle. Both are guesses.
+    de: Der Name kommt vielleicht von Vieh, das im Dreißigjährigen Krieg vor den Schweden versteckt wurde, oder vom Vieh der Raubritter. Beides ist vermutet.
+    tr: Adı, Otuz Yıl Savaşları'nda İsveçlilerden saklanan sığırlardan ya da soyguncu şövalyelerin hayvanlarından gelebilir. İkisi de tahmin.
+  warnings: [np-trails, region-news]
+  rules: true
+  sources: ['https://de.wikipedia.org/wiki/Kuhstall_(S%C3%A4chsische_Schweiz)']
+  children:
+    - id: himmelsleiter
+      name: { en: Himmelsleiter, de: Himmelsleiter, tr: Himmelsleiter }
+      coords: [50.92579, 14.25728]
+      osm_id: way/4725823
+      sources: ['https://de.wikipedia.org/wiki/Kuhstall_(S%C3%A4chsische_Schweiz)']
+
+- id: lichtenhainer-wasserfall
+  name: { en: Lichtenhain waterfall, de: Lichtenhainer Wasserfall, tr: Lichtenhain şelalesi }
+  region: saxon_switzerland
+  coords: [50.92943, 14.2427]
+  osm_id: node/1162404733
+  start_stops:
+    - {
+        name: 'Lichtenhainer Wasserfall (tram)',
+        coords: [50.92889, 14.24394],
+        osm_id: node/1994116322,
+      }
+  beauty: 3
+  tags: [waterfall, tram]
+  info:
+    en: A small waterfall in the Kirnitzsch valley that was dammed in 1830 so it could be "switched on" for visitors.
+    de: Kleiner Wasserfall im Kirnitzschtal, 1830 aufgestaut, damit man ihn für Besucher "anstellen" konnte.
+    tr: Kirnitzsch vadisinde küçük bir şelale; 1830'da ziyaretçiler için "açılıp kapatılabilsin" diye önüne set yapıldı.
+  facts:
+    - en: A storm on 17 July 2021 damaged it badly; it officially reopened on 11 April 2025.
+      de: Ein Unwetter am 17. Juli 2021 beschädigte ihn schwer; offiziell wiedereröffnet am 11. April 2025.
+      tr: 17 Temmuz 2021'deki fırtına ağır hasar verdi; 11 Nisan 2025'te resmen yeniden açıldı.
+  warnings: [region-news, vvo]
+  sources: ['https://de.wikipedia.org/wiki/Lichtenhainer_Wasserfall']
+
+- id: grosser-winterberg
+  name: { en: Großer Winterberg, de: Großer Winterberg, tr: Großer Winterberg }
+  region: saxon_switzerland
+  coords: [50.89628, 14.25953]
+  osm_id: node/251874654
+  start_stops:
+    - { name: 'Schmilka-Hirschmühle (S1)', coords: [50.88982, 14.22858], osm_id: node/2736467689 }
+  beauty: 3
+  tags: [summit, forest]
+  info:
+    en: Highest point of the right-bank part of Saxon Switzerland (554 m). The first mountain inn opened in 1819.
+    de: Höchster Punkt des rechtselbischen Teils der Sächsischen Schweiz (554 m). Die erste Bergwirtschaft öffnete 1819.
+    tr: Sächsische Schweiz'ın Elbe'nin sağ kıyısındaki kısmının en yüksek noktası (554 m). İlk dağ hanı 1819'da açıldı.
+  painter_motif_ids: [friedrich-elbtal]
+  warnings: [np-trails, region-news]
+  rules: true
+  sources: ['https://de.wikipedia.org/wiki/Gro%C3%9Fer_Winterberg_(S%C3%A4chsische_Schweiz)']
+  children:
+    - id: kipphornaussicht
+      name: { en: Kipphorn viewpoint, de: Kipphornaussicht, tr: Kipphorn seyir noktası }
+      coords: [50.89146, 14.2508]
+      osm_id: node/286154926
+      info:
+        en: Viewpoint linked to Friedrich's View of the Elbe Valley (1807).
+        de: Aussicht, die mit Friedrichs Ausblick ins Elbtal (1807) verbunden wird.
+        tr: Friedrich'in Elbe Vadisi Manzarası (1807) tablosuyla ilişkilendirilen seyir noktası.
+      sources: ['https://de.wikipedia.org/wiki/Malerweg']
+
+- id: haentzschelstiege
+  name: { en: Häntzschelstiege, de: Häntzschelstiege, tr: Häntzschelstiege }
+  region: saxon_switzerland
+  coords: [50.91836, 14.2358]
+  osm_id: relation/6496849
+  start_stops:
+    - { name: 'Beuthenfall (tram)', coords: [50.9265, 14.23786], osm_id: node/10822427173 }
+    - {
+        name: 'Lichtenhainer Wasserfall (tram)',
+        coords: [50.92889, 14.24394],
+        osm_id: node/1994116322,
+      }
+  beauty: 3
+  tags: [ladders, exposed]
+  flags:
+    - en: Iron ladders and exposed spots. Skip it if you are afraid of heights. Ascent only.
+      de: Eisenleitern und ausgesetzte Stellen. Bei Höhenangst weglassen. Nur im Aufstieg begehen.
+      tr: Demir merdivenler ve açıkta kalan yerler var. Yükseklik korkun varsa atla. Sadece çıkış yönünde gidilir.
+  info:
+    en: A 700 m climbing path with about 160 m of height gain and 516 steps; the only stair in Saxon Switzerland with steel cables.
+    de: 700 m langer Steig mit etwa 160 m Höhenunterschied und 516 Stufen; die einzige Stiege der Sächsischen Schweiz mit Drahtseilen.
+    tr: Yaklaşık 160 m yükselen, 516 basamaklı 700 m'lik bir tırmanma yolu; Sächsische Schweiz'da çelik halatlı tek merdiven yolu.
+  history:
+    en: Built in the 1960s by Rudolf Häntzschel from Sebnitz, without official permission.
+    de: In den 1960er Jahren von Rudolf Häntzschel aus Sebnitz ohne offizielle Genehmigung angelegt.
+    tr: 1960'larda Sebnitz'li Rudolf Häntzschel tarafından resmî izin alınmadan yapıldı.
+  warnings: [np-trails, region-news]
+  rules: true
+  sources: ['https://de.wikipedia.org/wiki/H%C3%A4ntzschelstiege']
+
+- id: obere-schleuse
+  name: { en: Obere Schleuse (boat trip), de: Obere Schleuse, tr: Obere Schleuse (kayık turu) }
+  region: saxon_switzerland
+  coords: [50.90992, 14.38757]
+  osm_id: node/1682269674
+  beauty: 3
+  tags: [boat, gorge]
+  info:
+    en: A 700 m dammed stretch of the Kirnitzsch near Hinterhermsdorf. Boats run from Easter to the end of October; the trip takes about 20 minutes.
+    de: 700 m lange Stauung der Kirnitzsch bei Hinterhermsdorf. Kahnfahrten von Ostern bis Ende Oktober, etwa 20 Minuten.
+    tr: Hinterhermsdorf yakınında Kirnitzsch deresinin 700 m'lik set kısmı. Kayık turları Paskalya'dan ekim sonuna kadar, yaklaşık 20 dakika.
+  history:
+    en: Elector August ordered a wooden dam here in 1567 for floating timber. The first boat trip was on 25 May 1879.
+    de: Kurfürst August ließ 1567 eine hölzerne Schleuse für die Holzflößerei bauen. Die erste Kahnfahrt war am 25. Mai 1879.
+    tr: Seçici August 1567'de kütük taşımak için buraya ahşap bir set yaptırdı. İlk kayık turu 25 Mayıs 1879'da yapıldı.
+  warnings: [region-news, vvo]
+  sources: ['https://de.wikipedia.org/wiki/Obere_Schleuse']
+
+- id: prebischtor
+  name: { en: Pravčická brána (Prebischtor), de: Prebischtor, tr: Pravčická brána (Prebischtor) }
+  region: bohemian_switzerland
+  coords: [50.88371, 14.28125]
+  osm_id: node/251874927
+  start_stops:
+    - {
+        name: 'Hřensko pier (ferry from Schöna)',
+        coords: [50.87338, 14.23523],
+        osm_id: node/2471826137,
+      }
+  beauty: 3
+  tags: [rock_gate, czech]
+  info:
+    en: The largest natural sandstone bridge in Europe, with a span of 26.5 m and a clear height of 16 m. The Falkennest hotel opened beside it in 1882.
+    de: Die größte natürliche Sandsteinbrücke Europas, 26,5 m Spannweite und 16 m lichte Höhe. Das Hotel Falkennest daneben öffnete 1882.
+    tr: Avrupa'nın en büyük doğal kumtaşı köprüsü; açıklığı 26,5 m, iç yüksekliği 16 m. Yanındaki Falkennest oteli 1882'de açıldı.
+  warnings: [bohemian-switzerland]
+  sources: ['https://de.wikipedia.org/wiki/Prebischtor']
+
+- id: edmundsklamm
+  name: { en: Edmund's Gorge, de: Edmundsklamm, tr: Edmund Boğazı }
+  region: bohemian_switzerland
+  coords: [50.87015, 14.28675]
+  osm_id: way/217675564
+  start_stops:
+    - {
+        name: 'Hřensko pier (ferry from Schöna)',
+        coords: [50.87338, 14.23523],
+        osm_id: node/2471826137,
+      }
+  beauty: 3
+  tags: [gorge, boat, czech]
+  info:
+    en: Part of the Kamenice gorge near Hřensko with a boat ride of about 960 m. Opened in 1890 by about 200 Italian workers.
+    de: Teil der Kamnitzklamm bei Hřensko mit einer Kahnfahrt von etwa 960 m. 1890 eröffnet, gebaut von etwa 200 italienischen Arbeitern.
+    tr: Hřensko yakınında Kamenice boğazının bir parçası; yaklaşık 960 m'lik kayık turu var. 1890'da açıldı, yaklaşık 200 İtalyan işçi tarafından yapıldı.
+  facts:
+    - en: Closed after the 2022 fires; largely back to normal since 18 June 2026.
+      de: Nach den Bränden 2022 geschlossen; seit 18. Juni 2026 weitgehend wieder im regulären Betrieb.
+      tr: 2022 yangınlarından sonra kapandı; 18 Haziran 2026'dan beri büyük ölçüde normal işleyişte.
+  warnings: [bohemian-switzerland]
+  sources: ['https://de.wikipedia.org/wiki/Kamnitzklamm']
+
+- id: ruzovsky-vrch
+  name:
+    { en: Růžovský vrch (Rosenberg), de: Rosenberg (Růžovský vrch), tr: Růžovský vrch (Rosenberg) }
+  region: bohemian_switzerland
+  coords: [50.83273, 14.33025]
+  osm_id: node/251874953
+  beauty: 3
+  tags: [summit, czech]
+  info:
+    en: Cone-shaped hill (620 m) on the Czech side. Either this or the Kaltenberg (Studenec) is the cone in the left background of the Wanderer.
+    de: Kegelberg (620 m) auf tschechischer Seite. Entweder er oder der Kaltenberg (Studenec) ist der Kegel links im Hintergrund des Wanderers.
+    tr: Çek tarafında koni biçimli bir tepe (620 m). Gezgin tablosunun sol arkasındaki koni ya bu ya da Kaltenberg (Studenec).
+  painter_motif_ids: [wanderer-rosenberg]
+  warnings: [bohemian-switzerland]
+  sources: ['https://en.wikipedia.org/wiki/Wanderer_above_the_Sea_of_Fog']
+
+- id: moritzburg
+  name: { en: Moritzburg, de: Moritzburg, tr: Moritzburg }
+  region: near_dresden
+  coords: [51.16756, 13.67949]
+  osm_id: relation/20405783
+  start_stops:
+    - { name: 'Moritzburg, Schloß (bus)', coords: [51.16408, 13.67982], osm_id: node/1196595651 }
+  beauty: 3
+  tags: [castle, ponds, horses]
+  info:
+    en: Baroque hunting lodge on a lake north of Dresden, with ponds, woods, a wildlife park and the state stud.
+    de: Barockes Jagdschloss im See nördlich von Dresden, mit Teichen, Wald, Wildgehege und Landgestüt.
+    tr: Dresden'in kuzeyinde göl ortasında barok bir av köşkü; çevresinde göletler, orman, yaban hayatı parkı ve devlet harası var.
+  warnings: [wildgehege-moritzburg, vvo]
+  sources: ['https://en.wikipedia.org/wiki/Moritzburg_Castle']
+  children:
+    - id: wildgehege-moritzburg
+      name:
+        {
+          en: Moritzburg wildlife park,
+          de: Wildgehege Moritzburg,
+          tr: Moritzburg yaban hayatı parkı,
+        }
+      coords: [51.17153, 13.70025]
+      osm_id: way/186514263
+      sources: ['http://www.wildgehege-moritzburg.sachsen.de']
+
+- id: pillnitz
+  name: { en: Pillnitz, de: Pillnitz, tr: Pillnitz }
+  region: near_dresden
+  coords: [51.00876, 13.86887]
+  osm_id: way/67147333
+  start_stops:
+    - { name: 'Pillnitz (ferry)', coords: [51.01109, 13.86337], osm_id: node/1098657940 }
+  beauty: 3
+  tags: [palace, garden]
+  info:
+    en: Palace and park on the Elbe, known for its old camellia.
+    de: Schloss und Park an der Elbe, bekannt für die alte Kamelie.
+    tr: Elbe kıyısında saray ve park; yaşlı kamelyasıyla tanınır.
+  warnings: [vvo]
+  sources:
+    [
+      'https://www.dresden.de/de/tourismus/sehen/sehenswuerdigkeiten/stadtgebiet/schloss-und-park-pillnitz.php',
+    ]
+
+- id: radebeul
+  name: { en: Radebeul vineyards, de: Radebeuler Weinberge, tr: Radebeul bağları }
+  region: near_dresden
+  coords: [51.11381, 13.66682]
+  osm_id: way/22105051
+  start_stops:
+    - { name: 'Radebeul-Weintraube', coords: [51.10309, 13.65605], osm_id: node/1614321191 }
+    - { name: 'Radebeul Ost', coords: [51.09814, 13.68045], osm_id: node/2684765813 }
+  beauty: 3
+  tags: [vineyards, viewpoint]
+  info:
+    en: Vineyard slopes above the Elbe; the point here is the Spitzhaus at the top.
+    de: Weinberge über der Elbe; der Punkt hier ist das Spitzhaus oben am Hang.
+    tr: Elbe'nin üzerindeki bağ yamaçları; buradaki nokta yamacın tepesindeki Spitzhaus.
+  warnings: [vvo]
+  sources: ['https://www.radebeul.de/']
+
+- id: zoo-dresden
+  name: { en: Zoo Dresden, de: Zoo Dresden, tr: Dresden Hayvanat Bahçesi }
+  region: near_dresden
+  coords: [51.037, 13.75507]
+  osm_id: way/371178363
+  beauty: 3
+  tags: [zoo]
+  info:
+    en: City zoo at the Großer Garten.
+    de: Zoo am Großen Garten.
+    tr: Großer Garten parkının yanındaki şehir hayvanat bahçesi.
+  warnings: [vvo]
+  sources: ['https://www.zoo-dresden.de/']
+
+- id: tierpark-goerlitz
+  name:
+    {
+      en: Görlitz nature conservation zoo,
+      de: Naturschutz-Tierpark Görlitz,
+      tr: Görlitz Doğa Koruma Hayvanat Bahçesi,
+    }
+  region: near_dresden
+  coords: [51.14193, 14.98028]
+  osm_id: way/123131155
+  start_stops:
+    - {
+        name: 'Görlitz (train), then tram 1 to Tierpark',
+        coords: [51.14679, 14.9783],
+        osm_id: node/1438696887,
+      }
+  beauty: 3
+  tags: [zoo, feeding]
+  info:
+    en: Small zoo in Görlitz. By train to Görlitz, then tram line 1 to the stop "Tierpark".
+    de: Kleiner Tierpark in Görlitz. Mit dem Zug nach Görlitz, dann Straßenbahn Linie 1 bis "Tierpark".
+    tr: Görlitz'te küçük bir hayvanat bahçesi. Trenle Görlitz'e, sonra 1 numaralı tramvayla "Tierpark" durağına.
+  sources: ['https://www.tierpark-goerlitz.de/de/Anfahrt.html']
+
+- id: koenigsbruecker-heide
+  name: { en: Königsbrück heath, de: Königsbrücker Heide, tr: Königsbrück fundalığı }
+  region: near_dresden
+  coords: [51.25787, 13.72292]
+  osm_id: node/5419162538
+  start_stops:
+    - { name: 'Königsbrück', coords: [51.26016, 13.89999], osm_id: node/2839403405 }
+  beauty: 3
+  tags: [heath, wilderness]
+  info:
+    en: A former military training area left to grow wild. Only marked paths are open.
+    de: Ehemaliger Truppenübungsplatz, der sich selbst überlassen wird. Nur markierte Wege sind offen.
+    tr: Kendi hâline bırakılmış eski bir askerî eğitim alanı. Sadece işaretli yollar açık.
+  warnings: [nsg-koenigsbrueck]
+  sources: ['https://www.nsgkoenigsbrueckerheide-gohrischheide.eu']
+
+- id: tharandt
+  name:
+    {
+      en: Forest Botanical Garden Tharandt,
+      de: Forstbotanischer Garten Tharandt,
+      tr: Tharandt Orman Botanik Bahçesi,
+    }
+  region: near_dresden
+  coords: [50.98261, 13.57717]
+  osm_id: way/184615632
+  start_stops:
+    - { name: 'Tharandt', coords: [50.98297, 13.59199], osm_id: node/2749276857 }
+  beauty: 3
+  tags: [arboretum, trees]
+  info:
+    en: Arboretum of the TU Dresden forestry faculty, with labelled trees.
+    de: Arboretum der Fachrichtung Forstwissenschaften der TU Dresden, mit beschilderten Bäumen.
+    tr: TU Dresden orman fakültesinin ağaç bahçesi; ağaçların isim levhaları var.
+  sources: ['https://tu-dresden.de/bu/umwelt/forst/ifb/forstbotanischer-garten']

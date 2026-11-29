@@ -1,0 +1,133 @@
+# Painting motifs. Images are public domain files from Wikimedia Commons (license checked per
+# file on its Commons page); `npm run fetch:paintings` downloads small copies into public/paintings.
+# The four "wanderer" entries form the Wanderer above the Sea of Fog set.
+
+- id: wanderer-kaiserkrone
+  motif:
+    {
+      en: The rock the wanderer stands on,
+      de: Der Fels,
+      auf dem der Wanderer steht,
+      tr: Gezginin üzerinde durduğu kaya,
+    }
+  painter: Caspar David Friedrich
+  title: Wanderer above the Sea of Fog
+  year: c. 1817
+  place_id: kaiserkrone
+  coords: [50.88667, 14.2181]
+  commons_file: 'Caspar David Friedrich - Wanderer above the Sea of Fog.jpeg'
+  image: paintings/wanderer.jpg
+  license: Public domain
+  set: wanderer
+  sources:
+    [
+      'https://en.wikipedia.org/wiki/Wanderer_above_the_Sea_of_Fog',
+      'https://de.wikipedia.org/wiki/Kaiserkrone_(Berg)',
+    ]
+
+- id: wanderer-gamrig
+  motif:
+    { en: The rocks in the middle ground, de: Die Felsen im Mittelgrund, tr: Orta plandaki kayalar }
+  painter: Caspar David Friedrich
+  title: Wanderer above the Sea of Fog
+  year: c. 1817
+  place_id: gamrig
+  coords: [50.95834, 14.09706]
+  commons_file: 'Caspar David Friedrich - Wanderer above the Sea of Fog.jpeg'
+  image: paintings/wanderer.jpg
+  license: Public domain
+  set: wanderer
+  sources:
+    [
+      'https://en.wikipedia.org/wiki/Wanderer_above_the_Sea_of_Fog',
+      'https://de.wikipedia.org/wiki/Gamrig',
+    ]
+
+- id: wanderer-zirkelstein
+  motif: { en: The table mountain on the right, de: Der Tafelberg rechts, tr: Sağdaki masa dağı }
+  painter: Caspar David Friedrich
+  title: Wanderer above the Sea of Fog
+  year: c. 1817
+  place_id: zirkelstein
+  coords: [50.87866, 14.22075]
+  commons_file: 'Caspar David Friedrich - Wanderer above the Sea of Fog.jpeg'
+  image: paintings/wanderer.jpg
+  license: Public domain
+  set: wanderer
+  sources:
+    [
+      'https://en.wikipedia.org/wiki/Wanderer_above_the_Sea_of_Fog',
+      'https://de.wikipedia.org/wiki/Zirkelstein',
+    ]
+
+- id: wanderer-rosenberg
+  motif:
+    en: The cone on the left (Rosenberg, or the Kaltenberg)
+    de: Der Kegel links (Rosenberg oder Kaltenberg)
+    tr: Soldaki koni (Rosenberg ya da Kaltenberg)
+  painter: Caspar David Friedrich
+  title: Wanderer above the Sea of Fog
+  year: c. 1817
+  place_id: ruzovsky-vrch
+  coords: [50.83273, 14.33025]
+  commons_file: 'Caspar David Friedrich - Wanderer above the Sea of Fog.jpeg'
+  image: paintings/wanderer.jpg
+  license: Public domain
+  set: wanderer
+  sources: ['https://en.wikipedia.org/wiki/Wanderer_above_the_Sea_of_Fog']
+
+- id: friedrich-uttewalde
+  motif:
+    {
+      en: Rock gate in the Uttewalder Grund,
+      de: Felsentor im Uttewalder Grund,
+      tr: Uttewalder Grund'daki kaya kapısı,
+    }
+  painter: Caspar David Friedrich
+  title: Felsentor im Uttewalder Grund
+  year: '1801'
+  place_id: uttewalder-grund
+  coords: [50.97449, 14.03509]
+  commons_file: 'Caspar David Friedrich - Felsentor im Uttewalder Grund.jpg'
+  image: paintings/friedrich-uttewalde.jpg
+  license: Public domain
+  sources: ['https://de.wikipedia.org/wiki/Uttewalder_Grund']
+
+- id: friedrich-elbtal
+  motif: { en: View of the Elbe valley, de: Ausblick ins Elbtal, tr: Elbe vadisi manzarası }
+  painter: Caspar David Friedrich
+  title: Ausblick ins Elbtal
+  year: '1807'
+  place_id: grosser-winterberg
+  coords: [50.89146, 14.2508]
+  commons_file: 'Caspar David Friedrich - Ausblick ins Elbtal (1807).jpg'
+  image: paintings/friedrich-elbtal.jpg
+  license: Public domain
+  sources: ['https://de.wikipedia.org/wiki/Malerweg']
+
+- id: dahl-schlucht
+  motif:
+    en: A gorge, possibly the Liebethaler Grund
+    de: Eine Schlucht, möglicherweise der Liebethaler Grund
+    tr: Bir vadi, belki Liebethaler Grund
+  painter: Johan Christian Dahl
+  title: Schlucht in der Sächsischen Schweiz
+  year: '1820'
+  place_id: liebethaler-grund
+  coords: [50.99595, 13.97104]
+  commons_file: 'Johan Christian Claussen Dahl - Schlucht in der Sächsischen Schweiz (Neue Pinakothek, München).jpg'
+  image: paintings/dahl-schlucht.jpg
+  license: Public domain
+  sources: ['https://de.wikipedia.org/wiki/Malerweg']
+
+- id: hammer-amselfall
+  motif: { en: Amselfall, de: Amselfall, tr: Amselfall şelalesi }
+  painter: Christian Gottlob Hammer
+  title: Amselfall
+  year: c. 1820
+  place_id: bastei
+  coords: [50.97222, 14.07382]
+  commons_file: 'Hammer CG (C01)Amselfall.jpg'
+  image: paintings/hammer-amselfall.jpg
+  license: Public domain
+  sources: ['https://de.wikipedia.org/wiki/Malerweg']
