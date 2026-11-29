@@ -14,6 +14,8 @@
   --icon-line: var(--ink);
   --icon-accent: #2e8a55;
   --fog: #4f6b58;
+  --amber: #b7791f;
+  --berry: #7b3f8f;
 
   --slab: 'Roboto Slab', Rockwell, 'Rockwell Nova', Georgia, serif;
   --sans: Lato, 'Segoe UI', system-ui, sans-serif;
@@ -44,6 +46,8 @@
     --rust-tint: #3a231d;
     --icon-accent: #82c79b;
     --fog: #0b120e;
+    --amber: #e0b354;
+    --berry: #c494d6;
     color-scheme: dark;
   }
 }
@@ -897,4 +901,58 @@ input[type='checkbox'] {
 .spots h3 {
   margin-top: var(--s3);
   font-style: italic;
+}
+
+/* App name above the week on phones; the sidebar shows it on wide screens. */
+.app-name {
+  font: 600 13px/1 var(--slab);
+  color: var(--moss);
+  margin: 0 0 var(--s2);
+}
+@media (min-width: 900px) {
+  .app-name {
+    display: none;
+  }
+}
+.seg.filter {
+  margin: var(--s3) 0 0;
+}
+
+/* Map legend swatches, drawn like the markers they stand for */
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+.swatch.places {
+  background: var(--moss);
+}
+.swatch.children {
+  border: 2px solid var(--amber);
+  background: var(--surface);
+}
+.swatch.forage {
+  background: var(--berry);
+}
+.swatch.paintings {
+  border: 2.5px solid var(--rust);
+}
+.swatch.monuments {
+  width: 9px;
+  height: 9px;
+  margin: 0 2.5px;
+  background: var(--ink-soft);
+}
+.swatch.cityTrees {
+  width: 7px;
+  height: 7px;
+  margin: 0 3.5px;
+  background: var(--icon-accent);
+}
+.swatch.fog {
+  border-radius: 3px;
+  background: var(--fog);
+  opacity: 0.5;
 }

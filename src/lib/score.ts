@@ -106,26 +106,7 @@ export function rank(input: ScoreInput): Row[] {
     if (best) rows.push(best);
   }
 
-  const withEvent = new Set(active.flatMap((e) => e.place_ids));
-  for (const p of bundle.places) {
-    if (withEvent.has(p.id) || input.hidden?.has(p.id)) continue;
-    const wx = input.weather[p.id];
-    const factors: Factor[] = [
-      { key: 'window', value: 0 },
-      { key: 'nature', value: 0 },
-      { key: 'weather', value: wx ? weatherScore(wx) : null },
-      { key: 'beauty', value: (beautyOf(p) - 1) / 4 },
-    ];
-    rows.push({
-      kind: 'place',
-      id: p.id,
-      place: p,
-      score: total(factors, weights),
-      factors,
-      lastChance: false,
-      activeEvents: [],
-    });
-  }
-
+  // Places only come into the week through something seasonal happening there. A place with
+  // nothing on would only move with the weather and my rating, so it stays in the Places tab.
   return rows.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 }

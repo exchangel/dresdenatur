@@ -151,6 +151,7 @@ export function Week() {
   const [which, setWhich] = useState<'this' | 'next'>('this');
   const monday = which === 'this' ? mondayOf(today) : addDays(mondayOf(today), 7);
   const [picked, setPicked] = useState<string | null>(null);
+  const [only, setOnly] = useState<'all' | 'foraging'>('all');
   const date =
     picked && picked >= monday && picked <= addDays(monday, 6)
       ? picked
@@ -171,6 +172,9 @@ export function Week() {
     });
   }, [bundle, date, settings.weights, weather, records]);
 
+  const forage = rows.filter((r) => r.event?.foraging_id || r.event?.category === 'foraging');
+  const shown = only === 'foraging' ? forage : rows;
+
   // The same "check the date" rule as the Friday digest, for the week shown.
   const checkDate = useMemo(
     () => buildDigest(bundle!, addDays(monday, -3)).checkDate,
@@ -179,6 +183,7 @@ export function Week() {
 
   return (
     <>
+      <p class="app-name">{t(lang, 'app.name')}</p>
       <div class="head">
         <h1>
           {t(lang, 'week.range', {
@@ -221,9 +226,24 @@ export function Week() {
       </div>
       {state === 'loading' && <p class="muted">{t(lang, 'week.loadingWeather')}</p>}
       {state === 'failed' && <p class="muted">{t(lang, 'week.weatherFailed')}</p>}
-      {rows.every((r) => r.kind === 'place') && <p class="muted">{t(lang, 'week.empty')}</p>}
+      <div class="seg filter" role="group">
+        <button aria-pressed={only === 'all'} onClick={() => setOnly('all')}>
+          {t(lang, 'week.all', { n: rows.length })}
+        </button>
+        <button aria-pressed={only === 'foraging'} onClick={() => setOnly('foraging')}>
+          {t(lang, 'week.foraging', { n: forage.length })}
+        </button>
+      </div>
+      {shown.length === 0 && (
+        <p class="muted">
+          {t(lang, only === 'foraging' ? 'week.emptyForaging' : 'week.empty')}{' '}
+          <a href={only === 'foraging' ? href('foraging') : href('places')}>
+            {t(lang, only === 'foraging' ? 'more.foraging' : 'nav.places')}
+          </a>
+        </p>
+      )}
       <ol class="list">
-        {rows.map((r) => (
+        {shown.map((r) => (
           <RowView row={r} date={date} weather={weather} key={r.id} />
         ))}
       </ol>

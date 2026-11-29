@@ -38,11 +38,10 @@ describe('ranking', () => {
     });
     expect(rows[0].id).toBe('maerzenbecher');
     expect(rows[0].place?.id).toBe('polenztal');
-    expect(rows.find((r) => r.id === 'polenztal')).toBeUndefined();
-    expect(rows[1].id).toBe('bastei');
+    expect(rows.map((r) => r.id)).toEqual(['maerzenbecher']);
   });
 
-  it('falls back to beauty when nothing is active', () => {
+  it('leaves places with nothing on out of the week', () => {
     const rows = rank({
       bundle: makeBundle({ events: [flowers], places: [bastei, polenztal] }),
       date: '2027-07-20',
@@ -50,18 +49,19 @@ describe('ranking', () => {
       beauty: {},
       weather: {},
     });
-    expect(rows.map((r) => r.id)).toEqual(['bastei', 'polenztal']);
+    expect(rows).toEqual([]);
   });
 
   it('uses the owner rating over the data file', () => {
+    const atBastei = makeEvent({ ...flowers, id: 'at-bastei', place_ids: ['bastei'] });
     const rows = rank({
-      bundle: makeBundle({ places: [bastei, polenztal] }),
-      date: '2027-07-20',
+      bundle: makeBundle({ events: [flowers, atBastei], places: [bastei, polenztal] }),
+      date: '2027-03-20',
       weights,
       beauty: { polenztal: 5, bastei: 1 },
       weather: {},
     });
-    expect(rows[0].id).toBe('polenztal');
+    expect(rows[0].id).toBe('maerzenbecher');
   });
 
   it('shows each factor and marks the last week', () => {
@@ -78,14 +78,24 @@ describe('ranking', () => {
   });
 
   it('changes order when weights change', () => {
-    const rows = rank({
-      bundle: makeBundle({ events: [flowers], places: [bastei, polenztal] }),
-      date: '2027-03-20',
-      weights: { window: 0, nature: 0, weather: 0, beauty: 1 },
+    const later = makeEvent({
+      ...flowers,
+      id: 'later',
+      window: { start: '03-15', end: '06-30' },
+      place_ids: ['bastei'],
+    });
+    const input = {
+      bundle: makeBundle({ events: [flowers, later], places: [bastei, polenztal] }),
+      date: '2027-04-25',
       beauty: {},
       weather: {},
-    });
-    expect(rows[0].id).toBe('bastei');
+    };
+    expect(rank({ ...input, weights: { window: 1, nature: 0, weather: 0, beauty: 0 } })[0].id).toBe(
+      'maerzenbecher',
+    );
+    expect(rank({ ...input, weights: { window: 0, nature: 0, weather: 0, beauty: 1 } })[0].id).toBe(
+      'later',
+    );
   });
 
   it('counts all-year events as less time-critical', () => {
@@ -107,13 +117,13 @@ describe('ranking', () => {
 
   it('skips hidden rows', () => {
     const rows = rank({
-      bundle: makeBundle({ places: [bastei, polenztal] }),
-      date: '2027-07-20',
+      bundle: makeBundle({ events: [flowers], places: [bastei, polenztal] }),
+      date: '2027-03-20',
       weights,
       beauty: {},
       weather: {},
-      hidden: new Set(['bastei']),
+      hidden: new Set(['maerzenbecher']),
     });
-    expect(rows.map((r) => r.id)).toEqual(['polenztal']);
+    expect(rows).toEqual([]);
   });
 });
