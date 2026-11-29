@@ -75,7 +75,7 @@ the scheduled workflows (it does that after 60 days without activity in a public
 
 ## Sync
 
-Checks, notes, ratings and walked routes stay on the device in IndexedDB. To get them from the PC
+Checks, notes and ratings stay on the device in IndexedDB. To get them from the PC
 to the phone the app writes one encrypted file to a secret GitHub Gist: PBKDF2-SHA256 with
 600,000 iterations, AES-GCM, a new IV for every write. The token (fine-grained, "Gists" write
 only) and the passphrase are typed in once per device and never leave it. If I forget the

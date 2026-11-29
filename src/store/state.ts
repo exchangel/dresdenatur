@@ -26,6 +26,7 @@ export const DEFAULT_SETTINGS: Settings = {
     places: true,
     children: true,
     paintings: true,
+    forage: true,
     monuments: false,
     cityTrees: false,
     fog: true,

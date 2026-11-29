@@ -15,7 +15,7 @@ import {
   type LonLat,
 } from '../lib/routing';
 import { ORS_KEY } from '../lib/config';
-import { formatDate, formatDuration, pick, t } from '../i18n';
+import { formatDuration, pick, t } from '../i18n';
 import {
   checksFor,
   liveRecords,
@@ -28,6 +28,8 @@ import {
 import { useLang } from '../ui/parts';
 import { href } from '../ui/router';
 import { todayISO } from '../ui/time';
+import { loadSpots, type SpotFile } from '../ui/spots';
+import { windowContains } from '../lib/season';
 
 const base = import.meta.env.BASE_URL;
 // MapLibre finds its worker next to its own module, which breaks once Vite bundles it.
@@ -149,21 +151,24 @@ export function MapView({ initial }: { initial?: string }) {
   const [result, setResult] = useState<RouteResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
-  const [savedId, setSavedId] = useState<string | null>(null);
+  const [visited, setVisited] = useState(0);
   const [near, setNear] = useState<{ state: string; list?: [string, number][]; n?: number }>({
     state: '',
   });
 
   const stops = useMemo(() => allStops(bundle!, lang), [bundle, lang]);
+  const [spotData, setSpotData] = useState<SpotFile | null>(null);
+  useEffect(() => void loadSpots().then(setSpotData), []);
   const stopFor = (id: string) =>
     stops.get(id) ?? (id.startsWith('@') ? spotStop(id, bundle!, lang) : undefined);
   const layers = settings.layers;
 
-  // Seen area: buffers around routes marked done and around small things checked as seen.
+  // Seen area: buffers around the places and small things I checked (and around routes marked
+  // walked in older versions of the app).
   const doneRoutes = liveRecords<RouteData>('route').filter((r) => r.data.doneOn);
   const seenPoints = liveRecords<CheckData>('checkin')
-    .filter((c) => c.data.target.startsWith('child:'))
-    .map((c) => stops.get(c.data.target.slice(6)))
+    .filter((c) => /^(child|place):/.test(c.data.target))
+    .map((c) => stops.get(c.data.target.split(':')[1]))
     .filter(Boolean)
     .map((s) => [s!.coords[1], s!.coords[0]] as [number, number]);
   const seen = useMemo(
@@ -231,6 +236,10 @@ export function MapView({ initial }: { initial?: string }) {
     const ink = css('--ink') || '#1d2a21';
     const fog = css('--fog') || '#4f6b58';
     const surface = css('--surface') || '#fff';
+    const amber = css('--amber') || '#b7791f';
+    const rust = css('--rust') || '#9e3f2b';
+    const berry = css('--berry') || '#7b3f8f';
+    const soft = css('--ink-soft') || '#4f5e53';
 
     const set = (id: string, data: FeatureCollection) => {
       const s = m.getSource(id) as GeoJSONSource | undefined;
@@ -303,10 +312,10 @@ export function MapView({ initial }: { initial?: string }) {
       type: 'circle',
       source: 'monuments',
       paint: {
-        'circle-radius': 4,
-        'circle-color': surface,
-        'circle-stroke-color': moss,
-        'circle-stroke-width': 1.5,
+        'circle-radius': 3.5,
+        'circle-color': soft,
+        'circle-stroke-color': surface,
+        'circle-stroke-width': 1,
       },
     });
 
@@ -333,12 +342,12 @@ export function MapView({ initial }: { initial?: string }) {
       id: 'children',
       type: 'circle',
       source: 'children',
-      minzoom: 11,
+      minzoom: 10,
       paint: {
         'circle-radius': 5,
-        'circle-color': ['case', ['get', 'seen'], moss, surface],
-        'circle-stroke-color': moss,
-        'circle-stroke-width': 1.5,
+        'circle-color': ['case', ['get', 'seen'], amber, surface],
+        'circle-stroke-color': amber,
+        'circle-stroke-width': 2,
       },
     });
 
@@ -359,9 +368,40 @@ export function MapView({ initial }: { initial?: string }) {
       type: 'circle',
       source: 'paintings',
       paint: {
-        'circle-radius': 7,
+        'circle-radius': 8,
         'circle-color': 'transparent',
-        'circle-stroke-color': ink,
+        'circle-stroke-color': rust,
+        'circle-stroke-width': 2.5,
+      },
+    });
+
+    // Squares where things that can be picked now were recorded on iNaturalist.
+    const today = todayISO();
+    set(
+      'forage',
+      fc(
+        bundle!.foraging
+          .filter((f) => f.taxon_id && f.in_digest && windowContains(f.window, today))
+          .flatMap((f) =>
+            (spotData?.taxa[f.taxon_id!]?.spots ?? []).map((sp) =>
+              pt(sp.lat, sp.lon, {
+                name: pick(f.name, lang),
+                info: t(lang, 'spots.count', { n: sp.n, date: sp.last }),
+                spot: `@${sp.lat}_${sp.lon}`,
+                event: bundle!.events.find((e) => e.foraging_id === f.id)?.id ?? `pick-${f.id}`,
+              }),
+            ),
+          ),
+      ),
+    );
+    layer({
+      id: 'forage',
+      type: 'circle',
+      source: 'forage',
+      paint: {
+        'circle-radius': 6,
+        'circle-color': berry,
+        'circle-stroke-color': surface,
         'circle-stroke-width': 1.5,
       },
     });
@@ -429,13 +469,26 @@ export function MapView({ initial }: { initial?: string }) {
       places: ['places', 'places-label'],
       children: ['children'],
       paintings: ['paintings'],
+      forage: ['forage'],
       monuments: ['monuments'],
       cityTrees: ['trees'],
       fog: ['fog', 'region'],
     };
     for (const [k, ids] of Object.entries(vis))
       for (const id of ids) m.setLayoutProperty(id, 'visibility', layers[k] ? 'visible' : 'none');
-  }, [loaded, region, seen, result, monuments, picked, layers, settings.fogOpacity, lang, records]);
+  }, [
+    loaded,
+    region,
+    seen,
+    result,
+    monuments,
+    picked,
+    layers,
+    settings.fogOpacity,
+    lang,
+    records,
+    spotData,
+  ]);
 
   // City trees: load the tiles in view when zoomed in.
   useEffect(() => {
@@ -478,7 +531,7 @@ export function MapView({ initial }: { initial?: string }) {
   useEffect(() => {
     const m = map.current;
     if (!m || !loaded) return;
-    const ids = ['places', 'children', 'paintings', 'monuments', 'trees'];
+    const ids = ['places', 'children', 'forage', 'paintings', 'monuments', 'trees'];
     const onClick = (e: maplibregl.MapMouseEvent) => {
       const r = 6;
       const box: [maplibregl.PointLike, maplibregl.PointLike] = [
@@ -488,11 +541,39 @@ export function MapView({ initial }: { initial?: string }) {
       const hits = m.queryRenderedFeatures(box, { layers: ids.filter((id) => m.getLayer(id)) });
       if (!hits.length) return;
       const f = hits.sort((a, b) => ids.indexOf(a.layer.id) - ids.indexOf(b.layer.id))[0];
-      const p = f.properties as { id?: string; name: string; place?: string };
+      const p = f.properties as {
+        id?: string;
+        name: string;
+        place?: string;
+        info?: string;
+        spot?: string;
+        event?: string;
+      };
       const div = document.createElement('div');
       const b = document.createElement('b');
       b.textContent = p.name;
       div.append(b);
+      if (p.info) {
+        const info = document.createElement('div');
+        info.textContent = p.info;
+        div.append(info);
+      }
+      if (p.spot) {
+        const link = document.createElement('a');
+        link.href = href('event', p.event!);
+        link.textContent = t(lang, 'common.open');
+        const add = document.createElement('button');
+        add.className = 'btn small';
+        add.style.marginTop = '8px';
+        add.style.display = 'block';
+        add.textContent = `${t(lang, 'route.add')}: ${t(lang, 'route.spot')}`;
+        add.onclick = () => {
+          addStop(p.spot!);
+          setSheet('route');
+          pop.remove();
+        };
+        div.append(link, add);
+      }
       // A painting stands for the place it shows.
       const stop = stops.get(p.id ?? '') ?? (p.place ? stops.get(p.place) : undefined);
       if (stop) {
@@ -542,7 +623,7 @@ export function MapView({ initial }: { initial?: string }) {
     if (!sel.length) return;
     setBusy(true);
     setErr('');
-    setSavedId(null);
+    setVisited(0);
     try {
       const startC = start?.coords ?? sel[0].coords;
       const ordered = orderStops(startC, sel);
@@ -614,29 +695,18 @@ export function MapView({ initial }: { initial?: string }) {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
 
-  const markDone = async () => {
-    if (!result) return;
-    const id = await saveRecord<RouteData>(
-      'route',
-      {
-        name: routeName,
-        stops: picked,
-        coords: result.coords.map((c) => [
-          Math.round(c[0] * 1e5) / 1e5,
-          Math.round(c[1] * 1e5) / 1e5,
-          Math.round(c[2]),
-        ]),
-        distance: result.distance,
-        ascent: result.ascent,
-        descent: result.descent,
-        duration: result.duration,
-        din: result.din,
-        provider: result.provider,
-        doneOn: todayISO(),
-      },
-      savedId ?? undefined,
-    );
-    setSavedId(id);
+  // "I was there": checks every picked place and small thing for today, once.
+  const markVisited = async () => {
+    const today = todayISO();
+    let n = 0;
+    for (const st of pickedStops) {
+      if (st.id.startsWith('@')) continue;
+      const target = st.parent ? `child:${st.id}` : `place:${st.id}`;
+      if (checksFor(target).some((c) => c.data.date === today)) continue;
+      await saveRecord<CheckData>('checkin', { target, date: today, note: '' });
+      n++;
+    }
+    setVisited(Math.max(n, 1));
   };
 
   const treesNear = () => {
@@ -706,14 +776,15 @@ export function MapView({ initial }: { initial?: string }) {
       {sheet === 'layers' && (
         <div class="sheet layer-list">
           <h3>{t(lang, 'map.layers')}</h3>
-          {(['places', 'children', 'paintings', 'monuments', 'cityTrees', 'fog'] as const).map(
-            (k) => (
-              <label>
-                <input type="checkbox" checked={layers[k]} onChange={() => toggle(k)} />
-                {t(lang, `layer.${k}`)}
-              </label>
-            ),
-          )}
+          {(
+            ['places', 'children', 'forage', 'paintings', 'monuments', 'cityTrees', 'fog'] as const
+          ).map((k) => (
+            <label>
+              <input type="checkbox" checked={layers[k]} onChange={() => toggle(k)} />
+              <span class={`swatch ${k}`} aria-hidden="true" />
+              {t(lang, `layer.${k}`)}
+            </label>
+          ))}
           {layers.cityTrees && <small class="muted">{t(lang, 'map.zoomForTrees')}</small>}
         </div>
       )}
@@ -770,6 +841,14 @@ export function MapView({ initial }: { initial?: string }) {
               ))}
             </ul>
           )}
+          {pickedStops.some((st) => !st.id.startsWith('@')) &&
+            (visited ? (
+              <p class="done-mark">✓ {t(lang, 'route.visitedDone')}</p>
+            ) : (
+              <button class="btn ghost small" onClick={() => void markVisited()}>
+                {t(lang, 'route.visited')}
+              </button>
+            ))}
           {placesOfPicked.length > 2 && <p class="muted">{t(lang, 'route.max')}</p>}
           <label class="field">
             {t(lang, 'route.addStop')}
@@ -864,15 +943,6 @@ export function MapView({ initial }: { initial?: string }) {
                 <button class="btn" onClick={downloadGPX}>
                   {t(lang, 'route.gpx')}
                 </button>
-                {savedId ? (
-                  <span class="done-mark">
-                    ✓ {t(lang, 'route.done', { date: formatDate(todayISO(), lang) })}
-                  </span>
-                ) : (
-                  <button class="btn ghost" onClick={() => void markDone()}>
-                    {t(lang, 'route.markDone')}
-                  </button>
-                )}
               </div>
               {nearby.length > 0 && (
                 <>
@@ -891,35 +961,8 @@ export function MapView({ initial }: { initial?: string }) {
               )}
             </>
           )}
-          <SavedRoutes lang={lang} />
         </div>
       )}
     </div>
-  );
-}
-
-function SavedRoutes({ lang }: { lang: Lang }) {
-  const routes = liveRecords<RouteData>('route').sort((a, b) =>
-    (b.data.doneOn ?? '').localeCompare(a.data.doneOn ?? ''),
-  );
-  if (!routes.length) return null;
-  return (
-    <details style={{ marginTop: '12px' }}>
-      <summary>{t(lang, 'route.saved')}</summary>
-      <ul class="checks">
-        {routes.map((r) => (
-          <li>
-            <span>
-              {r.data.name}
-              <small class="muted">
-                {' '}
-                {(r.data.distance / 1000).toFixed(1)} km
-                {r.data.doneOn ? `, ${formatDate(r.data.doneOn, lang)}` : ''}
-              </small>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </details>
   );
 }

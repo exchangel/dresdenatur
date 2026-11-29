@@ -84,14 +84,18 @@ export function Yearbook() {
   );
   const placeChecks = [...byKind('place'), ...byKind('child')];
   const treeChecks = byKind('tree');
-  const km = Math.round(routes.reduce((s, r) => s + r.data.distance, 0) / 100) / 10;
 
-  const childPts = byKind('child')
-    .map((c) =>
-      bundle!.places.flatMap((p) => p.children).find((x) => `child:${x.id}` === c.data.target),
-    )
+  // Every checked place and small thing reveals the area around it.
+  const pointOf = new Map<string, [number, number]>(
+    bundle!.places.flatMap((p) => [
+      [`place:${p.id}`, p.coords] as const,
+      ...p.children.map((c) => [`child:${c.id}`, c.coords] as const),
+    ]),
+  );
+  const childPts = placeChecks
+    .map((c) => pointOf.get(c.data.target))
     .filter(Boolean)
-    .map((c) => [c!.coords[1], c!.coords[0]] as [number, number]);
+    .map((c) => [c![1], c![0]] as [number, number]);
   const seen = revealed(
     routes.map((r) => r.data.coords.map((c) => [c[0], c[1]] as [number, number])),
     childPts,
@@ -138,8 +142,6 @@ export function Yearbook() {
       <p class="yb-counts">
         {t(lang, 'yearbook.countLine', {
           events: eventChecks.length,
-          hikes: routes.length,
-          km: km.toLocaleString(lang),
           places: placeChecks.length,
           trees: new Set(treeChecks.map((c) => c.data.target)).size,
         })}
