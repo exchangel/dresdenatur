@@ -7,6 +7,7 @@ import { INAT } from '../src/lib/config';
 import { loadBundle as loadYaml } from '../scripts/build-data';
 import { checkRefs } from '../src/lib/schema';
 import { buildData, loadState, saveState, writeJSON } from './common';
+import { fetchSpots } from './inat-spots';
 
 const API = 'https://api.inaturalist.org/v1/observations/histogram';
 const PHENOLOGY = { flowering: 13, fruiting: 14 } as const; // controlled term 12, "Flowers and Fruits"
@@ -60,6 +61,7 @@ const before = (() => {
   }
 })();
 writeJSON('inat-windows.json', out);
+writeJSON('inat-spots.json', await fetchSpots(bundle));
 // Writing the run date every week also keeps the repository active, which stops GitHub from
 // disabling the scheduled workflows after 60 days.
 saveState({ ...loadState(), lastRefresh: new Date().toISOString().slice(0, 10) });

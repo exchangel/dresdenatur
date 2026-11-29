@@ -54,6 +54,16 @@ function allStops(bundle: Bundle, lang: Lang): Map<string, Stop> {
   return m;
 }
 
+// "@50.984_14.08" in a route is a recorded spot from an event page. It borrows the transit
+// stops of the nearest place.
+function spotStop(id: string, bundle: Bundle, lang: Lang): Stop | undefined {
+  const [lat, lon] = id.slice(1).split('_').map(Number);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return undefined;
+  const d = (p: Place) => Math.hypot(p.coords[0] - lat, (p.coords[1] - lon) * 0.63);
+  const parent = [...bundle.places].sort((a, b) => d(a) - d(b))[0];
+  return { id, name: t(lang, 'route.spot'), coords: [lat, lon], parent };
+}
+
 const fc = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
 const pt = (lat: number, lon: number, props: Record<string, unknown>): Feature => ({
   type: 'Feature',
@@ -145,6 +155,8 @@ export function MapView({ initial }: { initial?: string }) {
   });
 
   const stops = useMemo(() => allStops(bundle!, lang), [bundle, lang]);
+  const stopFor = (id: string) =>
+    stops.get(id) ?? (id.startsWith('@') ? spotStop(id, bundle!, lang) : undefined);
   const layers = settings.layers;
 
   // Seen area: buffers around routes marked done and around small things checked as seen.
@@ -182,14 +194,19 @@ export function MapView({ initial }: { initial?: string }) {
       .catch(() => {});
   }, []);
 
+  const firstSpot = picked[0]?.startsWith('@') ? spotStop(picked[0], bundle!, lang) : undefined;
   useEffect(() => {
     const m = new maplibregl.Map({
       container: el.current!,
       style: styleUrl(),
-      bounds: [
-        [13.88, 50.84],
-        [14.4, 51.03],
-      ],
+      ...(firstSpot
+        ? { center: [firstSpot.coords[1], firstSpot.coords[0]] as [number, number], zoom: 13 }
+        : {
+            bounds: [
+              [13.88, 50.84],
+              [14.4, 51.03],
+            ] as [[number, number], [number, number]],
+          }),
       attributionControl: { compact: false },
     });
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
@@ -372,6 +389,27 @@ export function MapView({ initial }: { initial?: string }) {
         'circle-stroke-width': 2,
       },
     });
+    set(
+      'spots',
+      fc(
+        picked
+          .filter((id) => id.startsWith('@'))
+          .map((id) => spotStop(id, bundle!, lang))
+          .filter(Boolean)
+          .map((st) => pt(st!.coords[0], st!.coords[1], { name: st!.name })),
+      ),
+    );
+    layer({
+      id: 'spots',
+      type: 'circle',
+      source: 'spots',
+      paint: {
+        'circle-radius': 7,
+        'circle-color': accent,
+        'circle-stroke-color': ink,
+        'circle-stroke-width': 2,
+      },
+    });
     layer({
       id: 'places-label',
       type: 'symbol',
@@ -487,7 +525,7 @@ export function MapView({ initial }: { initial?: string }) {
   }, [loaded, stops, lang]);
 
   // Candidate start/end stops: the public transport stops of the picked places.
-  const pickedStops = picked.map((id) => stops.get(id)).filter(Boolean) as Stop[];
+  const pickedStops = picked.map(stopFor).filter(Boolean) as Stop[];
   const placesOfPicked = [
     ...new Set(pickedStops.map((s) => s.parent ?? bundle!.places.find((p) => p.id === s.id)!)),
   ];
@@ -500,7 +538,7 @@ export function MapView({ initial }: { initial?: string }) {
   const end = transit.find((s) => s.key === endId) ?? start;
 
   const compute = async (ids = picked) => {
-    const sel = ids.map((id) => stops.get(id)).filter(Boolean) as Stop[];
+    const sel = ids.map(stopFor).filter(Boolean) as Stop[];
     if (!sel.length) return;
     setBusy(true);
     setErr('');

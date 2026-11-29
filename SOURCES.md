@@ -34,7 +34,9 @@ forecasts (including the 925 hPa temperature) for the alert models.
 ## Species
 
 - [iNaturalist](https://www.inaturalist.org/) API v1: weekly histograms are counted to calibrate
-  season windows. No observations are copied or shown.
+  season windows. For "where it was recorded" the weekly job also counts records per square of
+  about 1 km (`public/build-data/inat-spots.json`). Only the count, the square and the latest date
+  are kept, never observers or exact points, and records with hidden coordinates are skipped.
 - Taxon ids were checked against the iNaturalist API, names and English Wikipedia links against
   [Wikidata](https://www.wikidata.org/) (CC0).
 - Tree identification features were checked against the English Wikipedia article linked on
@@ -59,6 +61,13 @@ forecasts (including the 925 hPa temperature) for the alert models.
 The places in the Wanderer painting come from the English and German Wikipedia articles on the
 painting: the Kaiserkrone rocks, the Gamrig, the Zirkelstein and the Rosenberg (Růžovský vrch)
 or Kaltenberg (Studenec).
+
+## Photos
+
+Small copies of Wikimedia Commons photos on the event and foraging cards, downloaded by
+`npm run fetch:photos`, which only accepts public domain, CC0, CC BY and CC BY-SA. The author,
+license and a link to the file page are shown under every photo and kept in
+`public/build-data/photo-credits.json`.
 
 ## Texts
 

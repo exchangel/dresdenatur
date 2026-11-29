@@ -67,6 +67,16 @@ test('a check can get a new date and be taken back', async ({ page }) => {
   await expect(page.getByText('Lookout tower (Pfaffenstein)')).toHaveCount(0);
 });
 
+test('larch and sloe card shows photos, tips and where they were recorded', async ({ page }) => {
+  await page.goto('#/event/larch-sloes');
+  await expect(page.locator('.photo img').first()).toBeVisible();
+  await expect(page.getByText('How to tell').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Where it was recorded' })).toBeVisible();
+  await expect(page.locator('.spots li').first()).toContainText('km');
+  await page.locator('.spots').first().getByRole('link', { name: 'Map and route' }).first().click();
+  await expect(page.locator('.sheet .checks')).toContainText('Recorded spot');
+});
+
 test('the map fills a wide screen', async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 900 });
   await page.goto('#/map');

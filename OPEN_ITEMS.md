@@ -44,6 +44,12 @@ Things I could not verify or decide yet. Each one says what is known and what to
   Turkish name for _L. vernum_; the app uses "ilkbahar göl soğanı" (göl soğanı is the Turkish
   name of the genus Leucojum). Check with someone who knows.
 
+## Photos and "how to tell"
+
+Done for larch, sloes, rose hips, wild garlic, elderflower, elderberries and bilberries. The other
+foraging items and the animal events still have no photo or tips; add them the same way
+(`look`, `where`, `photos` in the YAML, then `npm run fetch:photos`).
+
 ## Tree features marked "general"
 
 These are standard field marks but are not in the linked English Wikipedia article:

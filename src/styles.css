@@ -865,3 +865,36 @@ input[type='checkbox'] {
     animation: none !important;
   }
 }
+
+/* Photos on event and foraging cards */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s3);
+  margin: var(--s4) 0;
+}
+.photo {
+  margin: 0;
+}
+.photo img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  background: var(--moss-tint);
+}
+.photo figcaption {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.photo figcaption small {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.spots h3 {
+  margin-top: var(--s3);
+  font-style: italic;
+}

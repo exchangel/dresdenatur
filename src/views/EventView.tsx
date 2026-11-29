@@ -14,6 +14,7 @@ import {
 import { href } from '../ui/router';
 import { addDays } from '../lib/season';
 import { todayISO } from '../ui/time';
+import { Photos, SpotList } from '../ui/spots';
 
 // Safety first: look-alikes and the safety text come before anything else on the card.
 export function ForagingCard({ item, lang }: { item: Foraging; lang: Lang }) {
@@ -48,6 +49,23 @@ export function ForagingCard({ item, lang }: { item: Foraging; lang: Lang }) {
             </>
           )}
         </div>
+      )}
+      <Photos photos={item.photos} lang={lang} />
+      {(item.look || item.where) && (
+        <dl class="kv">
+          {item.look && (
+            <>
+              <dt>{t(lang, 'foraging.look')}</dt>
+              <dd>{pick(item.look, lang)}</dd>
+            </>
+          )}
+          {item.where && (
+            <>
+              <dt>{t(lang, 'foraging.where')}</dt>
+              <dd>{pick(item.where, lang)}</dd>
+            </>
+          )}
+        </dl>
       )}
       {item.search_names.length > 0 && (
         <p>
@@ -97,6 +115,12 @@ export function EventView({ id }: { id: string }) {
     .map((pid) => bundle!.places.find((p) => p.id === pid)!)
     .filter(Boolean);
   const when = eventWindowText(e, lang);
+  // One "where recorded" list per species; the larch and sloe card has two.
+  const latinOf = (taxon: number) =>
+    forage?.taxon_id === taxon
+      ? forage.latin
+      : (bundle!.trees.find((tr) => tr.wiki && tr.wiki === e.wiki)?.latin ?? null);
+  const taxa = [...new Set([e.taxon_id, forage?.taxon_id].filter((x): x is number => !!x))];
   const days = e.recurrence?.weekdays.map((d) => t(lang, `weekday.${d}` as never)).join(', ');
 
   return (
@@ -112,6 +136,8 @@ export function EventView({ id }: { id: string }) {
       </p>
 
       {forage && <ForagingCard item={forage} lang={lang} />}
+
+      <Photos photos={e.photos} lang={lang} />
 
       <SeasonStrip
         window={e.window}
@@ -132,6 +158,12 @@ export function EventView({ id }: { id: string }) {
                 </div>
               )}
             </dd>
+          </>
+        )}
+        {e.look && (
+          <>
+            <dt>{t(lang, 'foraging.look')}</dt>
+            <dd>{pick(e.look, lang)}</dd>
           </>
         )}
         {e.where && (
@@ -175,6 +207,21 @@ export function EventView({ id }: { id: string }) {
         </div>
       )}
       {e.taxon_id && <SeenNearby taxon={e.taxon_id} />}
+
+      {taxa.length > 0 && (
+        <section>
+          <h2>{t(lang, 'spots.title')}</h2>
+          <p class="muted">{t(lang, 'spots.hint')}</p>
+          {taxa.map((tx) => (
+            <SpotList
+              taxon={tx}
+              label={taxa.length > 1 ? (latinOf(tx) ?? undefined) : undefined}
+              bundle={bundle!}
+              lang={lang}
+            />
+          ))}
+        </section>
+      )}
 
       <CheckBlock target={`event:${e.id}`} />
       <Sources list={[...e.sources, ...(forage?.sources ?? [])]} />
