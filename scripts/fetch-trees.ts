@@ -110,21 +110,25 @@ async function monuments() {
   const nd = await wfs<MonumentProps>(51, 'cls:L34');
   const bw = await wfs<ValuableProps>(1058, 'cls:L807');
   const items = [
-    ...nd.filter((f) => f.geometry).map((f) => ({
-      kind: 'natural_monument',
-      name: f.properties.name,
-      type: f.properties.art,
-      coords: centre(f.geometry),
-      text: (f.properties.text ?? '').replace(/\r?\n/g, ' ').trim(),
-    })),
-    ...bw.filter((f) => f.geometry).map((f) => ({
-      kind: 'valuable_tree',
-      name: f.properties.baumbezeichnung,
-      latin: f.properties.baumart,
-      girth_cm: f.properties.stammumfang_cm,
-      coords: centre(f.geometry),
-      text: (f.properties.bemerk ?? '').trim(),
-    })),
+    ...nd
+      .filter((f) => f.geometry)
+      .map((f) => ({
+        kind: 'natural_monument',
+        name: f.properties.name,
+        type: f.properties.art,
+        coords: centre(f.geometry),
+        text: (f.properties.text ?? '').replace(/\r?\n/g, ' ').trim(),
+      })),
+    ...bw
+      .filter((f) => f.geometry)
+      .map((f) => ({
+        kind: 'valuable_tree',
+        name: f.properties.baumbezeichnung,
+        latin: f.properties.baumart,
+        girth_cm: f.properties.stammumfang_cm,
+        coords: centre(f.geometry),
+        text: (f.properties.bemerk ?? '').trim(),
+      })),
   ];
   writeFileSync(join(out, 'monuments.json'), JSON.stringify(items));
   console.log(`monuments: ${nd.length} natural monuments, ${bw.length} valuable trees`);

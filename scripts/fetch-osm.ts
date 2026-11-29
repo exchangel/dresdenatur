@@ -13,7 +13,9 @@ import type { Feature, MultiPolygon, Polygon } from 'geojson';
 
 const root = join(import.meta.dirname, '..');
 const NOMINATIM = 'https://nominatim.openstreetmap.org/lookup';
-const UA = { 'User-Agent': 'dresdenatur-data-script/1.0 (+https://github.com/exchangel/dresdenatur)' };
+const UA = {
+  'User-Agent': 'dresdenatur-data-script/1.0 (+https://github.com/exchangel/dresdenatur)',
+};
 const REGION_RELATIONS = ['R1595534', 'R15775245'];
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -39,7 +41,12 @@ async function region() {
   const rows = await lookup(REGION_RELATIONS, true);
   const polys = rows
     .filter((r) => r.geojson && /Polygon/.test(r.geojson.type))
-    .map((r) => ({ type: 'Feature', properties: {}, geometry: r.geojson }) as Feature<Polygon | MultiPolygon>);
+    .map(
+      (r) =>
+        ({ type: 'Feature', properties: {}, geometry: r.geojson }) as Feature<
+          Polygon | MultiPolygon
+        >,
+    );
   if (polys.length !== REGION_RELATIONS.length) throw new Error('region relations missing');
   const merged = union(featureCollection(polys));
   if (!merged) throw new Error('union failed');
