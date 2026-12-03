@@ -1,5 +1,16 @@
 [
  {
+  "id": "sea_of_clouds-2026-12-03",
+  "type": "sea_of_clouds",
+  "date": "2026-12-03",
+  "level": "likely",
+  "sentAt": "2026-12-03T17:54:19.940Z",
+  "values": {
+   "hours": 3,
+   "inversion": 2.4
+  }
+ },
+ {
   "id": "first_frost-2026-11-29",
   "type": "first_frost",
   "date": "2026-11-29",
