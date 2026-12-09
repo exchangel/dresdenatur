@@ -83,11 +83,35 @@ sync to the other devices, so on the PC settings shows the whole list; copy it i
 
 ## Weather
 
-Weather comes through the API of my other app, mist (github.com/exchangel/mist-weather), a
-Cloudflare Worker that asks Open-Meteo and Bright Sky (DWD warnings) and caches the answer for
-half an hour, so the phone, the jobs and mist share one copy. If it does not answer within a few
-seconds, the app and the jobs ask Open-Meteo directly, so nothing breaks when the Worker is down.
-`VITE_MIST_API` (app) and `MIST_API` (jobs) change the address; an empty value turns it off.
+Weather comes through the API of my other app, mist (github.com/exchangel/mist-weather). mist
+already had a Cloudflare Worker for its push notifications (`mist-push`); I gave it a small
+read-only weather API so both apps use one source:
+
+```
+phone (dresdenatur)  ─┐                                ┌─> Open-Meteo  (forecast)
+GitHub Actions jobs  ─┼─> mist-push.leventb151.workers.dev ─┤
+mist itself          ─┘    /api/v1/forecast, /api/v1/alerts └─> Bright Sky (DWD warnings)
+                          Cloudflare cache: 30 min / 10 min
+```
+
+- `GET /api/v1/forecast?pts=lat,lon;lat,lon&days=…&past=…&hourly=…&daily=…` answers in Open-Meteo's
+  own shape, one entry per point, up to 60 points in one call. All places for the Sunday picks
+  are one request.
+- `GET /api/v1/alerts?lat=&lon=&lang=` gives the DWD warnings, already in the shape the app shows.
+- The Worker snaps positions to 0.01° (about 1 km) and builds the query in a fixed order, and
+  `mistUrl()` in `src/lib/weather.ts` does the same, so the phone, the jobs and mist hit the same
+  cache entry. Forecasts are kept 30 minutes, warnings 10. Open-Meteo is asked once per half hour
+  per spot, however many devices ask.
+- Browsers may only read it from `exchangel.github.io` (and mist's own address); the jobs send no
+  `Origin` header and are always allowed. More than 16 days or more than 60 points is refused.
+  The Worker stores nothing about the caller.
+- Fallback: `fetchPoints()` and `fetchOfficialAlerts()` in `src/lib/weather.ts` give mist 6 seconds. On
+  any error, timeout or odd answer they ask Open-Meteo and Bright Sky directly with the same
+  parameters, so nothing breaks when the Worker is down. The service worker keeps the last answer
+  for offline use.
+- `VITE_MIST_API` (app, at build time) and `MIST_API` (jobs) change the address; an empty value
+  turns mist off. The Worker is deployed from the mist repository with `npx wrangler deploy` in
+  `worker/`; dresdenatur itself needs no key or secret for it.
 
 The Sunday picks run on Saturday between 18:00 and 22:00 Berlin time, every 20 minutes, and send
 once. The server cannot know which places I have been to, because check-ins are only stored
