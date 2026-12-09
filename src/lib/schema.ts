@@ -26,7 +26,13 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-export const ALERTS = ['sea_of_clouds', 'frog_night', 'first_frost', 'firefly_night'] as const;
+export const ALERTS = [
+  'sea_of_clouds',
+  'frog_night',
+  'first_frost',
+  'firefly_night',
+  'ice_days',
+] as const;
 export type AlertType = (typeof ALERTS)[number];
 
 export const Window = z.object({ start: mmdd, end: mmdd });
@@ -41,10 +47,10 @@ export const Photo = z.object({
 });
 export type Photo = z.infer<typeof Photo>;
 
-// Where fetch-photos.ts saves a Commons file, relative to public/.
-export const photoPath = (file: string) =>
-  'photos/' +
-  file
+// Where fetch-photos.ts saves a Commons file, relative to public/. Names in Cyrillic and the like
+// leave almost nothing after the cleanup, so those get a short hash of the full name added.
+export const photoPath = (file: string) => {
+  const slug = file
     .replace(/\.[a-z]+$/i, '')
     .toLowerCase()
     .replace(/ß/g, 'ss')
@@ -52,8 +58,12 @@ export const photoPath = (file: string) =>
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
-    .slice(0, 60) +
-  '.jpg';
+    .slice(0, 60);
+  if (slug.length >= 8) return `photos/${slug}.jpg`;
+  let h = 0;
+  for (const c of file) h = (Math.imul(h, 31) + c.codePointAt(0)!) >>> 0;
+  return `photos/${slug ? slug + '-' : ''}${h.toString(36)}.jpg`;
+};
 export type Window = z.infer<typeof Window>;
 
 export const Event = z
@@ -111,6 +121,29 @@ export type Child = z.infer<typeof Child>;
 export const Stop = z.object({ name: z.string(), coords: latLon, osm_id: z.string().nullable() });
 export type Stop = z.infer<typeof Stop>;
 
+// When a place can be visited at all. No entry means always. Weekdays are ISO, 1 = Monday.
+export const OpenPeriod = z.object({
+  window: Window,
+  weekdays: z.array(z.number().int().min(1).max(7)).nullable().default(null),
+  hours: z.string().nullable().default(null),
+  note: L.nullable().default(null),
+});
+export type OpenPeriod = z.infer<typeof OpenPeriod>;
+
+// What I found out about closures and transport on the day I last checked. A note with
+// closes: true keeps the place out of the suggestions until its `until` date (or for good).
+export const StatusNote = z.object({
+  text: L,
+  closes: z.boolean().default(false),
+  until: isoDate.nullable().default(null),
+});
+export const Status = z.object({
+  checked: isoDate,
+  notes: z.array(StatusNote).default([]),
+  sources,
+});
+export type Status = z.infer<typeof Status>;
+
 export const Place = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: L,
@@ -118,7 +151,11 @@ export const Place = z.object({
   coords: latLon,
   osm_id: z.string().nullable().default(null),
   start_stops: z.array(Stop).default([]),
-  beauty: z.number().int().min(1).max(5),
+  // Wikipedia articles whose page views measure how popular the place is, as "de:Bastei".
+  // Empty: the Wikipedia links in sources are used.
+  wiki_articles: z.array(z.string().regex(/^[a-z]{2}:.+/)).default([]),
+  open: z.array(OpenPeriod).default([]),
+  status: Status.nullable().default(null),
   tags: z.array(z.string()).default([]),
   flags: z.array(L).default([]),
   info: L.nullable().default(null),
@@ -134,6 +171,14 @@ export type Place = z.infer<typeof Place>;
 
 export const ICONS = ['leaf', 'silhouette', 'bark', 'fruit', 'bud'] as const;
 
+// A photo for one feature of a tree; features that change over the year have a summer and a
+// winter photo.
+export const TreePhoto = Photo.extend({
+  feature: z.enum(ICONS),
+  season: z.enum(['summer', 'winter']).nullable().default(null),
+});
+export type TreePhoto = z.infer<typeof TreePhoto>;
+
 export const Tree = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   taxon_id: z.number().int(),
@@ -146,6 +191,7 @@ export const Tree = z.object({
   interesting: L,
   toxic: z.boolean(),
   icons: z.array(z.enum(ICONS)),
+  photos: z.array(TreePhoto).default([]),
   sources,
 });
 export type Tree = z.infer<typeof Tree>;

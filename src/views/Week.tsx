@@ -3,14 +3,11 @@ import { addDays, activeRange, mondayOf, weekday } from '../lib/season';
 import { rank, type DayWeather, type Row } from '../lib/score';
 import { buildDigest } from '../lib/digest';
 import { eventName, formatDate, monthName, pick, t } from '../i18n';
-import {
-  beautyOverrides,
-  useAppState,
-  saveRecord,
-  liveRecords,
-  type AlertEntry,
-} from '../store/state';
+import { useAppState, saveRecord, liveRecords, type AlertEntry } from '../store/state';
 import { FactorChips, SeasonStrip, useLang, isChecked } from '../ui/parts';
+import { nextSunday } from '../lib/sunday';
+import { useSky } from '../ui/useSky';
+import { explainDay, verdictOf } from './Sky';
 import { href } from '../ui/router';
 import { todayISO } from '../ui/time';
 import { useWeather } from '../ui/useWeather';
@@ -48,7 +45,7 @@ function RowView({
   const others = row.activeEvents.filter((x) => x.id !== e?.id).length;
   const done = isChecked(e ? `event:${e.id}` : `place:${p!.id}`);
   return (
-    <li class="row">
+    <li class={`row${row.closed ? ' closed' : ''}`}>
       <a href={link}>
         <div class="row-title">
           <h3>
@@ -61,6 +58,7 @@ function RowView({
           </h3>
           <span class="score">{t(lang, 'week.score', { n: row.score.toFixed(1) })}</span>
         </div>
+        {row.closed && <span class="chip warn">{t(lang, 'week.closed')}</span>}
         {(p || e?.where) && (
           <div class="where">
             {p ? pick(p.name, lang) : pick(e!.where, lang)}
@@ -81,7 +79,6 @@ function RowView({
           anywhere={!p}
           detail={{
             weather: p ? weatherDetail(weather[p.id]?.[date], lang) : undefined,
-            beauty: p ? `${Math.round(row.factors[3].value! * 4 + 1)}/5` : undefined,
             nature: others > 0 ? t(lang, 'factor.events', { n: others + (e ? 1 : 0) }) : undefined,
           }}
         />
@@ -145,7 +142,7 @@ function Alerts({ alerts }: { alerts: AlertEntry[] }) {
 }
 
 export function Week() {
-  const { bundle, settings, alerts, records } = useAppState();
+  const { bundle, settings, alerts, records, popularity } = useAppState();
   const lang = settings.lang;
   const today = todayISO();
   const [which, setWhich] = useState<'this' | 'next'>('this');
@@ -167,10 +164,17 @@ export function Week() {
       bundle: bundle!,
       date,
       weights: settings.weights,
-      beauty: beautyOverrides(),
+      popularity,
       weather: wx,
     });
-  }, [bundle, date, settings.weights, weather, records]);
+  }, [bundle, date, settings.weights, weather, records, popularity]);
+  const { sky } = useSky(bundle!);
+  const fog = useMemo(() => {
+    if (!sky) return null;
+    const e = explainDay(sky, date, false).find((x) => x.type === 'sea_of_clouds')!;
+    return e.noData ? null : verdictOf(e);
+  }, [sky, date]);
+  const sunday = nextSunday(today);
 
   const forage = rows.filter((r) => r.event?.foraging_id || r.event?.category === 'foraging');
   const shown = only === 'foraging' ? forage : rows;
@@ -184,6 +188,9 @@ export function Week() {
   return (
     <>
       <p class="app-name">{t(lang, 'app.name')}</p>
+      <a class="btn sunday-btn" href={href('sunday')}>
+        {t(lang, 'sunday.button', { date: formatDate(sunday, lang) })} →
+      </a>
       <div class="head">
         <h1>
           {t(lang, 'week.range', {
@@ -224,6 +231,12 @@ export function Week() {
           </button>
         ))}
       </div>
+      {fog && (
+        <p class="sky-line">
+          {t(lang, 'week.skyLine', { verdict: t(lang, `sky.${fog}` as never) })}{' '}
+          <a href={`${href('sky')}?day=${date}`}>{t(lang, 'week.skyMore')} →</a>
+        </p>
+      )}
       {state === 'loading' && <p class="muted">{t(lang, 'week.loadingWeather')}</p>}
       {state === 'failed' && <p class="muted">{t(lang, 'week.weatherFailed')}</p>}
       <div class="seg filter" role="group">

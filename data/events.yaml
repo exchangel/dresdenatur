@@ -11,11 +11,11 @@
   category: tree
   window: { start: '12-01', end: '02-29' }
   confidence: general
-  place_ids: [tharandt]
+  place_ids: [dresdner-heide, pillnitz]
   where:
-    en: Any park; the Forest Botanical Garden in Tharandt has labelled trees.
-    de: In jedem Park; im Forstbotanischen Garten Tharandt sind die Bäume beschildert.
-    tr: Herhangi bir park; Tharandt Orman Botanik Bahçesi'nde ağaçların üzerinde isim levhası var.
+    en: Any park or forest edge, for example the Dresden Heath or the Pillnitz palace park. The Forest Botanical Garden in Tharandt, with labelled trees, is closed from November to March.
+    de: In jedem Park oder Waldrand, etwa in der Dresdner Heide oder im Pillnitzer Schlosspark. Der Forstbotanische Garten Tharandt mit beschilderten Bäumen ist von November bis März geschlossen.
+    tr: Herhangi bir park ya da orman kenarı, örneğin Dresdner Heide veya Pillnitz saray parkı. Ağaçlarında isim levhası olan Tharandt Orman Botanik Bahçesi kasım–mart arası kapalı.
   calibrate: false
   sources: [general]
   notes:
@@ -324,7 +324,11 @@
   category: boat
   window: { start: '05-01', end: '10-31' }
   confidence: general
-  place_ids: [bastei, lilienstein]
+  # Not tied to places: the boat is a way to get to the Bastei or the Lilienstein, not their season.
+  where:
+    en: From the Terrassenufer in Dresden up the Elbe to Kurort Rathen (Bastei), Königstein (Lilienstein, fortress) and Bad Schandau.
+    de: Vom Terrassenufer in Dresden elbaufwärts nach Kurort Rathen (Bastei), Königstein (Lilienstein, Festung) und Bad Schandau.
+    tr: Dresden'deki Terrassenufer'den Elbe boyunca Kurort Rathen'e (Bastei), Königstein'a (Lilienstein, kale) ve Bad Schandau'ya.
   sources: [general, 'https://www.saechsische-dampfschifffahrt.de/']
   warnings: [vvo]
   notes:
@@ -485,13 +489,18 @@
     de: Hirschbrunft
     tr: Geyik çiftleşme sezonu
   category: animal
-  window: { start: '09-01', end: '10-31' }
+  window: { start: '09-15', end: '10-15' }
   confidence: date_unknown
   google_from: '2027-08'
   taxon_id: 204113
+  place_ids: [moritzburg, koenigsbruecker-heide]
+  where:
+    en: The red deer enclosure of the Moritzburg Wildgehege (open until 18:00, last entry 17:30), or the edge of the Königsbrück heath at dusk. Stags roar most at dusk and dawn.
+    de: Das Rotwildgehege im Wildgehege Moritzburg (bis 18 Uhr, Einlass bis 17:30), oder am Rand der Königsbrücker Heide in der Dämmerung. Die Hirsche röhren vor allem in der Dämmerung.
+    tr: Moritzburg Wildgehege'deki kızıl geyik alanı (18:00'e kadar açık, son giriş 17:30) ya da alacakaranlıkta Königsbrücker Heide'nin kenarı. Erkek geyikler en çok alacakaranlıkta ve şafakta böğürür.
   wiki: https://en.wikipedia.org/wiki/Red_deer
-  sources: [general]
-  warnings: [np-events, nsg-koenigsbrueck]
+  sources: [general, 'https://www.sbs.sachsen.de/wildgehege-moritzburg-7432.html']
+  warnings: [wildgehege-moritzburg, nsg-koenigsbrueck]
   notes:
     en: The season is general knowledge; dates of guided listening walks are not out yet.
     de: Die Zeit ist allgemein bekannt; Termine für geführte Brunftwanderungen fehlen noch.
@@ -610,7 +619,7 @@
     de: Lärchengold
     tr: Avrupa melezinin altın rengi
   category: tree
-  window: { start: '11-01', end: '11-30' }
+  window: { start: '10-20', end: '11-20' }
   confidence: general
   taxon_id: 59747
   wiki: https://en.wikipedia.org/wiki/Larix_decidua
@@ -686,14 +695,14 @@
     de: "Kahnfahrt Obere Schleuse"
     tr: "Obere Schleuse kayık turu"
   category: boat
-  window: { start: '04-01', end: '10-31' }
+  window: { start: '03-28', end: '10-31' }
   confidence: general
   place_ids: [obere-schleuse]
   in_week: false
   notes:
-    en: "Only in the summer months. In winter the water is not dammed and the Kirnitzsch runs in its old bed, so there is nothing to row on. Check the exact season before going."
-    de: "Nur in den Sommermonaten. Im Winter wird nicht angestaut, die Kirnitzsch fließt dann im alten Bett, es gibt also keine Kahnfahrt. Die genaue Saison vorher prüfen."
-    tr: "Yalnızca yaz aylarında. Kışın su biriktirilmiyor, Kirnitzsch eski yatağında akıyor; yani kayık turu yok. Gitmeden önce sezonu kontrol et."
+    en: "From Easter (28 March 2027) to the end of October. In winter the water is not dammed and the Kirnitzsch runs in its old bed, so there is nothing to row on. The trail below the Wettinweg is closed; walk along the Wettinweg."
+    de: "Von Ostern (28. März 2027) bis Ende Oktober. Im Winter wird nicht angestaut, die Kirnitzsch fließt dann im alten Bett, es gibt also keine Kahnfahrt. Der Weg unterhalb des Wettinwegs ist gesperrt; über den Wettinweg gehen."
+    tr: "Paskalya'dan (28 Mart 2027) ekim sonuna kadar. Kışın su biriktirilmiyor, Kirnitzsch eski yatağında akıyor; yani kayık turu yok. Wettinweg'in altındaki yol kapalı; Wettinweg üzerinden yürü."
   sources:
     - 'general'
     - 'https://de.wikipedia.org/wiki/Obere_Schleuse'
@@ -704,17 +713,17 @@
     de: "Kahnfahrt Edmundsklamm"
     tr: "Edmundsklamm kayık geçişi"
   category: boat
-  window: { start: '04-01', end: '10-31' }
-  confidence: general
+  window: { start: '04-01', end: '11-01' }
+  confidence: sourced
   place_ids: [edmundsklamm]
   in_week: false
   notes:
-    en: "The gorge is passed partly by boat, so the trip depends on the boat season. Check the exact dates before going."
-    de: "Die Klamm wird teils mit dem Kahn befahren, der Besuch hängt also von der Kahnsaison ab. Die genauen Termine vorher prüfen."
-    tr: "Boğazın bir kısmı kayıkla geçiliyor; yani gezi kayık sezonuna bağlı. Gitmeden önce tarihleri kontrol et."
+    en: "The gorge is passed partly by boat, so the trip depends on the boat season: in 2026 from 1 April to 1 November, daily 9:00–17:30. Tickets only on site."
+    de: "Die Klamm wird teils mit dem Kahn befahren, der Besuch hängt also von der Kahnsaison ab: 2026 vom 1. April bis 1. November, täglich 9:00–17:30. Tickets nur vor Ort."
+    tr: "Boğazın bir kısmı kayıkla geçiliyor; yani gezi kayık sezonuna bağlı: 2026'da 1 Nisan–1 Kasım, her gün 9:00–17:30. Bilet yalnızca yerinde."
   sources:
-    - 'general'
-    - 'https://de.wikipedia.org/wiki/Edmundsklamm'
+    - 'https://www.hrensko.cz/ftp/home-page/2026-03-04-tic-hrensko.pdf'
+    - 'https://de.wikipedia.org/wiki/Kamnitzklamm'
 
 - id: uttewalde-cool
   name:
@@ -731,3 +740,161 @@
     tr: "Vadi tabanı neredeyse hiç güneş almıyor: yazın nemli ve serin, kışın ılıman; gece ile gündüz arasındaki fark az."
   sources:
     - 'https://de.wikipedia.org/wiki/Uttewalder_Grund'
+
+- id: christmas-tree-cutting
+  name:
+    en: Cut your own Christmas tree with the forester
+    de: Weihnachtsbaum beim Förster selbst schlagen
+    tr: Noel ağacını ormancıyla birlikte kendin kes
+  category: culture_nature
+  window: { start: '12-13', end: '12-13' }
+  fixed_dates: ['2026-12-13']
+  confidence: sourced
+  where:
+    en: Forstrevier Ottomühle, at the power line between Markersbach and Raum (Rosenthal-Bielatal, Alte Rosenthaler Straße).
+    de: Forstrevier Ottomühle, an der Lichtleitung zwischen Markersbach und Raum (Rosenthal-Bielatal, Alte Rosenthaler Straße).
+    tr: Forstrevier Ottomühle; Markersbach ile Raum arasındaki elektrik hattının yanında (Rosenthal-Bielatal, Alte Rosenthaler Straße).
+  look:
+    en: Nordmann firs, pines and spruces from the national park region, from 20 € a tree. Cash only.
+    de: Nordmanntannen, Kiefern und Fichten aus der Nationalparkregion, ab 20 € pro Baum. Nur Barzahlung.
+    tr: Milli park bölgesinden Nordmann köknarı, çam ve ladin; ağaç başına 20 €'dan başlıyor. Yalnızca nakit.
+  calibrate: false
+  sources:
+    - 'https://www.saechsische-schweiz.de/veranstaltungen/weihnachtsbaumverkauf-zum-selbstschlagen-im-revier-ottomuehle-sachsen'
+  notes:
+    en: Held by the Saxon Switzerland national park and forest administration on the third Sunday of Advent. The page gives no hours.
+    de: Aktionstag der Nationalpark- und Forstverwaltung Sächsische Schweiz am 3. Advent. Die Seite nennt keine Uhrzeit.
+    tr: Sächsische Schweiz milli park ve orman idaresinin Advent'in üçüncü pazarındaki etkinliği. Sayfada saat verilmiyor.
+
+- id: koenigstein-christmas-market
+  name:
+    en: Christmas market at Königstein Fortress
+    de: Historisch-Romantischer Weihnachtsmarkt auf der Festung Königstein
+    tr: Königstein kalesinde Noel pazarı
+  category: culture_nature
+  window: { start: '11-28', end: '12-20' }
+  # All four Advent weekends; on 9 Dec only 19 and 20 Dec still had tickets, so only those are listed.
+  fixed_dates: ['2026-12-19', '2026-12-20']
+  confidence: sourced
+  place_ids: [festung-koenigstein]
+  calibrate: false
+  sources:
+    - 'https://www.festung-koenigstein.de'
+    - 'https://www.elbelabe.eu/en/events/christmas/historisch-romantischer-weihnachtsmarkt-koenigstein/'
+  warnings: [vvo]
+  notes:
+    en: All four Advent weekends, Saturday and Sunday 10–19. Tickets only online in advance, no ticket office; the cheaper ticket is valid for entry 9–11 only. The first three weekends were sold out by 9 Dec.
+    de: An allen vier Adventswochenenden, Samstag und Sonntag 10–19 Uhr. Tickets nur im Online-Vorverkauf, keine Tageskasse; das Sparpreis-Ticket gilt nur für den Einlass 9–11 Uhr. Die ersten drei Wochenenden waren am 9.12. ausverkauft.
+    tr: Advent'in dört hafta sonunun hepsinde, cumartesi ve pazar 10–19. Bilet yalnızca önceden online, gişe yok; ucuz bilet yalnızca 9–11 arası giriş için geçerli. İlk üç hafta sonunun biletleri 9 Aralık'ta tükenmişti.
+
+- id: wildgehege-winter
+  name:
+    en: Moritzburg wildlife park in winter
+    de: Wildgehege Moritzburg im Winter
+    tr: Kışın Moritzburg yaban hayatı parkı
+  category: animal
+  window: { start: '11-01', end: '02-28' }
+  confidence: sourced
+  place_ids: [moritzburg]
+  look:
+    en: Red deer, wild boar, elk, wolves and lynx in large enclosures. Without leaves the animals are much easier to see than in summer.
+    de: Rotwild, Wildschweine, Elche, Wölfe und Luchse in großen Gehegen. Ohne Laub sind die Tiere viel besser zu sehen als im Sommer.
+    tr: Geniş alanlarda kızıl geyik, yaban domuzu, Avrupa geyiği, kurt ve vaşak. Yapraklar yokken hayvanlar yaza göre çok daha kolay görülüyor.
+  calibrate: false
+  sources:
+    - 'https://www.sbs.sachsen.de/wildgehege-moritzburg-7432.html'
+  warnings: [wildgehege-moritzburg]
+  notes:
+    en: November to February only Saturday, Sunday, holidays and Saxon school holidays, 9–16 (last entry 15:30); every day from 23 Dec to 3 Jan.
+    de: November bis Februar nur Samstag, Sonntag, Feiertage und sächsische Ferien, 9–16 Uhr (Einlass bis 15:30); vom 23.12. bis 03.01. täglich.
+    tr: Kasım–şubat yalnızca cumartesi, pazar, tatil günleri ve Saksonya okul tatillerinde 9–16 (son giriş 15:30); 23 Aralık–3 Ocak her gün.
+
+- id: icicles
+  name:
+    en: Icicles and frozen waterfalls
+    de: Eiszapfen und gefrorene Wasserfälle
+    tr: Buz sarkıtları ve donmuş şelaleler
+  category: landscape
+  window: { start: '11-15', end: '03-15' }
+  confidence: general
+  place_ids: [lichtenhainer-wasserfall, uttewalder-grund, bastei]
+  where:
+    en: "Shady gorges and small waterfalls: the Lichtenhainer Wasserfall, the Uttewalder Grund, the Amselfall and the dripping overhangs along the Schwedenlöcher."
+    de: "Schattige Gründe und kleine Wasserfälle: Lichtenhainer Wasserfall, Uttewalder Grund, Amselfall und die tropfenden Überhänge an den Schwedenlöchern."
+    tr: "Gölgeli vadiler ve küçük şelaleler: Lichtenhainer Wasserfall, Uttewalder Grund, Amselfall ve Schwedenlöcher boyunca damlayan kaya çıkıntıları."
+  in_week: false
+  calibrate: false
+  alert: ice_days
+  sources: [general]
+  warnings: [np-trails]
+  notes:
+    en: Not a date but a weather situation. Ice grows after several days below freezing in a row; the app watches the forecast and the last days in the valleys and sends a notification. Paths and steps will be icy.
+    de: Kein Termin, sondern eine Wetterlage. Eis wächst nach mehreren Frosttagen hintereinander; die App beobachtet Vorhersage und die letzten Tage in den Tälern und schickt eine Benachrichtigung. Wege und Stufen sind dann glatt.
+    tr: Bir tarih değil, bir hava durumu. Buz, art arda birkaç gün donun altında kalınca oluşur; uygulama vadilerdeki tahmini ve son günleri izleyip bildirim gönderir. Yollar ve basamaklar buzlu olur.
+
+- id: kromlau-rhododendron
+  name:
+    en: Rhododendrons in bloom at Kromlau
+    de: Rhododendronblüte in Kromlau
+    tr: Kromlau'da orman güllerinin çiçeklenmesi
+  category: plant
+  window: { start: '05-10', end: '06-05' }
+  confidence: general
+  place_ids: [kromlau]
+  phenology: flowering
+  calibrate: false
+  sources:
+    - general
+    - 'https://kromlau-online.de/der-park'
+  warnings: [vvo]
+  notes:
+    en: The park and blossom festival in 2027 is from 15 to 17 May (Whitsun). It gets crowded then; weekdays are quieter.
+    de: Das Park- und Blütenfest 2027 ist vom 15. bis 17. Mai (Pfingsten). Dann ist es voll; unter der Woche ist es ruhiger.
+    tr: 2027 park ve çiçek festivali 15–17 Mayıs'ta (Pentekost). O günlerde kalabalık olur; hafta içi daha sakin.
+
+- id: perseids
+  name:
+    en: Perseid meteor shower
+    de: Perseiden (Sternschnuppen)
+    tr: Perseid meteor yağmuru
+  category: landscape
+  window: { start: '08-12', end: '08-13' }
+  fixed_dates: ['2027-08-12']
+  confidence: sourced
+  place_ids: [koenigsbruecker-heide, grosser-zschirnstein]
+  where:
+    en: Anywhere dark with an open sky to the north-east, away from Dresden's lights, such as the open heath at Königsbrück or the Zschirnstein plateau.
+    de: Überall, wo es dunkel ist und der Himmel nach Nordosten frei, weg von den Lichtern Dresdens, etwa die offene Heide bei Königsbrück oder das Zschirnstein-Plateau.
+    tr: Dresden'in ışıklarından uzak, kuzeydoğuya açık karanlık her yer; örneğin Königsbrück'teki açık fundalık ya da Zschirnstein düzlüğü.
+  calibrate: false
+  sources:
+    - 'https://www.sterngucker.de/sternschnuppen/perseiden/'
+  notes:
+    en: Best in the night of 12 to 13 August 2027. The moon sets at about 1:30; from then until dawn at about 3:40 the sky is dark.
+    de: Am besten in der Nacht vom 12. auf den 13. August 2027. Der Mond geht gegen 1:30 Uhr unter; danach ist es bis zur Dämmerung gegen 3:40 Uhr dunkel.
+    tr: En iyisi 12'yi 13 Ağustos 2027'ye bağlayan gece. Ay yaklaşık 1:30'da batıyor; ondan sonra şafağa, yaklaşık 3:40'a kadar gökyüzü karanlık.
+
+- id: heather-bloom
+  name:
+    en: Heather in bloom
+    de: Heideblüte
+    tr: Süpürge otunun çiçeklenmesi
+  category: plant
+  window: { start: '08-10', end: '09-15' }
+  confidence: general
+  place_ids: [koenigsbruecker-heide]
+  where:
+    en: The open heath around the old Zochau airfield in the Königsbrück heath, seen from the Zochau heath tower. Stay on the marked paths.
+    de: Die offene Heide um das alte Flugfeld Zochau in der Königsbrücker Heide, gut vom Zochauer Heideturm zu sehen. Auf den markierten Wegen bleiben.
+    tr: Königsbrücker Heide'de eski Zochau hava alanının çevresindeki açık fundalık; Zochau gözetleme kulesinden iyi görülüyor. İşaretli yollardan çıkma.
+  look:
+    en: Common heather (Calluna vulgaris) colours whole areas pink-purple; the small bell-shaped flowers sit along the twigs.
+    de: Besenheide (Calluna vulgaris) färbt ganze Flächen rosa-violett; die kleinen glockigen Blüten sitzen entlang der Zweige.
+    tr: Süpürge otu (Calluna vulgaris) koca alanları pembe-mora boyar; küçük çan biçimli çiçekler dallar boyunca dizilir.
+  wiki: https://en.wikipedia.org/wiki/Calluna
+  calibrate: false
+  sources:
+    - general
+    - 'https://de.wikipedia.org/wiki/K%C3%B6nigsbr%C3%BCcker_Heide'
+    - 'https://www.reiseland-brandenburg.de/erlebnisberichte/elbe-elster-land/wenn-die-heide-blueht/'
+  warnings: [nsg-koenigsbrueck]

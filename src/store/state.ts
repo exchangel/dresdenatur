@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Bundle, Lang } from '../lib/schema';
 import type { SyncRecord } from '../lib/merge';
-import type { Weights } from '../lib/score';
+import { popularityScores, type Weights } from '../lib/score';
 import { FOG, ROUTE, SCORE_DEFAULTS } from '../lib/config';
 import { allRecords, getKV, newId, putRecords, setKV } from './db';
 
@@ -70,6 +70,7 @@ interface State {
   deviceId: string;
   alerts: AlertEntry[];
   calibrated: Set<string>;
+  popularity: Record<string, number>; // 0..1 by place id
   online: boolean;
 }
 
@@ -81,6 +82,7 @@ let state: State = {
   deviceId: '',
   alerts: [],
   calibrated: new Set(),
+  popularity: {},
   online: typeof navigator === 'undefined' ? true : navigator.onLine,
 };
 
@@ -119,6 +121,11 @@ export async function init(): Promise<void> {
     await setKV('deviceId', deviceId);
   }
   const saved = (await getKV<Partial<Settings>>('settings')) ?? {};
+  // The 1-5 beauty rating is gone; its weight became the popularity weight.
+  if (saved.weights && 'beauty' in saved.weights) {
+    const { beauty, ...rest } = saved.weights as Weights & { beauty: number };
+    saved.weights = { ...rest, popularity: beauty };
+  }
   const browserLang = navigator.language.slice(0, 2);
   const settings: Settings = {
     ...DEFAULT_SETTINGS,
@@ -127,7 +134,7 @@ export async function init(): Promise<void> {
     weights: { ...DEFAULT_SETTINGS.weights, ...saved.weights },
     layers: { ...DEFAULT_SETTINGS.layers, ...saved.layers },
   };
-  const [bundle, records, alerts, cal] = await Promise.all([
+  const [bundle, records, alerts, cal, views] = await Promise.all([
     fetch(`${base}build-data/data.json`).then((r) => r.json() as Promise<Bundle>),
     allRecords(),
     fetch(`${base}build-data/alerts-log.json`)
@@ -136,6 +143,9 @@ export async function init(): Promise<void> {
     fetch(`${base}build-data/inat-windows.json`)
       .then((r) => (r.ok ? r.json() : {}))
       .catch(() => ({})),
+    fetch(`${base}build-data/popularity.json`)
+      .then((r) => (r.ok ? r.json() : { views: {} }))
+      .catch(() => ({ views: {} })),
   ]);
   const calibrated = new Set<string>(
     Object.entries(cal as Record<string, { used: boolean }>)
@@ -143,7 +153,8 @@ export async function init(): Promise<void> {
       .map(([id]) => id),
   );
   document.documentElement.lang = settings.lang;
-  set({ ready: true, bundle, records, deviceId, settings, alerts, calibrated });
+  const popularity = popularityScores((views as { views: Record<string, number> }).views ?? {});
+  set({ ready: true, bundle, records, deviceId, settings, alerts, calibrated, popularity });
   await migrateTargets();
   addEventListener('online', () => set({ online: true }));
   addEventListener('offline', () => set({ online: false }));
@@ -213,9 +224,20 @@ export function checksFor(target: string) {
     .sort((a, b) => b.data.date.localeCompare(a.data.date));
 }
 
-export function beautyOverrides(): Record<string, number> {
-  const out: Record<string, number> = {};
-  for (const r of liveRecords<{ place: string; beauty: number }>('rating'))
-    out[r.data.place] = r.data.beauty;
+// Places I have been to: checked in at the place or one of its small sights, or on a walked route
+// that passed one of them.
+export function visitedPlaces(bundle: Bundle): Set<string> {
+  const owner = new Map<string, string>();
+  for (const p of bundle.places) {
+    owner.set(p.id, p.id);
+    for (const c of p.children) owner.set(c.id, p.id);
+  }
+  const out = new Set<string>();
+  for (const r of liveRecords<CheckData>('checkin')) {
+    const [kind, id] = r.data.target.split(':');
+    if ((kind === 'place' || kind === 'child') && owner.has(id)) out.add(owner.get(id)!);
+  }
+  for (const r of liveRecords<RouteData>('route'))
+    if (r.data.doneOn) for (const s of r.data.stops) if (owner.has(s)) out.add(owner.get(s)!);
   return out;
 }

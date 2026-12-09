@@ -42,9 +42,14 @@ describe('photo file names', () => {
     expect(photoPath('Südtiroler Lärchen im Herbst.jpg')).toBe(
       'photos/sudtiroler-larchen-im-herbst.jpg',
     );
-    expect(photoPath('DSC3853 Терен.jpg')).toBe('photos/dsc3853.jpg');
     expect(photoPath('Blühende Große Brennnessel.jpg')).toBe(
       'photos/bluhende-grosse-brennnessel.jpg',
     );
+  });
+  it('adds a hash when little of the name is left', () => {
+    expect(photoPath('DSC3853 Терен.jpg')).toMatch(/^photos\/dsc3853-[a-z0-9]+\.jpg$/);
+    const a = photoPath('Молодые почки сосны.jpg');
+    expect(a).toMatch(/^photos\/[a-z0-9]+\.jpg$/);
+    expect(a).not.toBe(photoPath('Скален дъб – жълъд 4.jpg'));
   });
 });

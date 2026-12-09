@@ -5,9 +5,18 @@ around the city and in Saxon Switzerland as I can, without finding out about the
 or the snowflake meadows a week too late.
 
 It is a small web app I install on my phone. It lists what is in season this week and next week,
-ranks it by a few factors I can see and change (season, nature, weather, my own rating), and
-sends me a short digest every Friday evening plus the odd alert when the weather looks right for
-something rare: a sea of clouds, a toad night, the first frost, fireflies.
+ranks it by a few factors I can see and change (season, nature, weather, how popular a place
+is), and sends me a short digest every Friday evening plus the odd alert when the weather looks
+right for something rare: a sea of clouds, a toad night, the first frost, fireflies, icicles.
+
+I go hiking every Sunday, so on Saturday evening it also sends the three places that look best
+for the next day. The same list is behind the "This Sunday" button on the week page, with a
+filter for places I have not been to yet. What is in season counts most, then how popular the
+place is (Wikipedia page views over the last year), then the weather there. Places that are
+closed that day go to the bottom.
+
+The weather page under More shows, day by day, why a sea of clouds (or a toad night, frost,
+icicles) is or is not likely: every hour against every threshold.
 
 It does not tell me where to go. It shows the list and the reasons, and I pick.
 
@@ -36,9 +45,12 @@ npm run fetch:trees       # Dresden city trees, natural monuments, valuable tree
 npm run fetch:osm         # region outline, checks place coordinates against OpenStreetMap
 npm run fetch:paintings   # small copies of the public domain paintings
 npm run draw:trees        # redraws the tree icons
+npm run fetch:photos      # Commons photos named in the YAML: checks licenses, crops to 4:3
+npm run fetch:popularity  # Wikipedia page views per place (the refresh job does this monthly)
 npm run job:refresh       # iNaturalist season windows
 DRY_RUN=1 FORCE=1 npm run job:digest   # prints the Friday digest instead of sending it
 DRY_RUN=1 FORCE=1 npm run job:alerts   # same for tonight's alerts
+DRY_RUN=1 FORCE=1 npm run job:sunday   # same for the Sunday picks; SUNDAY_FROM=2027-03-20 for another weekend
 ```
 
 ## Deploying
@@ -58,6 +70,7 @@ The scheduled jobs need these, under Settings → Secrets and variables → Acti
 | `VAPID_PUBLIC_KEY`   | variable | Web Push public key; also built into the app              |
 | `ORS_KEY`            | variable | openrouteservice key; without it routes come from BRouter |
 | `DIGEST_LANG`        | variable | `en`, `de` or `tr`                                        |
+| `MIST_API`           | variable | weather API for the jobs; leave unset for the default     |
 
 VAPID keys: `npx web-push generate-vapid-keys`.
 
@@ -68,6 +81,19 @@ sync to the other devices, so on the PC settings shows the whole list; copy it i
 `PUSH_SUBSCRIPTION` and run the "Test push" workflow. If a device stops getting notifications
 (the job log says "gone"), turn them on again there and copy the list again.
 
+## Weather
+
+Weather comes through the API of my other app, mist (github.com/exchangel/mist-weather), a
+Cloudflare Worker that asks Open-Meteo and Bright Sky (DWD warnings) and caches the answer for
+half an hour, so the phone, the jobs and mist share one copy. If it does not answer within a few
+seconds, the app and the jobs ask Open-Meteo directly, so nothing breaks when the Worker is down.
+`VITE_MIST_API` (app) and `MIST_API` (jobs) change the address; an empty value turns it off.
+
+The Sunday picks run on Saturday between 18:00 and 22:00 Berlin time, every 20 minutes, and send
+once. The server cannot know which places I have been to, because check-ins are only stored
+encrypted. So the notification lists the overall top three, and the list it opens on the phone
+is filtered to places I have not been to.
+
 The Friday digest is scheduled at 16:00 and 17:00 UTC, because cron on GitHub runs in UTC and
 Berlin switches between UTC+1 and UTC+2. Only the run that lands in the 18:00 Berlin hour sends.
 The weekly data refresh writes a small commit every week, which also keeps GitHub from disabling
@@ -75,7 +101,7 @@ the scheduled workflows (it does that after 60 days without activity in a public
 
 ## Sync
 
-Checks, notes and ratings stay on the device in IndexedDB. To get them from the PC
+Checks and notes stay on the device in IndexedDB. To get them from the PC
 to the phone the app writes one encrypted file to a secret GitHub Gist: PBKDF2-SHA256 with
 600,000 iterations, AES-GCM, a new IV for every write. The token (a classic token with only the
 `gist` scope, or a fine-grained one with "Gists" read and write) and the passphrase are typed in

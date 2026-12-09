@@ -1,4 +1,4 @@
-import type { Event, Window } from './schema';
+import type { Event, OpenPeriod, Place, Window } from './schema';
 
 // Plain calendar days, no time zones: an ISO date maps to a day number since 1970-01-01 UTC.
 export function dayNum(iso: string): number {
@@ -134,4 +134,39 @@ export function windowScore(r: Range | null, date: string, p: WindowParams): Win
 export function yearFraction(iso: string): number {
   const y = Number(iso.slice(0, 4));
   return (dayNum(iso) - dayNum(`${y}-01-01`)) / (dayNum(`${y + 1}-01-01`) - dayNum(`${y}-01-01`));
+}
+
+export interface OpenState {
+  open: boolean;
+  // Why not, or the period that applies: shown as "Fri-Sun 10-16" or "closed until April".
+  period: OpenPeriod | null;
+  closedBy: string[]; // status notes that close it on this date (English text, for tests/logs)
+}
+
+// Whether a place can be visited on a date: inside one of its open periods (on an allowed
+// weekday) and not shut by a current status note.
+export function placeOpenOn(p: Pick<Place, 'open' | 'status'>, date: string): OpenState {
+  const closedBy = (p.status?.notes ?? [])
+    .filter((n) => n.closes && (!n.until || date <= n.until))
+    .map((n) => n.text.en);
+  let period: OpenPeriod | null = null;
+  let inPeriod = p.open.length === 0;
+  for (const o of p.open) {
+    if (!windowContains(o.window, date)) continue;
+    period = o;
+    if (!o.weekdays || o.weekdays.includes(weekday(date))) {
+      inPeriod = true;
+      break;
+    }
+  }
+  return { open: inPeriod && closedBy.length === 0, period, closedBy };
+}
+
+// The next date from `date` on (within a year) when the place is open, or null.
+export function nextOpen(p: Pick<Place, 'open' | 'status'>, date: string): string | null {
+  for (let i = 0; i < 370; i++) {
+    const d = addDays(date, i);
+    if (placeOpenOn(p, d).open) return d;
+  }
+  return null;
 }

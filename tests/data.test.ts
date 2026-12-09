@@ -10,7 +10,7 @@ describe('data files', () => {
   });
 
   it('cover every event from the plan', () => {
-    expect(bundle.events).toHaveLength(44);
+    expect(bundle.events).toHaveLength(51);
   });
 
   it('put every foraging item in the week, but not the yew', () => {
@@ -67,10 +67,9 @@ describe('data files', () => {
     for (const town of ['Bischofswerda', 'Zittau', 'Hoyerswerda']) expect(text).not.toContain(town);
   });
 
-  it('has no sky features', () => {
+  it('has no aurora features (the Perseids are the only sky event)', () => {
     const text = JSON.stringify(bundle).toLowerCase();
-    for (const word of ['aurora', 'meteor', 'kp index', 'polarlicht'])
-      expect(text).not.toContain(word);
+    for (const word of ['aurora', 'kp index', 'polarlicht']) expect(text).not.toContain(word);
   });
 });
 

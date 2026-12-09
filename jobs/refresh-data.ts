@@ -8,6 +8,7 @@ import { loadBundle as loadYaml } from '../scripts/build-data';
 import { checkRefs } from '../src/lib/schema';
 import { buildData, loadState, saveState, writeJSON } from './common';
 import { fetchSpots } from './inat-spots';
+import { fetchPopularity } from '../scripts/fetch-popularity';
 
 const API = 'https://api.inaturalist.org/v1/observations/histogram';
 const PHENOLOGY = { flowering: 13, fruiting: 14 } as const; // controlled term 12, "Flowers and Fruits"
@@ -62,9 +63,16 @@ const before = (() => {
 })();
 writeJSON('inat-windows.json', out);
 writeJSON('inat-spots.json', await fetchSpots(bundle));
+// Page views change slowly, so once a month is plenty.
+const state = loadState();
+const month = new Date().toISOString().slice(0, 7);
+if (state.lastPopularityMonth !== month) {
+  writeJSON('popularity.json', await fetchPopularity(bundle));
+  state.lastPopularityMonth = month;
+}
 // Writing the run date every week also keeps the repository active, which stops GitHub from
 // disabling the scheduled workflows after 60 days.
-saveState({ ...loadState(), lastRefresh: new Date().toISOString().slice(0, 10) });
+saveState({ ...state, lastRefresh: new Date().toISOString().slice(0, 10) });
 console.log(
   before === JSON.stringify(out, null, 1) + '\n' ? 'windows unchanged' : 'windows updated',
 );

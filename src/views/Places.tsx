@@ -1,12 +1,14 @@
 import { useState } from 'preact/hooks';
 import { activeRange, isAllYear } from '../lib/season';
 import { eventName, pick, t } from '../i18n';
-import { beautyOverrides, saveRecord, useAppState, checksFor } from '../store/state';
+import { saveRecord, useAppState, checksFor } from '../store/state';
 import {
   CheckBlock,
   CheckItem,
+  OpenBadge,
   SeasonStrip,
   Sources,
+  StatusBox,
   WarningLinks,
   eventWindowText,
   useLang,
@@ -34,6 +36,7 @@ export function Places() {
       norm(q),
     );
   const all = bundle!.places.filter(match);
+  const today = todayISO();
   return (
     <>
       <div class="head">
@@ -71,6 +74,7 @@ export function Places() {
                         )}
                       </div>
                       {p.info && <span class="where">{pick(p.info, lang)}</span>}
+                      <OpenBadge place={p} date={today} />
                       <YearLine placeId={p.id} />
                     </a>
                   </li>
@@ -81,29 +85,6 @@ export function Places() {
         );
       })}
     </>
-  );
-}
-
-function Beauty({ place }: { place: Place }) {
-  const lang = useLang();
-  useAppState();
-  const current = beautyOverrides()[place.id] ?? place.beauty;
-  return (
-    <section>
-      <h2>{t(lang, 'place.beauty')}</h2>
-      <div class="stars" role="group" aria-label={t(lang, 'place.beauty')}>
-        {[1, 2, 3, 4, 5].map((n) => (
-          <button
-            aria-pressed={n === current}
-            onClick={() =>
-              void saveRecord('rating', { place: place.id, beauty: n }, `rating_${place.id}`)
-            }
-          >
-            {n}
-          </button>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -187,6 +168,8 @@ export function PlaceView({ id }: { id: string }) {
       ))}
 
       {p.info && <p>{pick(p.info, lang)}</p>}
+
+      <StatusBox place={p} />
 
       {active.length > 0 && (
         <p>
@@ -274,8 +257,6 @@ export function PlaceView({ id }: { id: string }) {
           </ul>
         </section>
       )}
-
-      <Beauty place={p} />
 
       {p.rules && (
         <section>

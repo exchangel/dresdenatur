@@ -612,25 +612,6 @@ input[type='checkbox'] {
 }
 
 /* Trees */
-.tree-icons {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: var(--s2);
-  margin: var(--s3) 0;
-}
-.tree-icons figure {
-  margin: 0;
-  text-align: center;
-  font-size: 11.5px;
-  color: var(--ink-soft);
-}
-.tree-icons svg {
-  width: 100%;
-  max-width: 64px;
-  height: auto;
-  display: block;
-  margin: 0 auto 4px;
-}
 .tree-grid {
   list-style: none;
   padding: 0;
@@ -911,7 +892,7 @@ input[type='checkbox'] {
 }
 .photo img {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 6px;
   display: block;
@@ -1001,4 +982,217 @@ input[type='checkbox'] {
   font-size: 13px;
   color: var(--moss);
   margin-top: 4px;
+}
+
+/* Sky page: a strip of 16 days that scrolls sideways on a phone */
+.days.scroll {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: var(--s1);
+}
+.days .day {
+  flex: 0 0 48px;
+  scroll-snap-align: start;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 0;
+  font: 400 12px/1.3 var(--sans);
+  text-align: center;
+  text-decoration: none;
+}
+.days .day b {
+  display: block;
+  font: 600 16px/1.2 var(--slab);
+}
+.days .day.on {
+  border-color: var(--moss);
+  background: var(--moss-tint);
+}
+.days .day.today b {
+  text-decoration: underline 2px var(--moss);
+  text-underline-offset: 3px;
+}
+
+.sky-card {
+  border-top: 1px solid var(--line);
+  padding: var(--s4) 0;
+}
+.sky-card.likely .chip.strong,
+.sky-card.possible .chip.strong {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: var(--on-moss);
+}
+.sky-table-wrap {
+  overflow-x: auto;
+  margin: var(--s3) calc(-1 * var(--s4));
+  padding: 0 var(--s4);
+}
+.sky-table {
+  border-collapse: collapse;
+  font: 400 13px/1.3 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.sky-table th,
+.sky-table td {
+  padding: 5px 6px;
+  text-align: center;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.sky-table th:first-child,
+.sky-table td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  text-align: left;
+  white-space: normal;
+  min-width: 112px;
+  font-weight: 600;
+}
+.sky-table td.ok {
+  color: var(--moss);
+}
+.sky-table td.no {
+  color: var(--rust);
+  background: var(--rust-tint);
+}
+.sky-table th.ok {
+  color: var(--on-moss);
+  background: var(--moss);
+}
+.sky-table tr.info td {
+  color: var(--ink-soft);
+}
+.sky-later {
+  margin: var(--s4) 0;
+}
+.sky-later > summary {
+  cursor: pointer;
+  color: var(--moss);
+  font-weight: 600;
+}
+.sky-line {
+  margin: 0 0 var(--s4);
+}
+.row.warn-severe,
+.row.warn-extreme {
+  border-left: 4px solid var(--rust);
+  padding-left: var(--s3);
+}
+.row.warn-moderate {
+  border-left: 4px solid var(--amber);
+  padding-left: var(--s3);
+}
+
+/* Week: the button to the Sunday suggestions */
+.btn.sunday-btn {
+  display: inline-block;
+  margin: var(--s2) 0 var(--s3);
+  text-decoration: none;
+}
+
+/* Closed places stay in lists, greyed out, at the end */
+.row.closed > a {
+  opacity: 0.6;
+}
+
+/* Place page: opening times and what I found out about closures */
+.status {
+  margin: var(--s5) 0;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.status h2 {
+  margin-top: 0;
+}
+.status ul {
+  margin: var(--s2) 0;
+  padding-left: 1.2em;
+}
+.status li + li {
+  margin-top: var(--s2);
+}
+.status li.closed {
+  color: var(--rust);
+}
+
+/* Tree features: photos large, the drawing small beside the title. One column, so it reads on a
+   phone held in one hand; summer and winter sit side by side to compare. */
+.feats {
+  display: grid;
+  gap: var(--s4);
+  margin: var(--s4) 0;
+}
+.feat header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+.feat h3 {
+  margin: 0;
+}
+.feat-draw svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.feat-photos {
+  display: grid;
+  gap: var(--s2);
+}
+.feat-photos.n2 {
+  grid-template-columns: 1fr 1fr;
+}
+.feat-photos figure {
+  margin: 0;
+  min-width: 0;
+}
+.feat-photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  background: var(--moss-tint);
+}
+.feat-photos figcaption {
+  font-size: 13px;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+.feat-photos figcaption small {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.feat.bare svg {
+  width: 100%;
+  max-width: 96px;
+  height: auto;
+  display: block;
+}
+@media (min-width: 720px) {
+  .feats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .feat:has(.n2) {
+    grid-column: 1 / -1;
+  }
+}
+.feat-photos.n1 figcaption b {
+  display: none;
 }

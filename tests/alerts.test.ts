@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { fireflyFixture, hourly } from './fixtures/weather';
-import { fireflyNight, firstFrost, frogNight, runAlerts, seaOfClouds } from '../src/lib/alerts';
+import {
+  explainAll,
+  explainSeaOfClouds,
+  fireflyNight,
+  firstFrost,
+  frogNight,
+  iceDays,
+  runAlerts,
+  seaOfClouds,
+} from '../src/lib/alerts';
 
 describe('sea of clouds', () => {
   const foggy = { rh: 98, low: 90, mid: 5, high: 5, wind: 1, t: 2, t925: 6 };
@@ -102,5 +111,57 @@ describe('runAlerts', () => {
       '2027-03-15',
     );
     expect(out.map((a) => a.type)).toEqual(['frog_night']);
+  });
+});
+
+describe('ice days', () => {
+  // The run ends the day after the evening the alert goes out.
+  const cold = (from: string) => (d: string) => ({ t: d >= from ? -3 : 4 });
+
+  it('is likely after four freezing days', () => {
+    const h = hourly('2027-01-07', 5, cold('2027-01-07'));
+    expect(iceDays(h, '2027-01-10')).toMatchObject({ level: 'likely', values: { days: 5 } });
+  });
+  it('is possible after three', () => {
+    const h = hourly('2027-01-07', 5, cold('2027-01-09'));
+    expect(iceDays(h, '2027-01-10')?.level).toBe('possible');
+  });
+  it('needs a run, a frosty night alone is not enough', () => {
+    const h = hourly('2027-01-07', 5, cold('2027-01-10'));
+    expect(iceDays(h, '2027-01-10')).toBeNull();
+    const nights = hourly('2027-01-07', 5, (_d, hr) => ({ t: hr < 7 ? -2 : 3 }));
+    expect(iceDays(nights, '2027-01-10')).toBeNull();
+  });
+  it('counts a very cold night as a freezing day', () => {
+    const h = hourly('2027-01-07', 5, (_d, hr) => ({ t: hr < 8 ? -7 : 1 }));
+    expect(iceDays(h, '2027-01-10')?.level).toBe('likely');
+  });
+  it('stays quiet out of season', () => {
+    const h = hourly('2027-05-07', 5, () => ({ t: -3 }));
+    expect(iceDays(h, '2027-05-10')).toBeNull();
+  });
+});
+
+describe('explanations', () => {
+  it('lists every sea-of-clouds criterion with its limit', () => {
+    const v = hourly('2026-12-09', 2, () => ({ rh: 98, low: 90, mid: 50, wind: 1, t: 2, t925: 6 }));
+    const e = explainSeaOfClouds(v, v, '2026-12-09');
+    expect(e.result).toBeNull();
+    expect(e.steps.length).toBeGreaterThan(0);
+    const keys = e.steps[0].criteria.map((c) => c.key);
+    expect(keys).toEqual(expect.arrayContaining(['humidity', 'lowCloud', 'midHighCloud', 'wind']));
+    const sky = e.steps[0].criteria.find((c) => c.key === 'midHighCloud')!;
+    expect(sky.ok).toBe(false);
+    expect(e.steps[0].criteria.filter((c) => c.key !== 'midHighCloud').every((c) => c.ok)).toBe(
+      true,
+    );
+  });
+  it('marks missing data instead of saying no', () => {
+    const v = hourly('2026-12-09', 1, () => ({}));
+    const out = explainAll(
+      { valley: v, summit: v, dresden: v, firstFrostSent: false },
+      '2027-02-01',
+    );
+    expect(out.every((e) => e.noData)).toBe(true);
   });
 });

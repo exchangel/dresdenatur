@@ -28,6 +28,32 @@
     tr: Çiçek sapı uzun, açık renkli yaprak benzeri bir brakteye bağlı; bu brakte meyve salkımında da kalır.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Lustenau-Lime tree (Tilia cordata) Waeldersteig-14ASD.jpg"
+      feature: silhouette
+      season: summer
+      caption: { en: "The tree in summer", de: "Der Baum im Sommer", tr: "Ağaç yazın" }
+    - file: "Friedenslinde (Passau) im Winter 2000x3000.JPG"
+      feature: silhouette
+      season: winter
+      caption: { en: "The tree in winter", de: "Der Baum im Winter", tr: "Ağaç kışın" }
+    - file: "2020 year. Herbarium. Tilia cordata. img-013.jpg"
+      feature: leaf
+      season: summer
+      caption: { en: "Leaf in summer", de: "Blatt im Sommer", tr: "Yazın yaprak" }
+    - file: "2020-10-23 12 33 25 Little-leaf Linden leaves in autumn at the McLearen Square Shopping Center in Oak Hill, Fairfax County, Virginia.jpg"
+      feature: leaf
+      season: winter
+      caption: { en: "Leaf in autumn", de: "Blatt im Herbst", tr: "Sonbaharda yaprak" }
+    - file: "GT Small-leaved Lime.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "2026.07.27 Tilia cordata, fruit. Nature Reserve Park Dubaje Duboj Pinsk District Brest Region Belarus.jpg"
+      feature: fruit
+      caption: { en: "Fruit", de: "Frucht", tr: "Meyve" }
+    - file: "Tilia-cordata-bud.jpg"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Tilia_cordata']
 
 - id: quercus-robur
@@ -56,6 +82,32 @@
     tr: Uzun sap yaprağa değil palamuda ait. Çoğu kişi bunu ters hatırlar.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Lustenau-Quercus robur at the Staldenbach-01ASD.jpg"
+      feature: silhouette
+      season: summer
+      caption: { en: "The tree in summer", de: "Der Baum im Sommer", tr: "Ağaç yazın" }
+    - file: "Langaa egeskov rimfrost.jpg"
+      feature: silhouette
+      season: winter
+      caption: { en: "The tree in winter", de: "Der Baum im Winter", tr: "Ağaç kışın" }
+    - file: "2020 year. Herbarium. Oak. img-014.jpg"
+      feature: leaf
+      season: summer
+      caption: { en: "Leaf in summer", de: "Blatt im Sommer", tr: "Yazın yaprak" }
+    - file: "Autumn. Leaves Oak.jpg"
+      feature: leaf
+      season: winter
+      caption: { en: "Leaf in autumn", de: "Blatt im Herbst", tr: "Sonbaharda yaprak" }
+    - file: "Quercus-robur-bark.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Quercus robur 3 RF.jpg"
+      feature: fruit
+      caption: { en: "Fruit", de: "Frucht", tr: "Meyve" }
+    - file: "Quercus-robur-buds.JPG"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Quercus_robur']
 
 - id: quercus-petraea
@@ -81,6 +133,32 @@
     tr: Saplı meşenin ayna görüntüsü.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Traubeneiche Albshausen.jpg"
+      feature: silhouette
+      season: summer
+      caption: { en: "The tree in summer", de: "Der Baum im Sommer", tr: "Ağaç yazın" }
+    - file: "Traubeneiche GF-068 in Strasshof - Winter.jpg"
+      feature: silhouette
+      season: winter
+      caption: { en: "The tree in winter", de: "Der Baum im Winter", tr: "Ağaç kışın" }
+    - file: "Leaf & light.jpg"
+      feature: leaf
+      season: summer
+      caption: { en: "Leaf in summer", de: "Blatt im Sommer", tr: "Yazın yaprak" }
+    - file: "Praha, Smíchov, Skalka, dubová ratolest.JPG"
+      feature: leaf
+      season: winter
+      caption: { en: "Leaf in autumn", de: "Blatt im Herbst", tr: "Sonbaharda yaprak" }
+    - file: "Quercus petraea bark.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Скален дъб – жълъд 4.jpg"
+      feature: fruit
+      caption: { en: "Fruit", de: "Frucht", tr: "Meyve" }
+    - file: "2013-04-02 1 Quercus-petraea-buds.JPG"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Quercus_petraea', general]
 
 - id: fagus-sylvatica
@@ -109,6 +187,32 @@
     tr: Ölü yaprakları kış boyunca tutmaya marsesans denir; en çok fidanlarda görülür.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Rotbuche Fagus sylvatica Rotbuchenstr. 55 Muenchen-1.jpg"
+      feature: silhouette
+      season: summer
+      caption: { en: "The tree in summer", de: "Der Baum im Sommer", tr: "Ağaç yazın" }
+    - file: "Fagus sylvatica - leafless.JPG"
+      feature: silhouette
+      season: winter
+      caption: { en: "The tree in winter", de: "Der Baum im Winter", tr: "Ağaç kışın" }
+    - file: "Neuchâtel Herbarium - Fagus sylvatica - NEU000099978.jpg"
+      feature: leaf
+      season: summer
+      caption: { en: "Leaf in summer", de: "Blatt im Sommer", tr: "Yazın yaprak" }
+    - file: "Beech (Fagus sylvatica) autumn leaves (8251708423).jpg"
+      feature: leaf
+      season: winter
+      caption: { en: "Leaf in autumn", de: "Blatt im Herbst", tr: "Sonbaharda yaprak" }
+    - file: "Ruhland, Brauhausplatz, Rotbuche hinter Bahnhofstr. 25, Rinde, Winter, 01.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Vrucht van een beuk (Fagus sylvatica) 20-06-2023 (d.j.b.).jpg"
+      feature: fruit
+      caption: { en: "Fruit", de: "Frucht", tr: "Meyve" }
+    - file: "Fagus sylvatica bud.jpg"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Fagus_sylvatica']
 
 - id: acer-platanoides
@@ -137,6 +241,32 @@
     tr: Meyvesi, düşerken dönen bir çift kanatlı tohum.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Acer platanoides Marki 2.JPG"
+      feature: silhouette
+      season: summer
+      caption: { en: "The tree in summer", de: "Der Baum im Sommer", tr: "Ağaç yazın" }
+    - file: "Berlin Schillerpark lub 2025-03-18 Spitz-Ahorn.jpg"
+      feature: silhouette
+      season: winter
+      caption: { en: "The tree in winter", de: "Der Baum im Winter", tr: "Ağaç kışın" }
+    - file: "2020 year. Herbarium. Acer platanoides. img-012.jpg"
+      feature: leaf
+      season: summer
+      caption: { en: "Leaf in summer", de: "Blatt im Sommer", tr: "Yazın yaprak" }
+    - file: "Acer leaves in autumn. Adaxial side.jpg"
+      feature: leaf
+      season: winter
+      caption: { en: "Leaf in autumn", de: "Blatt im Herbst", tr: "Sonbaharda yaprak" }
+    - file: "Acer platanoides bark Bgd.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Acer platanoides fruit kz.jpg"
+      feature: fruit
+      caption: { en: "Fruit", de: "Frucht", tr: "Meyve" }
+    - file: "Knoppen van een esdoorn (Acer platanoides). 03-04-2023 (d.j.b.).jpg"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Acer_platanoides']
 
 - id: acer-pseudoplatanus
@@ -165,6 +295,32 @@
     tr: Pseudoplatanus "sahte çınar" demek; yaprakları ve kabuğu çınara benziyor.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Wasdale Tree under Kirk Fell Lake District 2025 01.jpg"
+      feature: silhouette
+      season: summer
+      caption: { en: "The tree in summer", de: "Der Baum im Sommer", tr: "Ağaç yazın" }
+    - file: "Liebenfels Gößeberg Gummiwiese entlaubter Bergahornbaum 15032019 6110.jpg"
+      feature: silhouette
+      season: winter
+      caption: { en: "The tree in winter", de: "Der Baum im Winter", tr: "Ağaç kışın" }
+    - file: "Acer pseudoplatanus leaves with disease.jpg"
+      feature: leaf
+      season: summer
+      caption: { en: "Leaf in summer", de: "Blatt im Sommer", tr: "Yazın yaprak" }
+    - file: "Baden-Baden-Herbstlaub-650-Acer pseudoplatanus-Bergahorn-2017-gje.jpg"
+      feature: leaf
+      season: winter
+      caption: { en: "Leaf in autumn", de: "Blatt im Herbst", tr: "Sonbaharda yaprak" }
+    - file: "Acer pseudoplatanus bark Siemianowice.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Acer pseudoplatanus5 ies.jpg"
+      feature: fruit
+      caption: { en: "Fruit", de: "Frucht", tr: "Meyve" }
+    - file: "Acer pseudoplatanus buds 01.jpg"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Acer_pseudoplatanus']
 
 - id: betula-pendula
@@ -193,6 +349,32 @@
     tr: Öncü bir ağaç; çıplak ya da yanmış toprakta ilk büyüyenlerden.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Haltern am See, Westruper Heide, Solitärbaum -- 2025 -- 8748.jpg"
+      feature: silhouette
+      season: summer
+      caption: { en: "The tree in summer", de: "Der Baum im Sommer", tr: "Ağaç yazın" }
+    - file: "Ilsfeld - Schozach - Schozacher Höhe - Birke vor Sonnenuntergangs-Himmel (1).jpg"
+      feature: silhouette
+      season: winter
+      caption: { en: "The tree in winter", de: "Der Baum im Winter", tr: "Ağaç kışın" }
+    - file: "2020 year. Herbarium. Betula. img-025.jpg"
+      feature: leaf
+      season: summer
+      caption: { en: "Leaf in summer", de: "Blatt im Sommer", tr: "Yazın yaprak" }
+    - file: "Autumn sun on Betula pendula.jpg"
+      feature: leaf
+      season: winter
+      caption: { en: "Leaf in autumn", de: "Blatt im Herbst", tr: "Sonbaharda yaprak" }
+    - file: "Bark of a birch (39179702445).jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Silver Birch (Betula pendula) catkins (4022370298).jpg"
+      feature: fruit
+      caption: { en: "Fruit", de: "Frucht", tr: "Meyve" }
+    - file: "Leaf bud of Sliver Birch (Betula pendula) showing imbricate cataphylls 5419.jpg"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Betula_pendula']
 
 - id: aesculus-hippocastanum
@@ -218,6 +400,32 @@
     tr: Kestaneleri hafif zehirli ve yenmez. Yenen kestane başka bir ağaç, Castanea sativa.
   toxic: true
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Galway Nature.jpg"
+      feature: silhouette
+      season: summer
+      caption: { en: "The tree in summer", de: "Der Baum im Sommer", tr: "Ağaç yazın" }
+    - file: "Зимний каштан (Horse-chestnut tree in winter) (6008579564).jpg"
+      feature: silhouette
+      season: winter
+      caption: { en: "The tree in winter", de: "Der Baum im Winter", tr: "Ağaç kışın" }
+    - file: "2020 year. Herbarium. Aesculus. img-001.jpg"
+      feature: leaf
+      season: summer
+      caption: { en: "Leaf in summer", de: "Blatt im Sommer", tr: "Yazın yaprak" }
+    - file: "Autumn leaves Все краски осени Aesculus hippocastanum Каштан конский 02.jpg"
+      feature: leaf
+      season: winter
+      caption: { en: "Leaf in autumn", de: "Blatt im Herbst", tr: "Sonbaharda yaprak" }
+    - file: "Aesculus Hippocastanum bark - 1.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Gebarsten bolster van een paardenkastanje (Aesculus) 13-10-2022 (d.j.b.) 02.jpg"
+      feature: fruit
+      caption: { en: "Fruit", de: "Frucht", tr: "Meyve" }
+    - file: "Zwellende bladknop van een witte paardenkastanje (Aesculus hippocastanum) 16-03-2022. (d.j.b).jpg"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Aesculus_hippocastanum', general]
 
 - id: platanus-hispanica
@@ -243,6 +451,32 @@
     tr: Doğu çınarı ile Amerikan çınarının melezi; şehir havasına çok dayanıklı.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Canal du Midi, Villeneuve-lès-Béziers 02.jpg"
+      feature: silhouette
+      season: summer
+      caption: { en: "The tree in summer", de: "Der Baum im Sommer", tr: "Ağaç yazın" }
+    - file: "Bare London planetree (Platanus × hispanica) in winter, Campo dos Mártires da Pátria, Lisbon, Portugal julesvernex2.jpg"
+      feature: silhouette
+      season: winter
+      caption: { en: "The tree in winter", de: "Der Baum im Winter", tr: "Ağaç kışın" }
+    - file: "Platanus × hispanica leaf Franciszkańskie Housing Estate Katowice Poland.jpg"
+      feature: leaf
+      season: summer
+      caption: { en: "Leaf in summer", de: "Blatt im Sommer", tr: "Yazın yaprak" }
+    - file: "London plane tree (Platanus × hispanica) leaf on playground floor, Jardim Marquês de Marialva, Lisbon, Portugal julesvernex2.jpg"
+      feature: leaf
+      season: winter
+      caption: { en: "Leaf in autumn", de: "Blatt im Herbst", tr: "Sonbaharda yaprak" }
+    - file: "Siemianowice Platanus × hispanica bark.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Platanus fruit 2.JPG"
+      feature: fruit
+      caption: { en: "Fruit", de: "Frucht", tr: "Meyve" }
+    - file: "Platanus ×hispanica bud, top view.jpg"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/London_plane']
 
 - id: fraxinus-excelsior
@@ -271,6 +505,32 @@
     tr: Hymenoscyphus fraxineus mantarının neden olduğu dişbudak geriye ölümü birçok ağacı öldürüyor.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "PermaLiv Pilegrimsleden Balke-Hoff 30-07-21 02.jpg"
+      feature: silhouette
+      season: summer
+      caption: { en: "The tree in summer", de: "Der Baum im Sommer", tr: "Ağaç yazın" }
+    - file: "Bare tree and cross at Prästtorp graveyard, Brastad.jpg"
+      feature: silhouette
+      season: winter
+      caption: { en: "The tree in winter", de: "Der Baum im Winter", tr: "Ağaç kışın" }
+    - file: "2020 year. Herbarium. Fraxinus. img-008.jpg"
+      feature: leaf
+      season: summer
+      caption: { en: "Leaf in summer", de: "Blatt im Sommer", tr: "Yazın yaprak" }
+    - file: "Toten-høsttrær 04.jpg"
+      feature: leaf
+      season: winter
+      caption: { en: "Leaf in autumn", de: "Blatt im Herbst", tr: "Sonbaharda yaprak" }
+    - file: "GT Ash.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "2020 year. Herbarium. Fraxinus. img-040.jpg"
+      feature: fruit
+      caption: { en: "Fruit", de: "Frucht", tr: "Meyve" }
+    - file: "Knoppen van een es (Fraxinus excelsior). 03-03-2026. (actm.) 01.jpg"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Fraxinus_excelsior']
 
 - id: sorbus-aucuparia
@@ -296,6 +556,32 @@
     tr: Yaklaşık 60 kuş türü bu meyveleri yer. Latince adı, kuş yakalamak için yem olarak kullanılmasından geliyor.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Sorbus aucuparia on Red Square - Efremov, Russia.jpg"
+      feature: silhouette
+      season: summer
+      caption: { en: "The tree in summer", de: "Der Baum im Sommer", tr: "Ağaç yazın" }
+    - file: "Red&White+.JPG"
+      feature: silhouette
+      season: winter
+      caption: { en: "The tree in winter", de: "Der Baum im Winter", tr: "Ağaç kışın" }
+    - file: "2020 year. Herbarium. Sorbus aucuparia. img-013.jpg"
+      feature: leaf
+      season: summer
+      caption: { en: "Leaf in summer", de: "Blatt im Sommer", tr: "Yazın yaprak" }
+    - file: "Autumn. Leaves - Sorbus aucuparia.jpg"
+      feature: leaf
+      season: winter
+      caption: { en: "Leaf in autumn", de: "Blatt im Herbst", tr: "Sonbaharda yaprak" }
+    - file: "Lenticels on Rowan bark, Chapeltoun, North Ayrshire.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "20250823 Sorbus aucuparia rowan jarzębina Katowice.jpg"
+      feature: fruit
+      caption: { en: "Fruit", de: "Frucht", tr: "Meyve" }
+    - file: "Sorbus aucuparia - borlhons 2.jpg"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Sorbus_aucuparia']
 
 - id: picea-abies
@@ -321,6 +607,22 @@
     tr: Kuraklık ve kabuk böcekleri Sächsische Schweiz'da geniş alanlarda ladinleri kuruttu.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Skiläufer Böhringer.JPG"
+      feature: silhouette
+      caption: { en: "The whole tree", de: "Der ganze Baum", tr: "Ağacın bütünü" }
+    - file: "Picea abies needles in Väsmestorp 2024-10-29 (0261).jpg"
+      feature: leaf
+      caption: { en: "Needles", de: "Nadeln", tr: "İğne yaprakları" }
+    - file: "Bark of Picea abies.JPG"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Picea abies (cultivated), hanging pine cones.jpg"
+      feature: fruit
+      caption: { en: "Cone", de: "Zapfen", tr: "Kozalak" }
+    - file: "Picea buds opening.jpg"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Picea_abies', general]
 
 - id: abies-alba
@@ -346,6 +648,19 @@
     tr: Kozalaklar tohumları bırakmak için ağaçta dağılır; bu yüzden yerde bütün bir göknar kozalağı neredeyse hiç bulunmaz.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Riesentanne Stammfuß 2013-09-29.jpg"
+      feature: silhouette
+      caption: { en: "The whole tree", de: "Der ganze Baum", tr: "Ağacın bütünü" }
+    - file: "The very first (5167366641).jpg"
+      feature: leaf
+      caption: { en: "Needles", de: "Nadeln", tr: "İğne yaprakları" }
+    - file: "Abies alba bark Silesian Beskids.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Abies alba cones Goc.jpg"
+      feature: fruit
+      caption: { en: "Cone", de: "Zapfen", tr: "Kozalak" }
   sources: ['https://en.wikipedia.org/wiki/Abies_alba', general]
 
 - id: pinus-sylvestris
@@ -371,6 +686,22 @@
     tr: Sächsische Schweiz'da toprağın çok az olduğu kumtaşı tepelerde yetişir.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Delleboersterheide, natuurgebied van het It Fryske Gea. 25-12-2019. (actm.) 10.jpg"
+      feature: silhouette
+      caption: { en: "The whole tree", de: "Der ganze Baum", tr: "Ağacın bütünü" }
+    - file: "Raindrops on pine needles in Tuntorp.jpg"
+      feature: leaf
+      caption: { en: "Needles", de: "Nadeln", tr: "İğne yaprakları" }
+    - file: "Pinus sylvestris bark 2025.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Pinus sylvestris young female cone - Keila.jpg"
+      feature: fruit
+      caption: { en: "Cone", de: "Zapfen", tr: "Kozalak" }
+    - file: "Молодые почки сосны обыкновенной со смолой крупным планом.jpg"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Pinus_sylvestris', general]
 
 - id: larix-decidua
@@ -396,6 +727,29 @@
     tr: İğnelerini döken bir iğne yapraklı. Düşmeden önce parlak sarıya döner.
   toxic: false
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "L'A de Bran, (1798 m) Val d'Anniviers. Europese larix (Larix decidua) 03.JPG"
+      feature: silhouette
+      season: summer
+      caption: { en: "The tree in summer", de: "Der Baum im Sommer", tr: "Ağaç yazın" }
+    - file: "Mont de Sëuc Saslonch y lëns de leresc pudejé.jpg"
+      feature: silhouette
+      season: winter
+      caption: { en: "The tree in winter", de: "Der Baum im Winter", tr: "Ağaç kışın" }
+    - file: "Larix decidua needles and male cones.JPG"
+      feature: leaf
+      season: summer
+      caption: { en: "Needles in summer", de: "Nadeln im Sommer", tr: "Yazın iğne yaprakları" }
+    - file: "The Golden forest by Giles Laurent.jpg"
+      feature: leaf
+      season: winter
+      caption: { en: "Needles in autumn", de: "Nadeln im Herbst", tr: "Sonbaharda iğne yaprakları" }
+    - file: "Bark of the European Larch (Larix decidua), Weimar, Germany, March 24th 2018 02.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Larix decidua cone Mercantour.jpg"
+      feature: fruit
+      caption: { en: "Cone", de: "Zapfen", tr: "Kozalak" }
   sources: ['https://en.wikipedia.org/wiki/Larix_decidua', general]
 
 - id: taxus-baccata
@@ -421,4 +775,20 @@
     tr: Kırmızı etli kısım dışında her yeri zehirli; içindeki tohum da zehirli. Tadına bakma.
   toxic: true
   icons: [leaf, silhouette, bark, fruit, bud]
+  photos:
+    - file: "Yew tree at Peterchurch - geograph.org.uk - 1758440.jpg"
+      feature: silhouette
+      caption: { en: "The whole tree", de: "Der ganze Baum", tr: "Ağacın bütünü" }
+    - file: "Taxus baccata-3-bsi-yercaud-salem-India.JPG"
+      feature: leaf
+      caption: { en: "Needles", de: "Nadeln", tr: "İğne yaprakları" }
+    - file: "Taxus baccata bark Siemianowice 2.jpg"
+      feature: bark
+      caption: { en: "Bark", de: "Rinde", tr: "Kabuk" }
+    - file: "Taxus baccata MHNT.jpg"
+      feature: fruit
+      caption: { en: "Seed with red aril", de: "Samen mit rotem Samenmantel", tr: "Kırmızı tohum kabuğuyla tohum" }
+    - file: "Taxus-baccata-renuevos.jpg"
+      feature: bud
+      caption: { en: "Bud", de: "Knospe", tr: "Tomurcuk" }
   sources: ['https://en.wikipedia.org/wiki/Taxus_baccata']

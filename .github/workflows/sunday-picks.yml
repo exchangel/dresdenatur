@@ -1,0 +1,77 @@
+name: Sunday picks
+
+# Saturday evening in Berlin: the best places for Sunday's hike, to the phone. Same retry scheme
+# as the daily alerts: every 20 minutes from 16:00 to 21:40 UTC, the script only runs between
+# 18:00 and 22:59 Berlin time, and a cache marker stops the later runs once one has succeeded.
+on:
+  schedule:
+    - cron: '0,20,40 16-21 * * 6'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Run now, whatever the day and time
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jobs
+
+jobs:
+  picks:
+    runs-on: ubuntu-latest
+    steps:
+      - id: gate
+        name: Check the time and whether this Saturday's run already happened
+        run: |
+          echo "day=$(TZ=Europe/Berlin date +%F)" >> "$GITHUB_OUTPUT"
+          hour=$(TZ=Europe/Berlin date +%-H)
+          dow=$(TZ=Europe/Berlin date +%u)
+          if [ "${{ inputs.force }}" = "true" ] || { [ "$dow" -eq 6 ] && [ "$hour" -ge 18 ] && [ "$hour" -le 22 ]; }; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+      - id: done
+        if: steps.gate.outputs.go == 'true' && !inputs.force
+        uses: actions/cache/restore@v4
+        with:
+          path: .sunday-done
+          key: sunday-done-${{ steps.gate.outputs.day }}
+          lookup-only: true
+      - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
+        run: npm ci && npm run data
+      - id: run
+        if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
+        run: npm run job:sunday
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+          DIGEST_LANG: ${{ vars.DIGEST_LANG }}
+          VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
+      - name: Commit job state
+        if: always() && steps.run.conclusion != 'skipped'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/build-data/job-state.json 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "Record Sunday picks" && git pull --rebase --autostash && git push; }
+      - if: steps.run.outcome == 'success'
+        run: echo done > .sunday-done
+      - if: steps.run.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .sunday-done
+          key: sunday-done-${{ steps.gate.outputs.day }}

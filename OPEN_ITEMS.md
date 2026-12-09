@@ -13,7 +13,6 @@ Things I could not verify or decide yet. Each one says what is known and what to
   with a key. The openrouteservice docs I read do not list `foot-hiking` by name, only `foot-*`.
 - **GPX in mapy.com.** The file is plain GPX 1.1 with a track and waypoints. Open one in
   mapy.com to be sure.
-- **Beauty ratings.** Every place starts at 3. Rate them in the app; the ratings sync.
 
 ## Data
 
@@ -31,8 +30,6 @@ Things I could not verify or decide yet. Each one says what is known and what to
 - **Red panda day.** Which zoo? The brief only says 2026 was 27 September. No place is set.
 - **Fish harvest and forest festival.** Probably Moritzburg, but not confirmed. No place is set.
 - **Feeding animals in Bischofswerda, Zittau, Hoyerswerda.** Not confirmed, so not in the app.
-- **Obere Schleuse.** No public transport stop with coordinates; it is a long walk from the
-  Kirnitzsch valley buses. Add the right bus stop.
 - **Königsbrücker Heide.** The coordinates are an information board on the west side from
   OpenStreetMap. A better entry point would help.
 - **Fireflies.** No fixed spot yet. Also the English Wikipedia has no article on _Lamprohiza
@@ -66,10 +63,11 @@ The hairy leaf edge of the beech from the brief was not in the article and was l
 
 ## Seasons of places
 
-- Boat seasons on the Obere Schleuse and through the Edmundsklamm are set to April to October as
-  a guess. Wikipedia only says "summer months" for the Obere Schleuse and nothing about the
-  Edmundsklamm season. Check the operators before relying on the dates.
-- Heather bloom in the Königsbrücker Heide is not in the app: I found no source for it.
+- The Obere Schleuse boats start at Easter (28 March 2027). The end in October is still a guess.
+- Edmundsklamm boats: 1 April to 1 November comes from the Hřensko timetable PDF. Check that
+  2027 is the same once it is published.
+- Heather bloom in the Königsbrücker Heide rests on a Wikipedia photo caption and a page about
+  heather bloom in a nearby heath. Good enough to show, but check the timing on site.
 - The sea of fog card is not shown as a row in the week; the evening alert announces it.
 
 ## Alert thresholds
@@ -77,6 +75,29 @@ The hairy leaf edge of the beech from the brief was not in the article and was l
 All numbers in `src/lib/config.ts` are starting guesses. After a season of "seen it / didn't see
 it" answers, compare them with the alert log (`public/build-data/alerts-log.json`) and adjust.
 The toad night rule in particular has no sourced number (NABU only says mild and rainy).
+
+## Checked on 9 December 2026, still open
+
+I went through every place for opening times, Sunday transport and closures (national park
+closures list, park FAQ of 8 December, VVO line timetables valid from 13 December, RVSOE ferry
+timetable). What I could not settle:
+
+- **Amselfall.** Not named on the national park closures list or in the FAQ. The place note says
+  "check on site" until I know.
+- **Kromlau on a Sunday.** Train to Weißwasser is fine; I found no confirmed Sunday bus on to
+  Kromlau. Check the VVO/ZVON timetable before the rhododendron weekend.
+- **Weißeritztalbahn in winter.** The winter timetable for Freital-Hainsberg to Rabenau was not
+  readable; check it before going to the Rabenauer Grund by train.
+- **Elbe boats 2027.** The Sächsische Dampfschiffahrt timetable for 2027 is not out yet, so the
+  start of the boat season is last year's.
+- **Christmas tree cutting.** The date (third Advent, Ottomühle, cash only) is sourced, the
+  hours are not.
+- **S3 after 13 December.** Dresden–Tharandt keeps running; Tharandt–Freiberg does not. Watch for
+  more short closures.
+- **Tree photos.** No good free photo yet for the winter buds of silver fir and larch; those two
+  cards show the drawing only.
+- **Sunday picks on the phone** do not know which places I have been to, because check-ins are
+  encrypted. The notification gives the overall top three; the list it opens is filtered.
 
 ## Calibration
 

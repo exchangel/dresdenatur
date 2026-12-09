@@ -315,7 +315,7 @@ export function Settings() {
       <section>
         <h2>{t(lang, 'settings.weights')}</h2>
         <p class="muted">{t(lang, 'settings.weightsHint')}</p>
-        {(['window', 'nature', 'weather', 'beauty'] as const).map((k) => (
+        {(['window', 'nature', 'weather', 'popularity'] as const).map((k) => (
           <label class="field">
             {t(lang, `factor.${k}` as Key)}: {w[k]}
             <input

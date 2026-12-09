@@ -1,6 +1,5 @@
 # Places and the small things worth seeing inside them (children).
 # Coordinates and osm_id come from OpenStreetMap; `npm run fetch:osm` checks they still match.
-# beauty is my own 1-5 rating. Everything starts at 3 and gets changed in the app.
 
 - id: bastei
   name: { en: Bastei, de: Bastei, tr: Bastei }
@@ -10,7 +9,29 @@
   start_stops:
     - { name: 'Kurort Rathen (S1) + ferry', coords: [50.95673, 14.07557], osm_id: node/2731457306 }
     - { name: 'Bastei (bus 237)', coords: [50.96545, 14.0661], osm_id: node/8345336018 }
-  beauty: 3
+  wiki_articles:
+    - de:Bastei (Fels)
+    - en:Bastei
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: After the storm of 31 July 2026 the path between the Basteiweg and the Felsenbühne ticket office is still closed. The Malerweg goes via the Basteiweg and Kurort Rathen. Amselgrund, Schwedenlöcher and Basteiweg are open again since 7 Nov 2026.
+          de: Nach dem Sturm vom 31.07.2026 ist der Weg zwischen Basteiweg und Felsenbühnenkasse weiter gesperrt. Der Malerweg führt über Basteiweg und Kurort Rathen. Amselgrund, Schwedenlöcher und Basteiweg sind seit 07.11.2026 wieder offen.
+          tr: 31 Temmuz 2026 fırtınasından sonra Basteiweg ile Felsenbühne gişesi arasındaki yol hâlâ kapalı. Malerweg, Basteiweg ve Kurort Rathen üzerinden gidiyor. Amselgrund, Schwedenlöcher ve Basteiweg 7 Kasım 2026'dan beri yeniden açık.
+      - text:
+          en: "Amselfall: the national park lists the whole Amselgrund as open, but some pages still call the waterfall closed. Check on site."
+          de: "Amselfall: Der Nationalpark führt den ganzen Amselgrund als offen, manche Seiten nennen den Wasserfall aber noch gesperrt. Vor Ort prüfen."
+          tr: "Amselfall: Milli park tüm Amselgrund’u açık gösteriyor, ama bazı sayfalar şelaleyi hâlâ kapalı diye yazıyor. Yerinde kontrol et."
+      - text:
+          en: "Amselsee: no rowing boats and no café; the Wanderrast is to reopen in 2028. The Felsenbühne plays again in 2027."
+          de: "Amselsee: keine Ruderboote und keine Einkehr; die Wanderrast soll 2028 wieder öffnen. Die Felsenbühne spielt 2027 wieder."
+          tr: "Amselsee: kayık ve kafe yok; Wanderrast'ın 2028'de yeniden açılması bekleniyor. Felsenbühne 2027'de yeniden oyun sahneliyor."
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/faq-zur-situation-in-rathen
+      - https://nationalpark-saechsische-schweiz.de/en/warnings/wegesperrungen-fuer-instandsetzungsarbeiten
+      - https://www.lust-auf-dresden.com/post/s%C3%A4chsische-schweiz-195-000-euro-schaden-beliebte-wanderrast-am-amselsee-muss-abgerissen-werden
+      - https://www.basteibruecke.de/amselfall/
   tags: [viewpoint, crowded_weekends]
   info:
     en: Sandstone rocks 194 m above the Elbe at Rathen, with the sandstone bridge and the view everyone knows.
@@ -80,7 +101,17 @@
   osm_id: node/282326809
   start_stops:
     - { name: 'Kurort Rathen (S1)', coords: [50.95673, 14.07557], osm_id: node/2731457306 }
-  beauty: 3
+  wiki_articles:
+    - de:Gamrig
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: The Gamrig car park is closed (since 17 Aug 2026). Come by S1 to Kurort Rathen.
+          de: Der Gamrigparkplatz ist gesperrt (seit 17.08.2026). Mit der S1 nach Kurort Rathen kommen.
+          tr: Gamrig otoparkı kapalı (17 Ağustos 2026'dan beri). S1 ile Kurort Rathen'e gel.
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warnings/sperrung-gamrigparkplatz
   tags: [viewpoint, quiet]
   info:
     en: Low rock (253 m) near Rathen with a short climb and a view over the Elbe valley.
@@ -102,7 +133,13 @@
   start_stops:
     - { name: 'Stadt Wehlen (S1)', coords: [50.95372, 14.03223], osm_id: node/2731039807 }
     - { name: 'Lohmen', coords: [50.98918, 13.98769], osm_id: node/253983582 }
-  beauty: 3
+  wiki_articles:
+    - de:Uttewalder Grund
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warning-category/closed-trails
   tags: [gorge, painters_way]
   info:
     en: A cool, narrow gorge of about 900 m near Lohmen with the Uttewalder rock gate in a side valley.
@@ -134,7 +171,17 @@
   start_stops:
     - { name: 'Liebethaler Grund (bus)', coords: [50.99631, 13.9572], osm_id: node/343564186 }
     - { name: 'Lohmen', coords: [50.98918, 13.98769], osm_id: node/253983582 }
-  beauty: 3
+  wiki_articles:
+    - de:Liebethaler Grund
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: Forestry work in the Liebethaler Wäldchen next to the valley (since 11 Oct 2026). Follow the signs on site.
+          de: Waldpflegearbeiten im Liebethaler Wäldchen neben dem Grund (seit 11.10.2026). Der Beschilderung vor Ort folgen.
+          tr: Vadinin yanındaki Liebethaler Wäldchen'de orman bakım çalışması var (11 Ekim 2026'dan beri). Yerindeki tabelalara uy.
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warnings/waldpflegearbeiten-im-bereich-liebethaler-waeldchen-2
   tags: [valley, painters_way]
   info:
     en: The Wesenitz valley between Lohmen and Liebethal, where the Painters' Way starts.
@@ -171,7 +218,18 @@
   osm_id: way/43896756
   start_stops:
     - { name: 'Porschdorf (Kr Pirna)', coords: [50.94318, 14.1383], osm_id: node/3653183091 }
-  beauty: 3
+  wiki_articles:
+    - de:Polenz (Fluss)
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: A trail between Waltersdorf and Porschdorf is closed (since 14 Apr 2026). The Polenztal and the Waltersdorfer Mühle are open again since 14 Aug 2026.
+          de: Ein Weg zwischen Waltersdorf und Porschdorf ist gesperrt (seit 14.04.2026). Polenztal und Waltersdorfer Mühle sind seit 14.08.2026 wieder offen.
+          tr: Waltersdorf ile Porschdorf arasındaki bir yol kapalı (14 Nisan 2026'dan beri). Polenztal ve Waltersdorfer Mühle 14 Ağustos 2026'dan beri yeniden açık.
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warnings/closure-between-waltersdorf-and-porschdorf
+      - https://nationalpark-saechsische-schweiz.de/en/warning-category/closed-trails
   tags: [valley, spring_flowers]
   info:
     en: The Polenz runs 31 km and cuts a canyon-like lower valley. Near the Bockmühle there is a large wild population of spring snowflakes.
@@ -201,7 +259,18 @@
   osm_id: node/251874843
   start_stops:
     - { name: 'Königstein (S1) + ferry', coords: [50.91938, 14.07833], osm_id: node/2733379605 }
-  beauty: 3
+  wiki_articles:
+    - de:Lilienstein
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: Bus 253 to the Ebenheit car park runs at weekends only from 26 Mar to 31 Oct. In winter take the S1 to Königstein and the ferry to Halbestadt, which runs every day.
+          de: Der Bus 253 zur Ebenheit fährt am Wochenende nur vom 26.03. bis 31.10. Im Winter mit der S1 nach Königstein und mit der Fähre nach Halbestadt, die täglich fährt.
+          tr: Ebenheit'a giden 253 otobüsü hafta sonları yalnızca 26 Mart–31 Ekim arası çalışıyor. Kışın S1 ile Königstein'a, oradan her gün çalışan feribotla Halbestadt'a geç.
+    sources:
+      - https://www.rvsoe.de/fileadmin/user_upload/01_fahrplan/pdf/GVF.pdf
+      - https://www.vvo-online.de/de/fahrplan/fahrplanbuch/linien?line=253
   tags: [table_mountain, viewpoint]
   info:
     en: The only table mountain on the right bank of the Elbe (415 m) and the symbol of the national park. On top are two obelisks, the remains of a medieval castle and views on every side.
@@ -286,7 +355,13 @@
   osm_id: node/251814135
   start_stops:
     - { name: 'Königstein (S1)', coords: [50.91938, 14.07833], osm_id: node/2733379605 }
-  beauty: 3
+  wiki_articles:
+    - de:Pfaffenstein
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warning-category/closed-trails
   tags: [table_mountain, rock_needle]
   info:
     en: Table mountain (435 m) south of Königstein, called "Saxon Switzerland in miniature". On a plateau of about twelve hectares there is a 29 m stone tower, a mountain inn, caves, a wall some 3000 years old and, at the south tip, the Barbarine rock needle. Three ways lead up, the Nadelöhr from the north and the Klammweg and Bequemer Weg from the west, so you can go up one and down another.
@@ -399,7 +474,14 @@
   osm_id: node/251874616
   start_stops:
     - { name: 'Königstein (S1)', coords: [50.91938, 14.07833], osm_id: node/2733379605 }
-  beauty: 3
+  wiki_articles:
+    - de:Gohrisch (Berg)
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warning-category/closed-trails
+      - https://www.vvo-online.de/de/fahrplan/fahrplanbuch/linien?line=244
   tags: [table_mountain, quiet]
   info:
     en: Table mountain (448 m). First written as "Gohrischer Stein" in 1496; the summit paths date from 1886. On top there is a weather vane viewpoint, a shelter and a cave; the view takes in almost all of Saxon Switzerland.
@@ -461,7 +543,14 @@
   osm_id: node/251874900
   start_stops:
     - { name: 'Königstein (S1)', coords: [50.91938, 14.07833], osm_id: node/2733379605 }
-  beauty: 3
+  wiki_articles:
+    - de:Papststein
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warning-category/closed-trails
+      - https://www.vvo-online.de/de/fahrplan/fahrplanbuch/linien?line=244
   tags: [table_mountain, viewpoint]
   info:
     en: Table mountain (451 m) on stage 6 of the Painters' Way. A rock fall of up to 4000 m³ came down in 1972.
@@ -492,7 +581,13 @@
   start_stops:
     - { name: 'Schöna (S1)', coords: [50.87588, 14.23468], osm_id: node/2736597774 }
     - { name: 'Krippen (S1)', coords: [50.91314, 14.1602], osm_id: node/2736132837 }
-  beauty: 3
+  wiki_articles:
+    - de:Kaiserkrone (Berg)
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warning-category/closed-trails
   tags: [viewpoint, painters_way]
   info:
     en: Rock (351 m) whose three pinnacles look like a crown; it was called Kahlstein before the 19th century.
@@ -513,7 +608,13 @@
   osm_id: node/251875235
   start_stops:
     - { name: 'Schöna (S1)', coords: [50.87588, 14.23468], osm_id: node/2736597774 }
-  beauty: 3
+  wiki_articles:
+    - de:Zirkelstein
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warning-category/closed-trails
   tags: [table_mountain, viewpoint]
   info:
     en: The smallest table mountain in Saxon Switzerland (384.5 m), first written as "Circkelstein" in 1592.
@@ -540,7 +641,11 @@
   start_stops:
     - { name: 'Krippen (S1)', coords: [50.91314, 14.1602], osm_id: node/2736132837 }
     - { name: 'Schöna (S1)', coords: [50.87588, 14.23468], osm_id: node/2736597774 }
-  beauty: 3
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warning-category/closed-trails
   tags: [loop, painters_way]
   info:
     en: Loop around Krippen, Reinhardtsdorf and Schöna past places Friedrich drew. At the Kaiserkrone it runs on the Painters' Way.
@@ -558,7 +663,17 @@
     - { name: 'Bad Schandau (S1)', coords: [50.91892, 14.13893], osm_id: node/2736023837 }
     - { name: 'Ostrauer Mühle (tram)', coords: [50.93016, 14.19057], osm_id: node/273089080 }
     - { name: 'Schmilka-Hirschmühle (S1)', coords: [50.88982, 14.22858], osm_id: node/2736467689 }
-  beauty: 3
+  wiki_articles:
+    - de:Schrammsteine
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: The Wildschützensteig is closed for now (since 6 Nov 2026).
+          de: Der Wildschützensteig ist vorübergehend gesperrt (seit 06.11.2026).
+          tr: Wildschützensteig şimdilik kapalı (6 Kasım 2026'dan beri).
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warnings/wildschuetzensteig-voruebergehend-gesperrt
   tags: [ridge, viewpoint, ladders]
   info:
     en: A chain of about 80 rock towers east of Bad Schandau; the highest is the Hoher Torstein (425 m).
@@ -591,7 +706,13 @@
   start_stops:
     - { name: 'Schmilka-Hirschmühle (S1)', coords: [50.88982, 14.22858], osm_id: node/2736467689 }
     - { name: 'Beuthenfall (tram)', coords: [50.9265, 14.23786], osm_id: node/10822427173 }
-  beauty: 3
+  wiki_articles:
+    - de:Carolafelsen
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warning-category/closed-trails
   tags: [viewpoint, ladders]
   info:
     en: The Carolafelsen (458 m) is the highest point of the Affensteine. From Schmilka you go up the Heilige Stiege.
@@ -621,7 +742,18 @@
         coords: [50.92889, 14.24394],
         osm_id: node/1994116322,
       }
-  beauty: 3
+  wiki_articles:
+    - de:Kuhstall (Sächsische Schweiz)
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: "Kirnitzschtalbahn on the winter timetable until 25 Mar 2027: every 70 minutes; every 30 minutes from 26 Mar."
+          de: "Kirnitzschtalbahn bis 25.03.2027 im Winterfahrplan: alle 70 Minuten; ab 26.03. alle 30 Minuten."
+          tr: "Kirnitzschtalbahn 25.03.2027'ye kadar kış tarifesinde: 70 dakikada bir; 26 Mart'tan itibaren 30 dakikada bir."
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warning-category/closed-trails
+      - https://www.vvo-online.de/de/freizeit/historische-fahrzeuge/kirnitzschtalbahn-196.cshtml
   tags: [rock_gate, ladders]
   info:
     en: Rock gate 11 m high, 17 m wide and 24 m deep; the second largest after the Prebischtor. A narrow stair, the Himmelsleiter, leads to the top.
@@ -652,7 +784,17 @@
         coords: [50.92889, 14.24394],
         osm_id: node/1994116322,
       }
-  beauty: 3
+  wiki_articles:
+    - de:Lichtenhainer Wasserfall
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: "Kirnitzschtalbahn on the winter timetable until 25 Mar 2027: every 70 minutes; every 30 minutes from 26 Mar."
+          de: "Kirnitzschtalbahn bis 25.03.2027 im Winterfahrplan: alle 70 Minuten; ab 26.03. alle 30 Minuten."
+          tr: "Kirnitzschtalbahn 25.03.2027'ye kadar kış tarifesinde: 70 dakikada bir; 26 Mart'tan itibaren 30 dakikada bir."
+    sources:
+      - https://www.vvo-online.de/de/freizeit/historische-fahrzeuge/kirnitzschtalbahn-196.cshtml
   tags: [waterfall, tram]
   info:
     en: A small waterfall in the Kirnitzsch valley that was dammed in 1830 so it could be "switched on" for visitors.
@@ -672,7 +814,13 @@
   osm_id: node/251874654
   start_stops:
     - { name: 'Schmilka-Hirschmühle (S1)', coords: [50.88982, 14.22858], osm_id: node/2736467689 }
-  beauty: 3
+  wiki_articles:
+    - de:Großer Winterberg (Sächsische Schweiz)
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warning-category/closed-trails
   tags: [summit, forest]
   info:
     en: Highest point of the right-bank part of Saxon Switzerland (554 m). The first mountain inn opened in 1819.
@@ -705,7 +853,22 @@
         coords: [50.92889, 14.24394],
         osm_id: node/1994116322,
       }
-  beauty: 3
+  wiki_articles:
+    - de:Häntzschelstiege
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: In frost the iron rungs and rock steps can ice over; skip it on icy days.
+          de: Bei Frost können Eisenstufen und Felstritte vereisen; an glatten Tagen auslassen.
+          tr: Donda demir basamaklar ve kaya adımları buz tutabilir; buzlu günlerde gitme.
+      - text:
+          en: "Kirnitzschtalbahn on the winter timetable until 25 Mar 2027: every 70 minutes; every 30 minutes from 26 Mar."
+          de: "Kirnitzschtalbahn bis 25.03.2027 im Winterfahrplan: alle 70 Minuten; ab 26.03. alle 30 Minuten."
+          tr: "Kirnitzschtalbahn 25.03.2027'ye kadar kış tarifesinde: 70 dakikada bir; 26 Mart'tan itibaren 30 dakikada bir."
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warning-category/closed-trails
+      - https://www.vvo-online.de/de/freizeit/historische-fahrzeuge/kirnitzschtalbahn-196.cshtml
   tags: [ladders, exposed]
   flags:
     - en: Iron ladders and exposed spots. Skip it if you are afraid of heights. Ascent only.
@@ -728,7 +891,24 @@
   region: saxon_switzerland
   coords: [50.90992, 14.38757]
   osm_id: node/1682269674
-  beauty: 3
+  wiki_articles:
+    - de:Obere Schleuse
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: The trail below the Wettinweg has been closed since 24 Jun 2026 after storm damage; walk along the Wettinweg. Bus 241 reaches Hinterhermsdorf on Sundays all year.
+          de: Der Wanderweg unterhalb des Wettinwegs ist seit 24.06.2026 wegen Sturmschäden gesperrt; über den Wettinweg gehen. Der Bus 241 fährt das ganze Jahr auch sonntags nach Hinterhermsdorf.
+          tr: Wettinweg'in altındaki yol fırtına hasarı nedeniyle 24 Haziran 2026'dan beri kapalı; Wettinweg üzerinden yürü. 241 otobüsü Hinterhermsdorf'a yıl boyu pazar günleri de gidiyor.
+    sources:
+      - https://nationalpark-saechsische-schweiz.de/en/warnings/bereich-obere-schleuse-gesperrt
+      - https://www.vvo-online.de/de/fahrplan/fahrplanbuch/linien?line=241
+  start_stops:
+    - name: Hinterhermsdorf, Erbgericht (bus 241)
+      coords:
+        - 50.92563
+        - 14.35921
+      osm_id: node/423314585
   tags: [boat, gorge]
   info:
     en: A 700 m dammed stretch of the Kirnitzsch near Hinterhermsdorf. Boats run from Easter to the end of October; the trip takes about 20 minutes.
@@ -752,7 +932,39 @@
         coords: [50.87338, 14.23523],
         osm_id: node/2471826137,
       }
-  beauty: 3
+  wiki_articles:
+    - cs:Pravčická brána
+    - de:Prebischtor
+    - en:Pravčická brána
+  open:
+    - window:
+        start: 04-01
+        end: 10-31
+      weekdays: null
+      hours: 10-18
+      note: null
+    - window:
+        start: 11-01
+        end: 03-31
+      weekdays:
+        - 5
+        - 6
+        - 7
+      hours: 10-16
+      note:
+        en: "Winter: Friday to Sunday and holidays only."
+        de: "Winter: nur Freitag bis Sonntag und an Feiertagen."
+        tr: "Kış: yalnızca cuma–pazar ve tatil günleri."
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: The Schöna–Hřensko ferry runs every day; in winter roughly 8:25 to 17:30.
+          de: Die Fähre Schöna–Hřensko fährt täglich; im Winter etwa 8:25 bis 17:30 Uhr.
+          tr: Schöna–Hřensko feribotu her gün çalışıyor; kışın yaklaşık 8:25–17:30 arası.
+    sources:
+      - https://pbrana.cz/en/
+      - https://www.rvsoe.de/fileadmin/user_upload/01_fahrplan/pdf/GVF.pdf
   tags: [rock_gate, czech]
   info:
     en: The largest natural sandstone bridge in Europe, with a span of 26.5 m and a clear height of 16 m. The Falkennest hotel opened beside it in 1882.
@@ -772,7 +984,25 @@
         coords: [50.87338, 14.23523],
         osm_id: node/2471826137,
       }
-  beauty: 3
+  wiki_articles:
+    - cs:Soutěsky Kamenice
+    - de:Kamnitzklamm
+  open:
+    - window:
+        start: 04-01
+        end: 11-01
+      weekdays: null
+      hours: 9-17:30
+      note:
+        en: Boats only in season; tickets on site, no online booking.
+        de: Kahnfahrt nur in der Saison; Tickets nur vor Ort.
+        tr: Kayıklar yalnızca sezonda; bilet yalnızca yerinde satılıyor.
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://www.hrensko.cz/ftp/home-page/2026-03-04-tic-hrensko.pdf
+      - https://loudavymkrokem.cz/soutesky-kamenice/
   tags: [gorge, boat, czech]
   info:
     en: Part of the Kamenice gorge near Hřensko with a boat ride of about 960 m. Opened in 1890 by about 200 Italian workers.
@@ -791,7 +1021,13 @@
   region: bohemian_switzerland
   coords: [50.83273, 14.33025]
   osm_id: node/251874953
-  beauty: 3
+  wiki_articles:
+    - cs:Růžovský vrch
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://www.npcs.cz/
   tags: [summit, czech]
   info:
     en: Cone-shaped hill (620 m) on the Czech side. Either this or the Kaltenberg (Studenec) is the cone in the left background of the Wanderer.
@@ -808,7 +1044,18 @@
   osm_id: relation/20405783
   start_stops:
     - { name: 'Moritzburg, Schloß (bus)', coords: [51.16408, 13.67982], osm_id: node/1196595651 }
-  beauty: 3
+  wiki_articles:
+    - de:Schloss Moritzburg
+    - en:Moritzburg Castle
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: "Wildgehege: Nov–Feb only Sat, Sun, holidays and Saxon school holidays 9–16 (daily from 23 Dec to 3 Jan); Mar–Oct daily 9–18. It closes at short notice in storms."
+          de: "Wildgehege: Nov–Feb nur Sa, So, Feiertage und sächsische Ferien 9–16 Uhr (23.12.–03.01. täglich); März–Okt täglich 9–18 Uhr. Bei Sturm kurzfristig geschlossen."
+          tr: "Wildgehege: kasım–şubat yalnızca cumartesi, pazar, tatil günleri ve Saksonya okul tatillerinde 9–16 (23 Aralık–3 Ocak her gün); mart–ekim her gün 9–18. Fırtınada kısa sürede kapanabiliyor."
+    sources:
+      - https://www.sbs.sachsen.de/wildgehege-moritzburg-7432.html
   tags: [castle, ponds, horses]
   info:
     en: Baroque hunting lodge on a lake north of Dresden, with ponds, woods, a wildlife park and the state stud.
@@ -826,7 +1073,7 @@
         }
       coords: [51.17153, 13.70025]
       osm_id: way/186514263
-      sources: ['http://www.wildgehege-moritzburg.sachsen.de']
+      sources: ['https://www.sbs.sachsen.de/wildgehege-moritzburg-7432.html']
 
 - id: pillnitz
   name: { en: Pillnitz, de: Pillnitz, tr: Pillnitz }
@@ -835,7 +1082,13 @@
   osm_id: way/67147333
   start_stops:
     - { name: 'Pillnitz (ferry)', coords: [51.01109, 13.86337], osm_id: node/1098657940 }
-  beauty: 3
+  wiki_articles:
+    - de:Schloss Pillnitz
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://www.dresden.de/de/tourismus/sehen/sehenswuerdigkeiten/stadtgebiet/schloss-und-park-pillnitz.php
   tags: [palace, garden]
   info:
     en: Palace and park on the Elbe, known for its old camellia.
@@ -855,7 +1108,13 @@
   start_stops:
     - { name: 'Radebeul-Weintraube', coords: [51.10309, 13.65605], osm_id: node/1614321191 }
     - { name: 'Radebeul Ost', coords: [51.09814, 13.68045], osm_id: node/2684765813 }
-  beauty: 3
+  wiki_articles:
+    - de:Spitzhaus
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://www.radebeul.de/
   tags: [vineyards, viewpoint]
   info:
     en: Vineyard slopes above the Elbe; the point here is the Spitzhaus at the top.
@@ -869,7 +1128,13 @@
   region: near_dresden
   coords: [51.037, 13.75507]
   osm_id: way/371178363
-  beauty: 3
+  wiki_articles:
+    - de:Zoo Dresden
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://www.zoo-dresden.de/
   tags: [zoo]
   info:
     en: City zoo at the Großer Garten.
@@ -894,7 +1159,13 @@
         coords: [51.14679, 14.9783],
         osm_id: node/1438696887,
       }
-  beauty: 3
+  wiki_articles:
+    - de:Tierpark Görlitz
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://www.tierpark-goerlitz.de/de/Anfahrt.html
   tags: [zoo, feeding]
   info:
     en: Small zoo in Görlitz. By train to Görlitz, then tram line 1 to the stop "Tierpark".
@@ -909,7 +1180,13 @@
   osm_id: node/5419162538
   start_stops:
     - { name: 'Königsbrück', coords: [51.26016, 13.89999], osm_id: node/2839403405 }
-  beauty: 3
+  wiki_articles:
+    - de:Königsbrücker Heide
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://www.nsgkoenigsbrueckerheide-gohrischheide.eu
   tags: [heath, wilderness]
   info:
     en: A former military training area left to grow wild. Only marked paths are open.
@@ -930,10 +1207,218 @@
   osm_id: way/184615632
   start_stops:
     - { name: 'Tharandt', coords: [50.98297, 13.59199], osm_id: node/2749276857 }
-  beauty: 3
+  wiki_articles:
+    - de:Forstbotanischer Garten Tharandt
+  open:
+    - window:
+        start: 04-01
+        end: 10-31
+      weekdays: null
+      hours: 8-17
+      note: null
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: The garden is closed in winter. The S3 had long closures in November and 4–7 Dec 2026; from 13 Dec 2026 it ends at Tharandt and no longer runs on to Freiberg.
+          de: Im Winter ist der Garten geschlossen. Die S3 war im November und vom 4. bis 7.12.2026 gesperrt; ab 13.12.2026 endet sie in Tharandt und fährt nicht mehr bis Freiberg.
+          tr: Bahçe kışın kapalı. S3 kasımda ve 4–7 Aralık 2026'da uzun süre kapalıydı; 13 Aralık 2026'dan itibaren Tharandt'ta bitiyor, artık Freiberg'e gitmiyor.
+    sources:
+      - https://tu-dresden.de/tu-dresden/newsportal/universitaetsjournal/artikel-uj/der-herbst-steht-auf-der-leiter-vor-allem-in-tharandt
+      - https://www.freital.de/Rathaus/Aktuelles/Pressemitteilungen/Pressearchiv/S-3-f%C3%A4hrt-ab-Dezember-nicht-mehr-bis-Freiberg.php?ModID=255&FID=3303.19019.1
+      - https://www.takt-dresden.de/meldungen/linie/s3/
   tags: [arboretum, trees]
   info:
     en: Arboretum of the TU Dresden forestry faculty, with labelled trees.
     de: Arboretum der Fachrichtung Forstwissenschaften der TU Dresden, mit beschilderten Bäumen.
     tr: TU Dresden orman fakültesinin ağaç bahçesi; ağaçların isim levhaları var.
   sources: ['https://de.wikipedia.org/wiki/Forstbotanischer_Garten_Tharandt']
+
+- id: dresdner-heide
+  name: { en: Dresden Heath, de: Dresdner Heide, tr: 'Dresdner Heide (Dresden ormanı)' }
+  region: near_dresden
+  coords: [51.09183, 13.82591]
+  osm_id: node/244690091
+  start_stops:
+    - { name: 'Dresden-Klotzsche (S-Bahn)', coords: [51.11444, 13.78889], osm_id: node/2744503913 }
+    - { name: 'Langebrück, Bahnhof (S-Bahn)', coords: [51.12608, 13.84092], osm_id: node/8678544000 }
+    - { name: 'Bühlau, Ullersdorfer Platz (tram 11)', coords: [51.06215, 13.85308], osm_id: node/2295466891 }
+    - { name: 'Weixdorf Bad (tram 7)', coords: [51.14006, 13.80191], osm_id: node/2837208429 }
+  wiki_articles:
+    - de:Dresdner Heide
+    - en:Dresden Heath
+  status:
+    checked: 2026-12-09
+    notes: []
+    sources:
+      - https://www.dvb.de/-/media/files/ausfluege/streifzug_19_11-2020_web.pdf
+  tags: [forest, quiet]
+  info:
+    en: The city forest on the north-east edge of Dresden, about 61 km² of protected woodland with the Prießnitz valley through the middle. Reached by tram or S-Bahn, so it works on short winter days.
+    de: Der Stadtwald am Nordostrand von Dresden, rund 61 km² Landschaftsschutzgebiet mit dem Prießnitzgrund in der Mitte. Mit Straßenbahn oder S-Bahn erreichbar, also auch für kurze Wintertage.
+    tr: Dresden'in kuzeydoğu ucundaki şehir ormanı; ortasından Prießnitz vadisi geçen yaklaşık 61 km²'lik koruma alanı. Tramvay ya da S-Bahn ile gidiliyor, yani kısa kış günlerine de uygun.
+  facts:
+    - en: Despite its name it is not a heath but a forest; heather hardly grows here.
+      de: Trotz des Namens ist sie keine Heide, sondern Wald; Heidekraut wächst hier kaum.
+      tr: Adına rağmen bir fundalık değil, ormandır; burada süpürge otu neredeyse yetişmez.
+  warnings: [vvo]
+  sources: ['https://de.wikipedia.org/wiki/Dresdner_Heide']
+  children:
+    - id: priessnitzwasserfall
+      name: { en: Prießnitz waterfall, de: Prießnitzwasserfall, tr: 'Prießnitzwasserfall (şelale)' }
+      coords: [51.11236, 13.80115]
+      osm_id: node/244214724
+      info:
+        en: Small waterfall of the Prießnitz in the north of the heath, a short walk from Klotzsche station.
+        de: Kleiner Wasserfall der Prießnitz im Norden der Heide, nicht weit vom Bahnhof Klotzsche.
+        tr: Ormanın kuzeyinde Prießnitz deresinin küçük şelalesi; Klotzsche istasyonundan kısa bir yürüyüş.
+      sources: ['https://www.ich-geh-wandern.de/dresdner-heide-rundtour-mit-priessnitz-wasserfall-hofewiese-und-silbersee']
+    - id: heidemuehle
+      name: { en: Heidemühle, de: Heidemühle, tr: Heidemühle }
+      coords: [51.09439, 13.84286]
+      osm_id: node/1771244014
+      info:
+        en: Inn in the Prießnitz valley on the Radeberger Landstraße; the present building was finished in 1881.
+        de: Gasthaus im Prießnitzgrund an der Radeberger Landstraße; das heutige Haus wurde 1881 fertig.
+        tr: Prießnitz vadisinde, Radeberger Landstraße üzerinde bir han; bugünkü bina 1881'de tamamlandı.
+      sources: ['https://www.ich-geh-wandern.de/von-der-heidemuehle-zum-haarweidenstausee-und-dresdner-saugarten']
+    - id: hofewiese
+      name: { en: Hofewiese, de: Hofewiese, tr: Hofewiese }
+      coords: [51.11, 13.83243]
+      osm_id: way/25368884
+      info:
+        en: Clearing with an inn and beer garden in the middle of the heath, on the walk from Klotzsche via the Prießnitz waterfall.
+        de: Lichtung mit Gasthaus und Biergarten mitten in der Heide, auf dem Weg von Klotzsche über den Prießnitzwasserfall.
+        tr: Ormanın ortasında han ve bira bahçesi olan bir açıklık; Klotzsche'den Prießnitz şelalesi üzerinden giden yolda.
+      sources: ['https://www.ich-geh-wandern.de/dresdner-heide-rundtour-mit-priessnitz-wasserfall-hofewiese-und-silbersee']
+
+- id: grosser-zschirnstein
+  name: { en: Großer Zschirnstein, de: Großer Zschirnstein, tr: Großer Zschirnstein }
+  region: saxon_switzerland
+  coords: [50.85485, 14.17662]
+  osm_id: node/602592648
+  start_stops:
+    - { name: 'Cunnersdorf, Deutsches Haus (bus 244)', coords: [50.88401, 14.12051], osm_id: node/441269009 }
+  wiki_articles:
+    - de:Großer Zschirnstein
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: Bus 244 from Königstein or Bad Schandau runs to Cunnersdorf on winter Sundays too. The usual round walk from there is about 22 km.
+          de: Der Bus 244 von Königstein oder Bad Schandau fährt auch an Wintersonntagen nach Cunnersdorf. Die übliche Runde von dort ist etwa 22 km lang.
+          tr: Königstein ya da Bad Schandau'dan 244 otobüsü kışın pazar günleri de Cunnersdorf'a gidiyor. Oradan bilinen tur yaklaşık 22 km.
+    sources:
+      - https://www.vvo-online.de/de/fahrplan/fahrplanbuch/linien?line=244
+      - https://www.saechsische-schweiz.de/wanderungen/cunnersdorf-grosser-zschirnstein
+  tags: [summit, quiet, forest]
+  info:
+    en: The highest mountain of the German part of the Elbe Sandstone Mountains, about 560 m, with a wide view from the plateau towards Bohemia. Few people come here.
+    de: Der höchste Berg im deutschen Teil des Elbsandsteingebirges, etwa 560 m, mit weiter Sicht vom Plateau nach Böhmen. Hier ist wenig los.
+    tr: Elbe Kumtaşı Dağları'nın Alman tarafındaki en yüksek dağı, yaklaşık 560 m; düzlükten Bohemya'ya doğru geniş bir manzara var. Pek kalabalık olmaz.
+  facts:
+    - en: The name seems to come from the Slavic word for black.
+      de: Der Name scheint vom slawischen Wort für schwarz zu kommen.
+      tr: Adı Slavca "siyah" kelimesinden geliyor gibi görünüyor.
+  warnings: [np-trails, region-news, vvo]
+  sources: ['https://de.wikipedia.org/wiki/Gro%C3%9Fer_Zschirnstein']
+
+- id: rabenauer-grund
+  name: { en: Rabenau valley, de: Rabenauer Grund, tr: 'Rabenauer Grund (vadi)' }
+  region: near_dresden
+  coords: [50.96711, 13.62185]
+  osm_id: relation/6290822
+  start_stops:
+    - { name: 'Freital-Hainsberg (S3)', coords: [50.98867, 13.63749], osm_id: node/10864566325 }
+    - { name: 'Rabenau, Bahnhof (Weißeritztalbahn)', coords: [50.96332, 13.63524], osm_id: node/2093598488 }
+  wiki_articles:
+    - de:Rabenauer Grund
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: The valley path is open all the way. The Arthur-Lohse bridge has been taken down, so the Sagenweg no longer joins the valley path there; the detour goes via the Semmelsteig.
+          de: Der Wanderweg im Grund ist durchgehend begehbar. Die Arthur-Lohse-Brücke ist abgerissen, der Sagenweg trifft dort nicht mehr auf den Grundweg; die Umleitung führt über den Semmelsteig.
+          tr: Vadi yolu baştan sona açık. Arthur-Lohse köprüsü yıkıldı, bu yüzden Sagenweg orada vadi yoluna bağlanmıyor; dolambaç Semmelsteig üzerinden.
+      - text:
+          en: The S3 was replaced by buses on 4–7 Dec 2026; from 13 Dec 2026 it runs Dresden–Tharandt only, which still stops at Freital-Hainsberg.
+          de: Die S3 fuhr vom 4. bis 7.12.2026 als Bus; ab 13.12.2026 fährt sie nur noch Dresden–Tharandt, hält aber weiter in Freital-Hainsberg.
+          tr: S3 4–7 Aralık 2026'da otobüsle değiştirildi; 13 Aralık 2026'dan itibaren yalnızca Dresden–Tharandt arası çalışıyor, Freital-Hainsberg'de durmaya devam ediyor.
+    sources:
+      - https://rabenau.net/tourismus/sehenswertes/rabenauer-grund/
+      - https://www.freital.de/Kultur-Tourismus/Freizeit-Bewegung/Wandern/Arthur-Lohse-Br%C3%BCcke-im-Rabenauer-Grund-gesperrt.php?object=tx,3303.5&ModID=7&FID=3303.1281.1&NavID=2476.115
+      - https://www.takt-dresden.de/meldungen/linie/s3/
+  tags: [valley, railway, quiet]
+  info:
+    en: Gorge of the Rote Weißeritz, up to 80 m deep, between Freital and Rabenau, a nature reserve since 1961. The narrow-gauge Weißeritztalbahn runs through it.
+    de: Bis zu 80 m tiefes Kerbtal der Roten Weißeritz zwischen Freital und Rabenau, seit 1961 Naturschutzgebiet. Die Weißeritztalbahn fährt hindurch.
+    tr: Freital ile Rabenau arasında Rote Weißeritz'in 80 m'ye kadar derinleşen vadisi; 1961'den beri koruma alanı. Dar hatlı Weißeritztalbahn içinden geçiyor.
+  facts:
+    - en: The Himmelsleiter section between the Somsdorfer Klamm and the Nixensteig has been closed to walkers since 1996 and left to nature.
+      de: Der Abschnitt Himmelsleiter zwischen Somsdorfer Klamm und Nixensteig ist seit 1996 für Wanderer gesperrt und der Natur überlassen.
+      tr: Somsdorfer Klamm ile Nixensteig arasındaki Himmelsleiter bölümü 1996'dan beri yürüyüşe kapalı ve doğaya bırakıldı.
+  warnings: [vvo]
+  sources: ['https://de.wikipedia.org/wiki/Rabenauer_Grund', 'https://klettersteig.de/klettersteig/himmelsleiter/1692']
+
+- id: kromlau
+  name: { en: Kromlau rhododendron park, de: Rhododendronpark Kromlau, tr: 'Kromlau orman gülü parkı' }
+  region: near_dresden
+  coords: [51.53634, 14.64049]
+  osm_id: way/24447587
+  start_stops:
+    - { name: 'Weißwasser (train), then bus to Kromlau', coords: [51.50543, 14.63818], osm_id: node/804886991 }
+    - { name: 'Kromlau (bus)', coords: [51.53802, 14.62982], osm_id: node/6394661352 }
+  wiki_articles:
+    - de:Rakotzbrücke
+    - en:Kromlau Azalea and Rhododendron Park
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: The park is open every day and free. I could not confirm the Sunday buses from Weißwasser; check the timetable before going.
+          de: Der Park ist täglich und ohne Eintritt offen. Die Sonntagsbusse ab Weißwasser konnte ich nicht bestätigen; vorher den Fahrplan prüfen.
+          tr: Park her gün açık ve ücretsiz. Weißwasser'den pazar otobüslerini doğrulayamadım; gitmeden tarifeye bak.
+    sources:
+      - https://kromlau-online.de/der-park
+  tags: [park, flowers, far]
+  info:
+    en: A landscape park in Upper Lusatia, two to three hours from Dresden, known for its azaleas and rhododendrons and for the Rakotz bridge, whose arch and reflection form a full circle.
+    de: Landschaftspark in der Oberlausitz, zwei bis drei Stunden von Dresden, bekannt für Azaleen und Rhododendren und für die Rakotzbrücke, deren Bogen mit dem Spiegelbild einen Kreis bildet.
+    tr: Yukarı Lusatya'da, Dresden'e iki-üç saat uzaklıkta bir peyzaj parkı; açelyaları, orman gülleri ve kemeri sudaki yansımasıyla tam bir daire oluşturan Rakotz köprüsüyle tanınıyor.
+  sources: ['https://de.wikipedia.org/wiki/Rakotzbr%C3%BCcke', 'https://kromlau-online.de/der-park']
+
+- id: festung-koenigstein
+  name: { en: Königstein Fortress, de: Festung Königstein, tr: 'Festung Königstein (Königstein kalesi)' }
+  region: saxon_switzerland
+  coords: [50.91917, 14.05802]
+  osm_id: way/36973311
+  start_stops:
+    - { name: 'Königstein (S1), then Festungsexpress', coords: [50.91938, 14.07833], osm_id: node/2733379605 }
+    - { name: 'Am Königstein (bus 241/246)', coords: [50.92352, 14.04793], osm_id: node/325142624 }
+  wiki_articles:
+    - de:Festung Königstein
+    - en:Königstein Fortress
+  open:
+    - { window: { start: '04-01', end: '10-31' }, hours: '9-18' }
+    - { window: { start: '11-01', end: '03-31' }, hours: '9-17' }
+  status:
+    checked: 2026-12-09
+    notes:
+      - text:
+          en: "Christmas market: tickets only online, none at the gate. On 9 Dec only 20 Dec still had day tickets. In winter the Festungsexpress runs only on a limited timetable and depends on the weather."
+          de: "Weihnachtsmarkt: Tickets nur online, keine Tageskasse. Am 9.12. gab es nur noch für den 20.12. Tagestickets. Der Festungsexpress fährt im Winter eingeschränkt und wetterabhängig."
+          tr: "Noel pazarı: bilet yalnızca online, kapıda satış yok. 9 Aralık itibarıyla yalnızca 20 Aralık için günlük bilet kalmıştı. Kışın Festungsexpress kısıtlı ve havaya bağlı çalışıyor."
+    sources:
+      - https://www.festung-koenigstein.de
+      - https://www.festung-koenigstein.de/de/anfahrt-parken.html
+  tags: [castle, viewpoint]
+  info:
+    en: One of the largest hilltop fortresses in Europe, on a table mountain 240 m above the Elbe, with a wall walk round the whole plateau and views to the Lilienstein.
+    de: Eine der größten Bergfestungen Europas, auf einem Tafelberg 240 m über der Elbe, mit einem Rundgang auf der Mauer um das ganze Plateau und Blick zum Lilienstein.
+    tr: Avrupa'nın en büyük dağ kalelerinden biri; Elbe'nin 240 m üzerinde bir masa dağında, tüm düzlüğü dolaşan sur yolu ve Lilienstein manzarasıyla.
+  facts:
+    - en: Its well, dug in the 1560s, is 152.5 m deep, the second deepest castle well in Europe.
+      de: Der Brunnen aus den 1560er Jahren ist 152,5 m tief, der zweittiefste Burgbrunnen Europas.
+      tr: 1560'larda kazılan kuyusu 152,5 m derinliğinde; Avrupa'nın en derin ikinci kale kuyusu.
+  warnings: [vvo]
+  sources: ['https://de.wikipedia.org/wiki/Festung_K%C3%B6nigstein']

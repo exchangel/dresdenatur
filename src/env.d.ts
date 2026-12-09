@@ -4,4 +4,5 @@
 interface ImportMetaEnv {
   readonly VITE_ORS_KEY?: string;
   readonly VITE_VAPID_PUBLIC_KEY?: string;
+  readonly VITE_MIST_API?: string;
 }

@@ -1,9 +1,9 @@
 import { useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
-import type { Event, Lang, Window } from '../lib/schema';
-import { occurrenceStartingIn, yearFraction } from '../lib/season';
+import type { Event, Lang, Place, Window } from '../lib/schema';
+import { nextOpen, occurrenceStartingIn, placeOpenOn, yearFraction } from '../lib/season';
 import type { Factor } from '../lib/score';
-import { formatDate, t, type Key } from '../i18n';
+import { formatDate, formatMMDD, pick, t, type Key } from '../i18n';
 import {
   checksFor,
   deleteRecord,
@@ -355,4 +355,77 @@ export function eventWindowText(e: Event, lang: Lang): string {
   const r = occurrenceStartingIn(e.window, 2027);
   if (r.start.slice(5) === '01-01' && r.end.slice(5) === '12-31') return '';
   return `${formatDate(r.start, lang)} – ${formatDate(r.end, lang)}`;
+}
+
+// "Fri–Sun" or "Sat, Sun" from ISO weekday numbers.
+export function weekdaysText(days: number[], lang: Lang): string {
+  const s = [...days].sort();
+  const name = (d: number) => t(lang, `weekday.${d}` as Key);
+  const contiguous = s.every((d, i) => i === 0 || d === s[i - 1] + 1);
+  return contiguous && s.length > 2
+    ? `${name(s[0])}–${name(s[s.length - 1])}`
+    : s.map(name).join(', ');
+}
+
+// A short line for lists: nothing when the place is simply open, otherwise why not or the
+// restriction ("only Fri–Sun 10–16").
+export function OpenBadge({ place, date }: { place: Place; date: string }) {
+  const lang = useLang();
+  const st = placeOpenOn(place, date);
+  if (st.open && !st.period?.weekdays && !st.period?.hours) return null;
+  if (!st.open) {
+    const again = nextOpen(place, date);
+    return (
+      <span class="chip warn">
+        {again && again !== date
+          ? t(lang, 'place.opensAgain', { date: formatDate(again, lang) })
+          : t(lang, 'place.closedOn', { date: formatDate(date, lang) })}
+      </span>
+    );
+  }
+  const p = st.period!;
+  const parts = [p.weekdays ? weekdaysText(p.weekdays, lang) : '', p.hours ?? ''].filter(Boolean);
+  return <span class="chip">{t(lang, 'place.onlyDays', { days: parts.join(' ') })}</span>;
+}
+
+// Opening periods and what I found out about closures and transport, with the date I checked.
+export function StatusBox({ place }: { place: Place }) {
+  const lang = useLang();
+  if (!place.status && !place.open.length) return null;
+  return (
+    <section class="status">
+      {place.status && (
+        <h2>{t(lang, 'place.status', { date: formatDate(place.status.checked, lang, true) })}</h2>
+      )}
+      {place.open.length > 0 && (
+        <>
+          {!place.status && <h2>{t(lang, 'place.open')}</h2>}
+          <ul>
+            {place.open.map((o) => (
+              <li>
+                <b>
+                  {formatMMDD(o.window.start, lang)} – {formatMMDD(o.window.end, lang)}
+                </b>
+                {o.weekdays && `, ${weekdaysText(o.weekdays, lang)}`}
+                {o.hours && `, ${o.hours}`}
+                {o.note && `. ${pick(o.note, lang)}`}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {place.status && place.status.notes.length > 0 && (
+        <ul>
+          {place.status.notes.map((n) => (
+            <li class={n.closes ? 'closed' : ''}>
+              {n.closes && <span class="chip warn">{t(lang, 'place.closedNote')}</span>}{' '}
+              {pick(n.text, lang)}
+              {n.until && ` (→ ${formatDate(n.until, lang)})`}
+            </li>
+          ))}
+        </ul>
+      )}
+      {place.status && <Sources list={place.status.sources} />}
+    </section>
+  );
 }

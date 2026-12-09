@@ -32,10 +32,14 @@ registerRoute(
 );
 
 registerRoute(
-  ({ url }) => url.origin === 'https://api.open-meteo.com',
+  // Open-Meteo, my mist weather API and DWD warnings: fresh when online, last answer offline.
+  ({ url }) =>
+    url.origin === 'https://api.open-meteo.com' ||
+    url.origin === 'https://api.brightsky.dev' ||
+    (url.hostname.endsWith('.workers.dev') && url.pathname.startsWith('/api/v1/')),
   new NetworkFirst({
     cacheName: 'weather',
-    networkTimeoutSeconds: 6,
+    networkTimeoutSeconds: 5,
     plugins: [new ExpirationPlugin({ maxEntries: 20, maxAgeSeconds: 2 * 24 * 3600 })],
   }),
 );

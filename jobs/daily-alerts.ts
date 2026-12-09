@@ -43,7 +43,8 @@ for (const a of results) {
     .map(([k, v]) => `${k} ${v}`)
     .join(', ')})`;
   // Only what reached the phone counts as sent; a failed one is tried again 20 minutes later.
-  if ((await sendPhone(title, body, '#/week')) === false) continue;
+  // The tap opens the sky page for that day, which explains the forecast.
+  if ((await sendPhone(title, body, `#/sky?day=${a.date}`)) === false) continue;
   log.unshift({
     id,
     type: a.type,

@@ -109,7 +109,7 @@ export function shortArtist(a: string): string {
 // Photos get their local path and credit line. One that has not been downloaded yet
 // (npm run fetch:photos) is left out with a warning instead of showing a broken image.
 export function applyPhotos(b: Bundle, credits: Credits): Bundle {
-  const fill = (list: Photo[], owner: string) =>
+  const fill = <P extends Photo>(list: P[], owner: string): P[] =>
     list.flatMap((ph) => {
       const c = credits[ph.file];
       if (!c) {
@@ -124,6 +124,7 @@ export function applyPhotos(b: Bundle, credits: Credits): Bundle {
     ...b,
     events: b.events.map((e) => ({ ...e, photos: fill(e.photos, e.id) })),
     foraging: b.foraging.map((f) => ({ ...f, photos: fill(f.photos, f.id) })),
+    trees: b.trees.map((t) => ({ ...t, photos: fill(t.photos, t.id) })),
   };
 }
 

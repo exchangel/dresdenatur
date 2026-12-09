@@ -23,9 +23,11 @@ import {
   saveRecord,
   updateSettings,
   useAppState,
+  visitedPlaces,
   type CheckData,
   type RouteData,
 } from '../store/state';
+import { addPins, pinId, pinKind } from '../ui/mapPins';
 import { useLang } from '../ui/parts';
 import { href } from '../ui/router';
 import { todayISO } from '../ui/time';
@@ -371,13 +373,15 @@ export function MapView({ initial }: { initial?: string }) {
       .catch(() => {});
   }, []);
 
-  const firstSpot = picked[0]?.startsWith('@') ? spotStop(picked[0], bundle!, lang) : undefined;
+  // Opened from a place or a spot: start on those stops instead of the overview.
+  const startAt = picked.map(stopFor).filter((s): s is NonNullable<typeof s> => !!s);
   useEffect(() => {
+    const first = startAt[0];
     const m = new maplibregl.Map({
       container: el.current!,
       style: styleUrl(),
-      ...(firstSpot
-        ? { center: [firstSpot.coords[1], firstSpot.coords[0]] as [number, number], zoom: 13 }
+      ...(first
+        ? { center: [first.coords[1], first.coords[0]] as [number, number], zoom: 12 }
         : {
             bounds: [
               [13.88, 50.84],
@@ -389,6 +393,18 @@ export function MapView({ initial }: { initial?: string }) {
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     m.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), 'bottom-right');
     m.on('style.load', () => setLoaded((n) => n + 1));
+    if (first)
+      m.once('load', () => {
+        const lons = startAt.map((s) => s.coords[1]);
+        const lats = startAt.map((s) => s.coords[0]);
+        m.fitBounds(
+          [
+            [Math.min(...lons), Math.min(...lats)],
+            [Math.max(...lons), Math.max(...lats)],
+          ],
+          { padding: routePadding(m.getContainer()), maxZoom: 13, duration: 0 },
+        );
+      });
     map.current = m;
     const mq = matchMedia('(prefers-color-scheme: dark)');
     const onScheme = () => m.setStyle(styleUrl());
@@ -414,6 +430,7 @@ export function MapView({ initial }: { initial?: string }) {
     const soft = css('--ink-soft') || '#4f5e53';
 
     addBase(m, dark(), { ink, soft: css('--ink-soft') || '#4f5e53', surface, moss });
+    addPins(m, { fill: moss, picked: accent, ring: surface, badge: amber });
 
     const set = (id: string, data: FeatureCollection) => {
       const s = m.getSource(id) as GeoJSONSource | undefined;
@@ -518,7 +535,7 @@ export function MapView({ initial }: { initial?: string }) {
       source: 'children',
       minzoom: 10,
       paint: {
-        'circle-radius': 5,
+        'circle-radius': 7,
         'circle-color': ['case', ['get', 'seen'], amber, surface],
         'circle-stroke-color': amber,
         'circle-stroke-width': 2,
@@ -542,10 +559,10 @@ export function MapView({ initial }: { initial?: string }) {
       type: 'circle',
       source: 'paintings',
       paint: {
-        'circle-radius': 8,
+        'circle-radius': 10,
         'circle-color': 'transparent',
         'circle-stroke-color': rust,
-        'circle-stroke-width': 2.5,
+        'circle-stroke-width': 3,
       },
     });
 
@@ -573,13 +590,14 @@ export function MapView({ initial }: { initial?: string }) {
       type: 'circle',
       source: 'forage',
       paint: {
-        'circle-radius': 6,
+        'circle-radius': 8,
         'circle-color': berry,
         'circle-stroke-color': surface,
-        'circle-stroke-width': 1.5,
+        'circle-stroke-width': 2,
       },
     });
 
+    const been = visitedPlaces(bundle!);
     set(
       'places',
       fc(
@@ -588,21 +606,11 @@ export function MapView({ initial }: { initial?: string }) {
             id: p.id,
             name: pick(p.name, lang),
             picked: picked.includes(p.id),
+            icon: pinId(pinKind(p), been.has(p.id), picked.includes(p.id)),
           }),
         ),
       ),
     );
-    layer({
-      id: 'places',
-      type: 'circle',
-      source: 'places',
-      paint: {
-        'circle-radius': ['case', ['get', 'picked'], 9, 7],
-        'circle-color': moss,
-        'circle-stroke-color': surface,
-        'circle-stroke-width': 2,
-      },
-    });
     set(
       'spots',
       fc(
@@ -624,24 +632,53 @@ export function MapView({ initial }: { initial?: string }) {
         'circle-stroke-width': 2,
       },
     });
+    // Places on top of everything else, as pins with the name below.
+    layer({
+      id: 'places',
+      type: 'symbol',
+      source: 'places',
+      layout: {
+        'icon-image': ['get', 'icon'],
+        'icon-anchor': 'bottom',
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
+        'symbol-sort-key': ['case', ['get', 'picked'], 1, 0],
+      },
+    });
     layer({
       id: 'places-label',
       type: 'symbol',
       source: 'places',
-      minzoom: 10.5,
+      minzoom: 9.5,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-size': 13,
+        'text-offset': [0, 0.3],
+        'text-anchor': 'top',
+        'text-font': ['Noto Sans Bold'],
+        'text-max-width': 9,
+      },
+      paint: { 'text-color': ink, 'text-halo-color': surface, 'text-halo-width': 2 },
+    });
+    layer({
+      id: 'children-label',
+      type: 'symbol',
+      source: 'children',
+      minzoom: 13,
       layout: {
         'text-field': ['get', 'name'],
         'text-size': 12,
-        'text-offset': [0, 1.2],
+        'text-offset': [0, 0.9],
         'text-anchor': 'top',
         'text-font': ['Noto Sans Regular'],
+        'text-max-width': 9,
       },
       paint: { 'text-color': ink, 'text-halo-color': surface, 'text-halo-width': 1.5 },
     });
 
     const vis: Record<string, string[]> = {
       places: ['places', 'places-label'],
-      children: ['children'],
+      children: ['children', 'children-label'],
       paintings: ['paintings'],
       forage: ['forage'],
       monuments: ['monuments'],
@@ -695,6 +732,15 @@ export function MapView({ initial }: { initial?: string }) {
   const addStop = (id: string) => {
     if (hasResult.current) recompute.current = true;
     setPicked((cur) => (cur.includes(id) ? cur : [...cur, id]));
+    // Show where the new stop is (a route on the map is fitted again once it is computed).
+    const s = stopFor(id);
+    const m = map.current;
+    if (s && m && !hasResult.current)
+      m.easeTo({
+        center: [s.coords[1], s.coords[0]],
+        zoom: Math.max(m.getZoom(), 12),
+        padding: routePadding(m.getContainer()),
+      });
   };
   useEffect(() => {
     if (!recompute.current) return;

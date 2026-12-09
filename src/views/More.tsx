@@ -8,6 +8,7 @@ import { CATEGORIES } from '../lib/schema';
 export function More() {
   const lang = useLang();
   const links: [string, string][] = [
+    [href('sky'), t(lang, 'more.sky')],
     [href('events'), t(lang, 'more.events')],
     [href('foraging'), t(lang, 'more.foraging')],
     [href('wanderer'), t(lang, 'more.wanderer')],

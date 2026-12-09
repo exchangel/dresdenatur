@@ -10,6 +10,8 @@ import { AllEvents, Checks, ForagingList, More, Wanderer, Zoos } from './views/M
 import { Yearbook } from './views/Yearbook';
 import { Settings } from './views/Settings';
 import { SourcesView } from './views/SourcesView';
+import { Sky } from './views/Sky';
+import { Sunday } from './views/Sunday';
 
 const TABS: [string, Key][] = [
   ['week', 'nav.week'],
@@ -22,6 +24,8 @@ const TABS: [string, Key][] = [
 // Which tab a route belongs to, so the right one is highlighted on detail pages.
 const TAB_OF: Record<string, string> = {
   event: 'week',
+  sunday: 'week',
+  sky: 'more',
   place: 'places',
   tree: 'trees',
   events: 'more',
@@ -88,6 +92,12 @@ export function App() {
       break;
     case 'sources':
       view = <SourcesView />;
+      break;
+    case 'sky':
+      view = <Sky />;
+      break;
+    case 'sunday':
+      view = <Sunday />;
       break;
     default:
       view = <Week />;

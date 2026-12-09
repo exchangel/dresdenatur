@@ -31,6 +31,8 @@ export interface JobState {
   lastDigestWeek?: string;
   firstFrostSeason?: number;
   lastRefresh?: string;
+  lastPopularityMonth?: string;
+  lastSundayPicks?: string;
 }
 export const loadState = () => readJSON<JobState>('job-state.json', {});
 export const saveState = (s: JobState) => writeJSON('job-state.json', s);
@@ -56,6 +58,8 @@ export async function weatherInputs(
       ALERT_CONFIG.dresden,
     ],
     days,
+    // The ice check looks back over the last few days.
+    ALERT_CONFIG.iceDays.maxRun - 2,
   );
   return { valley, summit, dresden };
 }
