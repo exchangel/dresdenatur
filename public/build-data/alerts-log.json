@@ -1,5 +1,16 @@
 [
  {
+  "id": "sea_of_clouds-2026-12-22",
+  "type": "sea_of_clouds",
+  "date": "2026-12-22",
+  "level": "likely",
+  "sentAt": "2026-12-22T21:15:14.130Z",
+  "values": {
+   "hours": 5,
+   "inversion": 1.9
+  }
+ },
+ {
   "id": "sea_of_clouds-2026-12-03",
   "type": "sea_of_clouds",
   "date": "2026-12-03",
