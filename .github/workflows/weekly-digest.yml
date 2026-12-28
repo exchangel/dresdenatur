@@ -36,18 +36,18 @@ jobs:
           fi
       - id: done
         if: steps.gate.outputs.go == 'true' && !inputs.force
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .digest-sent
           key: digest-sent-${{ steps.gate.outputs.week }}
           lookup-only: true
       - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # the state from the last run, not the commit the schedule was created for.
           ref: main
       - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -80,7 +80,7 @@ jobs:
           sent=$(jq -r '.lastDigestWeek // ""' public/build-data/job-state.json)
           if [ "$sent" = "${{ steps.gate.outputs.week }}" ]; then echo sent > .digest-sent; fi
       - if: always() && steps.send.conclusion != 'skipped' && hashFiles('.digest-sent') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .digest-sent
           key: digest-sent-${{ steps.gate.outputs.week }}
