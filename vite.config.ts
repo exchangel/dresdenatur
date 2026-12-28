@@ -13,7 +13,9 @@ const CSP = [
   [
     "connect-src 'self'",
     'https://tiles.openfreemap.org',
+    'https://mist-push.leventb151.workers.dev',
     'https://api.open-meteo.com',
+    'https://api.brightsky.dev',
     'https://api.openrouteservice.org',
     'https://brouter.de',
     'https://api.github.com',
