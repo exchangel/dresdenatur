@@ -818,7 +818,39 @@ button.pill {
   border: var(--border);
 }
 .yearbook ul {
-  padding-left: 18px;
+  padding: 0;
+  list-style: none;
+}
+.yearbook li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.my-photos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.my-photos figure {
+  position: relative;
+}
+.my-photos img {
+  display: block;
+  height: 180px;
+  max-width: 100%;
+  object-fit: cover;
+}
+.my-photos figure button {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 20px;
+  cursor: pointer;
 }
 @media print {
   @page {
@@ -843,6 +875,9 @@ button.pill {
   main {
     max-width: none;
     padding: 0;
+  }
+  .my-photos img {
+    height: 62mm;
   }
   .yearbook h2 {
     break-after: avoid;

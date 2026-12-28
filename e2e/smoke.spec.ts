@@ -52,6 +52,24 @@ test('yearbook renders for a range', async ({ page }) => {
   await expect(page.locator('svg.walked')).toBeVisible();
 });
 
+test('my photos stay in the yearbook', async ({ page }) => {
+  await page.goto('#/place/bastei');
+  await page.getByRole('button', { name: 'Check', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Save check' }).click();
+  await page.goto('#/yearbook');
+  // only dates inside the range are listed, so widen it to be safe
+  await page.getByLabel('To', { exact: true }).fill('2099-12-31');
+  await page.locator('.my-photos input').setInputFiles('public/icons/icon-512.png');
+  await expect(page.locator('.my-photos img')).toHaveCount(1);
+  await page.reload();
+  await page.getByLabel('To', { exact: true }).fill('2099-12-31');
+  await expect(page.locator('.my-photos img')).toHaveCount(1);
+  await page.locator('.my-photos input').setInputFiles('package.json');
+  await expect(page.getByText('package.json could not be read as a picture.')).toBeVisible();
+  await page.getByRole('button', { name: 'Remove photo' }).click();
+  await expect(page.locator('.my-photos img')).toHaveCount(0);
+});
+
 test('a check can get a new date and be taken back', async ({ page }) => {
   await page.goto('#/place/pfaffenstein');
   const tower = page.locator('.children li', { hasText: 'Lookout tower' });

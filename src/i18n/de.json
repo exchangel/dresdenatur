@@ -368,5 +368,10 @@
   "alerts.yes": "Ja",
   "alerts.no": "Nein",
   "alerts.older": "Frühere Meldungen",
-  "sunday.more": "{n} weitere Orte"
+  "sunday.more": "{n} weitere Orte",
+  "photo.add": "Fotos hinzufügen",
+  "photo.remove": "Foto entfernen",
+  "photo.where": "Deine Fotos bleiben auf diesem Gerät. Sie sind im Druck, aber nicht in der Synchronisierung und nicht im JSON-Backup.",
+  "photo.failed": "{name} ließ sich nicht als Bild lesen.",
+  "photo.undoAsk": "Dieser Eintrag hat {n} Fotos im Jahrbuch. Auch entfernen?"
 }

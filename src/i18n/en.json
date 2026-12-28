@@ -368,5 +368,10 @@
   "alerts.yes": "Yes",
   "alerts.no": "No",
   "alerts.older": "Earlier alerts",
-  "sunday.more": "{n} more places"
+  "sunday.more": "{n} more places",
+  "photo.add": "Add photos",
+  "photo.remove": "Remove photo",
+  "photo.where": "Your photos stay on this device. They are in the print, but not in the sync or the JSON backup.",
+  "photo.failed": "{name} could not be read as a picture.",
+  "photo.undoAsk": "This check has {n} photos in the yearbook. Remove them too?"
 }

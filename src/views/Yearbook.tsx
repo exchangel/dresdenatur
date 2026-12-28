@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
-import { eventName, formatDate, formatDuration, pick, t } from '../i18n';
+import { eventName, formatDate, formatDuration, t } from '../i18n';
 import { liveRecords, useAppState, type CheckData, type RouteData } from '../store/state';
+import { MyPhotos } from '../ui/MyPhotos';
 import { useLang } from '../ui/parts';
 import { revealed, percentSeen, type Area } from '../lib/fog';
 import { todayISO } from '../ui/time';
@@ -108,6 +109,7 @@ export function Yearbook() {
       <li>
         <b>{label}</b>, {formatDate(c.data.date, lang, true)}
         {c.data.note && <div>{c.data.note}</div>}
+        <MyPhotos check={c.id} title={label} />
       </li>
     );
   };
@@ -131,9 +133,10 @@ export function Yearbook() {
         <button class="btn" onClick={() => print()}>
           {t(lang, 'yearbook.print')}
         </button>
+        <p class="muted">{t(lang, 'photo.where')}</p>
       </div>
 
-      <h1 style={{ marginTop: '24px' }}>{t(lang, 'yearbook.title')}</h1>
+      <h1>{t(lang, 'yearbook.title')}</h1>
       <p class="sub">
         {formatDate(from, lang, true)} – {formatDate(to, lang, true)}
       </p>
@@ -206,18 +209,7 @@ export function Yearbook() {
       {treeChecks.length > 0 && (
         <>
           <h2>{t(lang, 'yearbook.trees')}</h2>
-          <ul>
-            {treeChecks.map((c) => {
-              const tr = bundle!.trees.find((x) => `tree:${x.id}` === c.data.target);
-              return (
-                <li>
-                  <b>{tr ? `${pick(tr.name, lang)} (${tr.latin})` : c.data.target}</b>,{' '}
-                  {formatDate(c.data.date, lang, true)}
-                  {c.data.note && <div>{c.data.note}</div>}
-                </li>
-              );
-            })}
-          </ul>
+          <ul>{treeChecks.map(line)}</ul>
         </>
       )}
     </article>

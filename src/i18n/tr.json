@@ -368,5 +368,10 @@
   "alerts.yes": "Evet",
   "alerts.no": "Hayır",
   "alerts.older": "Eski uyarılar",
-  "sunday.more": "{n} yer daha"
+  "sunday.more": "{n} yer daha",
+  "photo.add": "Fotoğraf ekle",
+  "photo.remove": "Fotoğrafı kaldır",
+  "photo.where": "Fotoğrafların bu cihazda kalır. Baskıda görünür ama eşitlemeye ve JSON yedeğine girmez.",
+  "photo.failed": "{name} resim olarak okunamadı.",
+  "photo.undoAsk": "Bu işaretin yıllıkta {n} fotoğrafı var. Onlar da silinsin mi?"
 }

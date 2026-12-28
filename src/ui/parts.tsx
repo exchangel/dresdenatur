@@ -12,6 +12,7 @@ import {
   useAppState,
   type CheckData,
 } from '../store/state';
+import { photosOf, removePhotosOf } from '../store/photos';
 import { todayISO } from './time';
 
 export function useLang(): Lang {
@@ -270,6 +271,13 @@ export function CheckItem({ rec, title }: { rec: CheckRec; title?: ComponentChil
     setEditing(false);
   };
 
+  const undo = async () => {
+    const photos = await photosOf(rec.id);
+    if (photos.length && !confirm(t(lang, 'photo.undoAsk', { n: photos.length }))) return;
+    await deleteRecord(rec.id);
+    await removePhotosOf(rec.id);
+  };
+
   if (editing)
     return (
       <li class="check-edit">
@@ -330,7 +338,7 @@ export function CheckItem({ rec, title }: { rec: CheckRec; title?: ComponentChil
         </button>
         <button
           class="btn ghost small"
-          onClick={() => void deleteRecord(rec.id)}
+          onClick={() => void undo()}
           aria-label={`${t(lang, 'check.undo')} ${rec.data.date}`}
         >
           {t(lang, 'check.undo')}
