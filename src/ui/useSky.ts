@@ -20,14 +20,14 @@ export interface Sky {
 
 const MAX_AGE = 3 * 3600_000;
 const DAYS = 16;
-// The ice check looks back a few days, so the past days come along.
+// the ice check looks back a few days, so the past days come along.
 const PAST = ALERT_CONFIG.iceDays.maxRun - 2;
 
 let memo: Sky | null = null;
 let pending: Promise<Sky> | null = null;
 
-// The same three points the evening job uses: the Elbe at Bad Schandau, the first sea-of-fog
-// viewpoint and Dresden. Kept for three hours and stored for offline use.
+// the same three points the evening job uses: the elbe at bad schandau, the first sea-of-fog
+// viewpoint and dresden. kept for three hours and stored for offline use.
 async function load(bundle: Bundle): Promise<Sky> {
   if (memo && Date.now() - memo.at < MAX_AGE) return memo;
   const cached = await getKV<Sky>('sky');
@@ -67,11 +67,11 @@ export function useSky(bundle: Bundle): { sky: Sky | null; state: 'loading' | 'o
 }
 
 export interface AreaAlerts {
-  ss: OfficialAlert[]; // Saxon Switzerland (the Elbe at Bad Schandau)
+  ss: OfficialAlert[]; // saxon switzerland (the elbe at bad schandau)
   dresden: OfficialAlert[];
 }
 
-// DWD warnings for Saxon Switzerland and Dresden. DWD writes German and English only.
+// DWD warnings for saxon switzerland and dresden. DWD writes german and english only.
 export function useOfficialAlerts(lang: Lang): AreaAlerts | null {
   const [list, setList] = useState<AreaAlerts | null>(null);
   useEffect(() => {

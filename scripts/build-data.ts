@@ -46,7 +46,7 @@ export function loadBundle(): Bundle {
   };
 }
 
-// Calibrated iNaturalist windows (keyed by event id) replace hand-written windows only for
+// calibrated iNaturalist windows (keyed by event id) replace hand-written windows only for
 // "general" events.
 export function applyCalibration(b: Bundle, cal: Record<string, Calibrated>): Bundle {
   return {
@@ -59,8 +59,8 @@ export function applyCalibration(b: Bundle, cal: Record<string, Calibrated>): Bu
   };
 }
 
-// Every foraging item shows up in the week. Those without their own event get a plain one
-// here, so the foraging list and the week never drift apart. Items kept out of the digest
+// every foraging item shows up in the week. those without their own event get a plain one
+// here, so the foraging list and the week never drift apart. items kept out of the digest
 // (the yew, which is only there as a warning) are left out.
 export function applyForagingEvents(b: Bundle): Bundle {
   const covered = new Set(b.events.map((e) => e.foraging_id).filter(Boolean));
@@ -95,8 +95,8 @@ export function applyForagingEvents(b: Bundle): Bundle {
 
 type Credits = Record<string, { artist: string; license: string; page: string }>;
 
-// Commons author fields can be long (notes, e-mail addresses, "no machine-readable author").
-// The name is enough next to the photo; the link goes to the full file page.
+// commons author fields can be long (notes, e-mail addresses, "no machine-readable author").
+// the name is enough next to the photo; the link goes to the full file page.
 export function shortArtist(a: string): string {
   let s = a
     .replace(/^No machine-readable author provided\.\s*/i, '')
@@ -106,7 +106,7 @@ export function shortArtist(a: string): string {
   return s || 'Wikimedia Commons';
 }
 
-// Photos get their local path and credit line. One that has not been downloaded yet
+// photos get their local path and credit line. one that has not been downloaded yet
 // (npm run fetch:photos) is left out with a warning instead of showing a broken image.
 export function applyPhotos(b: Bundle, credits: Credits): Bundle {
   const fill = <P extends Photo>(list: P[], owner: string): P[] =>

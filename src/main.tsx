@@ -13,7 +13,7 @@ import { App } from './App';
 import { init } from './store/state';
 import { startSync } from './store/sync';
 
-// Home-screen apps on iOS are not subject to the 7-day storage cap, but asking costs nothing.
+// home-screen apps on iOS are not subject to the 7-day storage cap, but asking costs nothing.
 void navigator.storage?.persist?.();
 
 registerSW({ immediate: true });

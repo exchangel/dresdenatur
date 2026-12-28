@@ -2,7 +2,7 @@ import type { Digest } from '../src/lib/digest';
 import type { Lang } from '../src/lib/schema';
 import { eventName, formatDate, monthName, pick, t } from '../src/i18n';
 
-// Plain text on purpose: it reads the same in Gmail, on the phone and in the Actions log.
+// plain text on purpose: it reads the same in gmail, on the phone and in the actions log.
 export function digestText(
   d: Digest,
   lang: Lang,

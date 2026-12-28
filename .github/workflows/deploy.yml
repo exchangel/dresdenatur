@@ -29,7 +29,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # Both are public by nature (they end up in the browser), so repository variables are fine.
+          # both are public by nature (they end up in the browser), so repository variables are fine.
           VITE_ORS_KEY: ${{ vars.ORS_KEY }}
           VITE_VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
       - uses: actions/upload-pages-artifact@v3

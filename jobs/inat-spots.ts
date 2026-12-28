@@ -1,5 +1,5 @@
-// Where each species has been recorded around Dresden and in Saxon Switzerland, counted per
-// square of about 1 km. Only counts, the square's centre and the latest date are kept: no
+// where each species has been recorded around dresden and in saxon switzerland, counted per
+// square of about 1 km. only counts, the square's centre and the latest date are kept: no
 // observers, no exact points, and records with hidden coordinates are skipped.
 import { INAT } from '../src/lib/config';
 import type { Bundle } from '../src/lib/schema';
@@ -18,7 +18,7 @@ export interface SpotFile {
 
 const CELL_LAT = 0.01;
 const CELL_LON = 0.015;
-// Enough squares for "which trees grow near this place"; event pages show the first eight.
+// enough squares for "which trees grow near this place"; event pages show the first eight.
 const KEEP = 60;
 const PAGES = 3;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -51,7 +51,7 @@ async function page(taxon: number, n: number): Promise<Obs[]> {
   throw new Error('iNaturalist kept failing');
 }
 
-// Newest first, up to 600 records per species.
+// newest first, up to 600 records per species.
 async function observations(taxon: number): Promise<Obs[]> {
   const all: Obs[] = [];
   for (let n = 1; n <= PAGES; n++) {

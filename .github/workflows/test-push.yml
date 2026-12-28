@@ -1,6 +1,6 @@
 name: Test push
 
-# Run by hand after turning notifications on in the app and updating PUSH_SUBSCRIPTION.
+# run by hand after turning notifications on in the app and updating PUSH_SUBSCRIPTION.
 on:
   workflow_dispatch:
 

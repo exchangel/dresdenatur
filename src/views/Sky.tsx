@@ -28,7 +28,7 @@ export function verdictOf(e: Explained): 'likely' | 'possible' | 'no' {
   return e.result?.level ?? 'no';
 }
 
-// The day after the alert date, shown in the morning card: the alert goes out the evening before.
+// the day after the alert date, shown in the morning card: the alert goes out the evening before.
 function contextLine(e: Explained, lang: Lang): string {
   const next = formatDate(addDays(e.date, 1), lang);
   const day = formatDate(e.date, lang);

@@ -121,7 +121,7 @@ export async function init(): Promise<void> {
     await setKV('deviceId', deviceId);
   }
   const saved = (await getKV<Partial<Settings>>('settings')) ?? {};
-  // The 1-5 beauty rating is gone; its weight became the popularity weight.
+  // the 1-5 beauty rating is gone; its weight became the popularity weight.
   if (saved.weights && 'beauty' in saved.weights) {
     const { beauty, ...rest } = saved.weights as Weights & { beauty: number };
     saved.weights = { ...rest, popularity: beauty };
@@ -173,7 +173,7 @@ export function liveRecords<T>(kind: SyncRecord['kind']): (SyncRecord<T> & { dat
   })[];
 }
 
-// Cards that were split or renamed. A check on the old card moves to the new one.
+// cards that were split or renamed. a check on the old card moves to the new one.
 const RENAMED: Record<string, string> = { 'event:larch-sloes': 'event:sloes' };
 async function migrateTargets() {
   const old = liveRecords<CheckData>('checkin').filter((r) => RENAMED[r.data.target]);
@@ -209,7 +209,7 @@ export async function deleteRecord(id: string) {
   ]);
 }
 
-// Used by sync and backup import: records arrive already merged.
+// used by sync and backup import: records arrive already merged.
 export async function replaceRecords(recs: SyncRecord[], notify = false) {
   await putRecords(recs);
   const byId = new Map(state.records.map((r) => [r.id, r]));
@@ -224,7 +224,7 @@ export function checksFor(target: string) {
     .sort((a, b) => b.data.date.localeCompare(a.data.date));
 }
 
-// Places I have been to: checked in at the place or one of its small sights, or on a walked route
+// places i have been to: checked in at the place or one of its small sights, or on a walked route
 // that passed one of them.
 export function visitedPlaces(bundle: Bundle): Set<string> {
   const owner = new Map<string, string>();

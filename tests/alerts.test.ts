@@ -91,7 +91,7 @@ describe('firefly night', () => {
     expect(fireflyNight(fireflyFixture('2027-06-30'), '2027-06-30')?.level).toBe('likely');
   });
   it('drops bright-moon nights to possible', () => {
-    // Full moon on 2027-06-19 (the internal moon check is the only difference here).
+    // full moon on 2027-06-19 (the internal moon check is the only difference here).
     expect(fireflyNight(fireflyFixture('2027-06-19'), '2027-06-19')?.level).toBe('possible');
   });
   it('needs warmth and calm', () => {
@@ -115,7 +115,7 @@ describe('runAlerts', () => {
 });
 
 describe('ice days', () => {
-  // The run ends the day after the evening the alert goes out.
+  // the run ends the day after the evening the alert goes out.
   const cold = (from: string) => (d: string) => ({ t: d >= from ? -3 : 4 });
 
   it('is likely after four freezing days', () => {

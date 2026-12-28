@@ -24,7 +24,7 @@ export interface DayWeather {
   windMax: number; // m/s
 }
 
-// Starting guesses: dry, 12-24 °C and light wind count as a full score.
+// starting guesses: dry, 12-24 °C and light wind count as a full score.
 export function weatherScore(w: DayWeather): number {
   const rain = 1 - Math.min(1, w.precipSum / 6) * 0.7 - (w.precipProb / 100) * 0.3;
   let temp = 1;
@@ -34,8 +34,8 @@ export function weatherScore(w: DayWeather): number {
   return Math.round(Math.max(0, Math.min(1, rain * temp * wind)) * 1000) / 1000;
 }
 
-// Page views spread over several orders of magnitude, so the scale is logarithmic: the most
-// viewed place gets 1, the least viewed 0. Places without numbers are left out (neutral).
+// page views spread over several orders of magnitude, so the scale is logarithmic: the most
+// viewed place gets 1, the least viewed 0. places without numbers are left out (neutral).
 export function popularityScores(views: Record<string, number>): Record<string, number> {
   const logs = Object.entries(views)
     .filter(([, v]) => v > 0)
@@ -66,7 +66,7 @@ export interface Row {
   factors: Factor[];
   lastChance: boolean;
   activeEvents: Event[];
-  // Set when every place of the event is closed that day; such rows sort to the bottom.
+  // set when every place of the event is closed that day; such rows sort to the bottom.
   closed?: OpenState;
 }
 
@@ -103,7 +103,7 @@ export function rank(input: ScoreInput): Row[] {
     if (input.hidden?.has(e.id) || !e.in_week) continue;
     const ws = windowScore(activeRange(e, date), date, wp);
     if (isAllYear(e.window) && !e.fixed_dates.length) ws.value = SCORE_DEFAULTS.allYearWindow;
-    // An event at several places is listed once, at the place that scores best. Places that are
+    // an event at several places is listed once, at the place that scores best. places that are
     // closed that day do not count; if all are closed the event goes to the bottom, marked.
     const all = e.place_ids.map((id) => placeById.get(id)).filter(Boolean) as Place[];
     const open = all.filter((p) => placeOpenOn(p, date).open);
@@ -134,8 +134,8 @@ export function rank(input: ScoreInput): Row[] {
     if (best) rows.push(best);
   }
 
-  // Places only come into the week through something seasonal happening there. A place with
-  // nothing on only moves with the weather and its popularity; the Sunday list covers those.
+  // places only come into the week through something seasonal happening there. a place with
+  // nothing on only moves with the weather and its popularity; the sunday list covers those.
   return rows.sort(
     (a, b) =>
       Number(!!a.closed) - Number(!!b.closed) || b.score - a.score || a.id.localeCompare(b.id),

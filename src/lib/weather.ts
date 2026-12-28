@@ -1,14 +1,14 @@
 import type { DayWeather } from './score';
 import { MIST_API } from './config';
 
-// Weather comes from my mist app's API (it forwards to Open-Meteo and DWD and caches the answers
-// for all my apps). If mist does not answer quickly, the same request goes to Open-Meteo directly,
+// weather comes from my mist app's API (it forwards to open-meteo and DWD and caches the answers
+// for all my apps). if mist does not answer quickly, the same request goes to open-meteo directly,
 // so nothing here depends on mist being up.
 const OPEN_METEO = 'https://api.open-meteo.com/v1/forecast';
 const MIST_TIMEOUT_MS = 6000;
 
 export interface Hourly {
-  time: string[]; // local Berlin time, "YYYY-MM-DDTHH:MM"
+  time: string[]; // local berlin time, "YYYY-MM-DDTHH:MM"
   temperature_2m: number[];
   relative_humidity_2m: number[];
   cloud_cover_low: number[];
@@ -18,7 +18,7 @@ export interface Hourly {
   precipitation: number[];
   precipitation_probability: number[];
   temperature_925hPa: number[];
-  // Only used to explain things on the sky page; older cached data may not have them.
+  // only used to explain things on the sky page; older cached data may not have them.
   dew_point_2m?: number[];
   visibility?: number[];
   snow_depth?: number[];
@@ -61,7 +61,7 @@ interface PointJson {
   daily?: Record<string, (number | string | null)[]> | null;
 }
 
-// Open-Meteo returns an object for one point and an array for several.
+// open-meteo returns an object for one point and an array for several.
 function asArray<T>(json: T | T[]): T[] {
   return Array.isArray(json) ? json : [json];
 }
@@ -80,7 +80,7 @@ interface Ask {
   daily?: readonly string[];
 }
 
-// The order of the query parameters is fixed so equal requests share mist's cache entry.
+// the order of the query parameters is fixed so equal requests share mist's cache entry.
 export function mistUrl(a: Ask, base = MIST_API): string {
   const q = [
     `pts=${a.points.map((p) => `${p.lat.toFixed(2)},${p.lon.toFixed(2)}`).join(';')}`,
@@ -111,7 +111,7 @@ export async function fetchPoints(a: Ask): Promise<{ points: PointJson[]; source
       if (Array.isArray(j.points) && j.points.length === a.points.length)
         return { points: j.points, source: 'mist' };
     } catch {
-      // Fall through to Open-Meteo.
+      // fall through to open-meteo.
     }
   }
   const j = (await getJson(openMeteoUrl(a))) as PointJson | PointJson[];
@@ -166,7 +166,7 @@ export interface OfficialAlert {
   expires: number | null;
 }
 
-// DWD warnings (German or English only). Through mist when it answers, else Bright Sky directly.
+// DWD warnings (german or english only). through mist when it answers, else bright sky directly.
 export async function fetchOfficialAlerts(p: Point, lang: 'en' | 'de'): Promise<OfficialAlert[]> {
   const lat = p.lat.toFixed(2);
   const lon = p.lon.toFixed(2);
@@ -178,7 +178,7 @@ export async function fetchOfficialAlerts(p: Point, lang: 'en' | 'de'): Promise<
       )) as { alerts: OfficialAlert[] };
       if (Array.isArray(j.alerts)) return j.alerts;
     } catch {
-      // Fall through to Bright Sky.
+      // fall through to bright sky.
     }
   }
   const raw = (await getJson(`https://api.brightsky.dev/alerts?lat=${lat}&lon=${lon}`)) as {

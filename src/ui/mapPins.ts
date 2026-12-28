@@ -6,7 +6,7 @@ import type { Place } from '../lib/schema';
 export type PinKind = 'rock' | 'water' | 'forest' | 'building' | 'animal';
 export const PIN_KINDS: PinKind[] = ['rock', 'water', 'forest', 'building', 'animal'];
 
-// The first tag that says what the place is decides the glyph.
+// the first tag that says what the place is decides the glyph.
 const BY_TAG: [PinKind, string[]][] = [
   ['animal', ['zoo', 'feeding']],
   ['building', ['castle', 'palace', 'vineyards']],
@@ -129,7 +129,7 @@ function draw(
   return { width: w, height: h, data: new Uint8Array(c.getImageData(0, 0, w, h).data.buffer) };
 }
 
-// Adds (or, after a theme change, replaces) every pin image on the map.
+// adds (or, after a theme change, replaces) every pin image on the map.
 export function addPins(
   m: MLMap,
   colors: { fill: string; picked: string; line: string; badge: string },

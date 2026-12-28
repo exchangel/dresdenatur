@@ -19,22 +19,22 @@ Things I could not verify or decide yet. Each one says what is known and what to
 - **Bohemian Switzerland trail warnings.** The best page I found is
   `https://www.npcs.cz/en/bezpecnost` (safety, closed trails in the west of the park). There is no
   separate closures list in English. It is used as the `bohemian-switzerland` warning link.
-- **Mushroom rules PDF.** The Sachsenforst PDF in the brief
+- **Mushroom rules PDF.** The Sachsenforst PDF I used
   (`wehlen-online.de/.../38-25-Gebote-zum-Pilze-sammeln-...pdf`) now returns 404. The rule is
   still in the app; find the current link.
 - **NABU media page** for the bird counts answers automated requests with 403. It probably works
-  in a browser. The garden bird count dates (7-9 May 2027) come from the brief; the NABU page
+  in a browser. The garden bird count dates (7-9 May 2027) are not confirmed; the NABU page
   linked is the winter count page. Check the dates on the "Stunde der Gartenvögel" page.
 - **"Gras macht Spaß" in Görlitz.** Only in the 2021 zoo magazine; not on the current website.
   Ask at the entrance.
-- **Red panda day.** Which zoo? The brief only says 2026 was 27 September. No place is set.
+- **Red panda day.** Which zoo? In 2026 it was on 27 September. No place is set.
 - **Fish harvest and forest festival.** Probably Moritzburg, but not confirmed. No place is set.
 - **Feeding animals in Bischofswerda, Zittau, Hoyerswerda.** Not confirmed, so not in the app.
 - **Königsbrücker Heide.** The coordinates are an information board on the west side from
   OpenStreetMap. A better entry point would help.
 - **Fireflies.** No fixed spot yet. Also the English Wikipedia has no article on _Lamprohiza
   splendidula_, so the card links to "Firefly".
-- **Turkish names.** Changed from the brief: _Larix decidua_ is "Avrupa melezi" (karaçam is
+- **Turkish names.** _Larix decidua_ is "Avrupa melezi" (karaçam is
   _Pinus nigra_); _Tilia cordata_ is "Küçük yapraklı ıhlamur" (Wikidata); _Sorbus aucuparia_ is
   "Kuş üvezi" (Wikidata); _Platanus × hispanica_ is "Londra çınarı" (Wikidata). Märzenbecher is
   _Leucojum vernum_; "kardelen" is _Galanthus_ (snowdrop). I could not find an established
@@ -59,7 +59,7 @@ These are standard field marks but are not in the linked English Wikipedia artic
 - European larch: soft needles in bunches (short shoots are in the article, the bunches are not).
 - Sessile oak winter tip (acorn cups without stalks under the tree) is derived from the stalkless acorns.
 
-The hairy leaf edge of the beech from the brief was not in the article and was left out.
+The hairy leaf edge of the beech is not in the article, so it is not in the app.
 
 ## Seasons of places
 
@@ -83,7 +83,7 @@ closures list, park FAQ of 8 December, VVO line timetables valid from 13 Decembe
 timetable). What I could not settle:
 
 - **Amselfall.** Not named on the national park closures list or in the FAQ. The place note says
-  "check on site" until I know.
+  so until I know.
 - **Kromlau on a Sunday.** Train to Weißwasser is fine; I found no confirmed Sunday bus on to
   Kromlau. Check the VVO/ZVON timetable before the rhododendron weekend.
 - **Weißeritztalbahn in winter.** The winter timetable for Freital-Hainsberg to Rabenau was not
@@ -104,7 +104,7 @@ timetable). What I could not settle:
 - Cranes: calibration is off. iNaturalist records in the Dresden box include cranes that breed
   nearby, which pushed the spring window to May.
 - Most foraging items have too few iNaturalist records with flowering or fruiting annotations
-  (under 30), so they keep the hand-written window. That is the intended fallback.
+  (under 30), so they keep the hand-written window.
 
 ## Design decisions to look at again
 

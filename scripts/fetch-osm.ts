@@ -1,7 +1,7 @@
-// Build-time OpenStreetMap jobs. The app never queries OSM services at runtime.
-//  1. The fixed region polygon for "% of Saxon Switzerland seen": the national park plus the
-//     surrounding landscape protection area (German side), simplified.
-//  2. A check that every osm_id in data/places.yaml still points where the YAML says.
+// build-time OpenStreetMap jobs. the app never queries OSM services at runtime.
+//  1. the fixed region polygon for "% of saxon switzerland seen": the national park plus the
+//     surrounding landscape protection area (german side), simplified.
+//  2. a check that every osm_id in data/places.yaml still points where the YAML says.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
@@ -94,10 +94,10 @@ async function checkCoords() {
     const rows = await lookup(chunk.map((p) => toNominatim(p.osm_id!)));
     const byId = new Map(rows.map((r) => [`${r.osm_type}/${r.osm_id}`, r]));
     for (const p of chunk) {
-      // Nominatim leaves out some small things (an old mine adit, for one); ask the OSM API.
+      // nominatim leaves out some small things (an old mine adit, for one); ask the OSM API.
       const r = byId.get(p.osm_id!) ?? (await fromOsmApi(p.osm_id!));
       if (!r) {
-        // Nominatim does not index route relations (hiking trails), so those are skipped.
+        // nominatim does not index route relations (hiking trails), so those are skipped.
         if (p.osm_id!.startsWith('relation/')) console.log(`  ${p.id}: ${p.osm_id} skipped`);
         else {
           console.warn(`  ${p.id}: ${p.osm_id} not found`);

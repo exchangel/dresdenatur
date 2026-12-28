@@ -58,13 +58,13 @@ export async function weatherInputs(
       ALERT_CONFIG.dresden,
     ],
     days,
-    // The ice check looks back over the last few days.
+    // the ice check looks back over the last few days.
     ALERT_CONFIG.iceDays.maxRun - 2,
   );
   return { valley, summit, dresden };
 }
 
-// Secrets come from GitHub Actions; a missing one just skips that channel.
+// secrets come from GitHub actions; a missing one just skips that channel.
 export async function sendEmail(subject: string, text: string) {
   const { GMAIL_USER, GMAIL_APP_PASSWORD, MAIL_TO } = process.env;
   if (DRY) return console.log(`--- email: ${subject}\n${text}`);
@@ -97,7 +97,7 @@ export async function sendPhone(title: string, body: string, path = ''): Promise
   for (const [i, sub] of subs.entries()) {
     const where = `device ${i + 1}/${subs.length} (${new URL(sub.endpoint).host})`;
     try {
-      // A day is plenty: a digest or alert that arrives later than that is useless anyway.
+      // a day is plenty: a digest or alert that arrives later than that is useless anyway.
       await webpush.sendNotification(sub, payload, { TTL: 24 * 3600, urgency: 'high' });
       console.log(`push sent to ${where}`);
       ok++;
@@ -108,12 +108,12 @@ export async function sendPhone(title: string, body: string, path = ''): Promise
       else console.log(`push to ${where} failed: ${code ?? ''} ${(e as Error).message}`);
     }
   }
-  // A red run in Actions is the only way I notice that nothing arrives.
+  // a red run in actions is the only way i notice that nothing arrives.
   if (ok === 0) process.exitCode = 1;
   return ok > 0;
 }
 
-// The secret holds one subscription or the list the app copies (one per device).
+// the secret holds one subscription or the list the app copies (one per device).
 export function parseSubscriptions(raw: string): webpush.PushSubscription[] {
   const v = JSON.parse(raw) as webpush.PushSubscription | webpush.PushSubscription[];
   return (Array.isArray(v) ? v : [v]).filter((s) => s?.endpoint && s.keys?.p256dh && s.keys.auth);

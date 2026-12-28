@@ -45,7 +45,7 @@ export function AllEvents() {
   const { bundle } = useAppState();
   const lang = useLang();
   const sorted = [...bundle!.events].sort((a, b) => {
-    // Plan year runs December to November.
+    // plan year runs december to november.
     const k = (w: string) => (w >= '12-01' ? `0${w}` : `1${w}`);
     return k(a.window.start).localeCompare(k(b.window.start));
   });

@@ -18,7 +18,7 @@ describe('iNaturalist normalisation', () => {
   });
 
   it('removes an effort spike', () => {
-    // Week 18 has five times the observers (a bioblitz); the species share stays the same.
+    // week 18 has five times the observers (a bioblitz); the species share stays the same.
     const species: Record<string, number> = {};
     const all: Record<string, number> = {};
     for (let w = 1; w <= 53; w++) {
@@ -63,7 +63,7 @@ describe('iNaturalist normalisation', () => {
   });
 
   it('keeps two seasons apart', () => {
-    // A bird that passes in spring (weeks 8-12) and autumn (weeks 40-46).
+    // a bird that passes in spring (weeks 8-12) and autumn (weeks 40-46).
     const species: Record<string, number> = {};
     const all: Record<string, number> = {};
     for (let w = 1; w <= 53; w++) {

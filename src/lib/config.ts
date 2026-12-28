@@ -1,4 +1,4 @@
-// Every number in this file is a starting guess, not a sourced fact. They are here so they can be
+// every number in this file is a starting guess, not a sourced fact. they are here so they can be
 // tuned once there are a few months of alerts with "seen it / didn't see it" answers.
 
 export const BERLIN = 'Europe/Berlin';
@@ -12,7 +12,7 @@ export const ALERT_CONFIG = {
     maxWind: 3, // m/s
     minInversion: 1, // K, 925 hPa (or summit) warmer than the valley
     likelyHours: 2,
-    // Elbe at the Bad Schandau Elbkai pier (OpenStreetMap node 27453043).
+    // elbe at the bad schandau elbkai pier (OpenStreetMap node 27453043).
     valley: { lat: 50.9166, lon: 14.1521 },
     viewpoints: ['bastei', 'lilienstein', 'schrammsteine', 'gamrig'],
   },
@@ -35,7 +35,7 @@ export const ALERT_CONFIG = {
     maxRain: 0,
     maxMoonIllumination: 0.3,
   },
-  // Icicles and frozen waterfalls: a run of freezing days at the Elbe in Bad Schandau. A day counts
+  // icicles and frozen waterfalls: a run of freezing days at the elbe in bad schandau. a day counts
   // when it stays at or below maxDayMax, or its night drops to maxDayMin.
   iceDays: {
     season: { start: '11-15', end: '03-15' },
@@ -45,7 +45,7 @@ export const ALERT_CONFIG = {
     likelyRun: 4,
     maxRun: 5, // days looked at, ending with the day after the alert
   },
-  // Dresden city centre, used for the frost, toad and firefly checks.
+  // dresden city centre, used for the frost, toad and firefly checks.
   dresden: { lat: 51.05, lon: 13.74 },
 };
 
@@ -62,11 +62,11 @@ export const SCORE_DEFAULTS = {
     boat: 0.3,
   } as Record<string, number>,
   natureCap: 3,
-  // Things that run all year (zoo feeding) are not time-critical, so being "in season" counts less.
+  // things that run all year (zoo feeding) are not time-critical, so being "in season" counts less.
   allYearWindow: 0.25,
 };
 
-// Sunday suggestions. Something in season counts more than being the most popular place;
+// sunday suggestions. something in season counts more than being the most popular place;
 // a place whose season has not come (or is over) keeps 60 % of its score.
 export const SUNDAY = {
   season: 3,
@@ -74,7 +74,7 @@ export const SUNDAY = {
   weather: 1.5,
   outOfSeason: 0.6,
   severeWarning: 0.6,
-  // A general season longer than two months counts this much of a dated or short one.
+  // a general season longer than two months counts this much of a dated or short one.
   shortSeasonDays: 62,
   longSeason: 0.6,
 };
@@ -96,7 +96,7 @@ export const INAT = {
   centralShare: 0.8,
   minObservations: 30,
   marginWeeks: 4,
-  // Dresden plus Saxon Switzerland, including the Czech side.
+  // dresden plus saxon switzerland, including the czech side.
   box: { nelat: 51.2, nelng: 14.45, swlat: 50.8, swlng: 13.55 },
   delayMs: 1100,
   userAgent: 'dresdenatur/1.0 (+https://github.com/exchangel/dresdenatur)',
@@ -109,13 +109,13 @@ export const SYNC = {
   gistFile: 'dresdenatur.json',
 };
 
-// openrouteservice keys are free and end up in the client anyway. Set ORS_KEY as a repository
+// openrouteservice keys are free and end up in the client anyway. set ORS_KEY as a repository
 // variable (or paste one in settings) to rotate it; without a key routing goes to BRouter.
 export const ORS_KEY: string = import.meta.env?.VITE_ORS_KEY ?? '';
 export const VAPID_PUBLIC_KEY: string = import.meta.env?.VITE_VAPID_PUBLIC_KEY ?? '';
 
-// My mist app's weather API (github.com/exchangel/mist-weather). Empty turns it off; weather then
-// comes straight from Open-Meteo. VITE_MIST_API in the app, MIST_API in the jobs.
+// my mist app's weather API (github.com/exchangel/mist-weather). empty turns it off; weather then
+// comes straight from open-meteo. VITE_MIST_API in the app, MIST_API in the jobs.
 export const MIST_API: string =
   import.meta.env?.VITE_MIST_API ??
   (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.MIST_API ??

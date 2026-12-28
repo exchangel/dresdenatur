@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 
-// Hash routes work on GitHub Pages without a 404 trick: #/week, #/event/toad-migration, ...
+// hash routes work on GitHub pages without a 404 trick: #/week, #/event/toad-migration, ...
 export function parseHash(h = location.hash): { parts: string[]; query: URLSearchParams } {
   const [path, q] = h.replace(/^#\/?/, '').split('?');
   return {

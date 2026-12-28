@@ -1,5 +1,5 @@
-// Suggestions for a Sunday hike: every place, ranked by what is on there that day, how popular it
-// is and the weather. A place with a season (snowflake meadows, boat trips) that is not in season
+// suggestions for a sunday hike: every place, ranked by what is on there that day, how popular it
+// is and the weather. a place with a season (snowflake meadows, boat trips) that is not in season
 // drops down; when nothing is in season anywhere, popularity and weather decide.
 import type { AlertType, Bundle, Event, Place } from './schema';
 import { activeRange, addDays, isAllYear, placeOpenOn, weekday, type OpenState } from './season';
@@ -26,15 +26,15 @@ export interface SundayInput {
   popularity: Record<string, number>; // 0..1
   weather: Record<string, DayWeather | undefined>;
   visited: Set<string>;
-  // Weather-made events (sea of fog, icicles) only count when their model says yes that day.
+  // weather-made events (sea of fog, icicles) only count when their model says yes that day.
   alerts?: AlertType[];
-  // Strongest official warning near each place for that day.
+  // strongest official warning near each place for that day.
   warnings?: Record<string, Severity | undefined>;
 }
 
 const RANK: Severity[] = ['minor', 'moderate', 'severe', 'extreme'];
 
-// The strongest DWD warning that overlaps the hiking hours of that day (07–17 UTC).
+// the strongest DWD warning that overlaps the hiking hours of that day (07–17 UTC).
 export function warningOn(list: OfficialAlert[], date: string): OfficialAlert | null {
   const from = Date.parse(`${date}T07:00:00Z`) / 1000;
   const to = Date.parse(`${date}T17:00:00Z`) / 1000;
@@ -42,11 +42,11 @@ export function warningOn(list: OfficialAlert[], date: string): OfficialAlert | 
   return hits.sort((a, b) => RANK.indexOf(b.severity) - RANK.indexOf(a.severity))[0] ?? null;
 }
 
-// DWD warnings are fetched for two points: the Elbe at Bad Schandau and Dresden.
+// DWD warnings are fetched for two points: the elbe at bad schandau and dresden.
 export const areaOf = (p: Place): 'ss' | 'dresden' =>
   p.region === 'near_dresden' ? 'dresden' : 'ss';
 
-// The coming Sunday (today if it is Sunday).
+// the coming sunday (today if it is sunday).
 export function nextSunday(today: string): string {
   return addDays(today, (7 - weekday(today)) % 7);
 }
@@ -59,7 +59,7 @@ const doy = (mmdd: string) => {
 };
 const windowDays = (e: Event) => ((doy(e.window.end) - doy(e.window.start) + 365) % 365) + 1;
 
-// How much an event that is on makes the place worth going to: a dated or sourced thing, or a
+// how much an event that is on makes the place worth going to: a dated or sourced thing, or a
 // short season, counts fully; a vague season of several months (winter tree ID) counts less.
 function weight(e: Event): number {
   if (e.fixed_dates.length || e.confidence === 'sourced' || windowDays(e) <= SUNDAY.shortSeasonDays)
@@ -75,7 +75,7 @@ export function rankPlaces(input: SundayInput): PlacePick[] {
     const on = (e: Event) =>
       activeRange(e, date) !== null && (e.alert === null || alerts.has(e.alert));
     const active = here.filter(on);
-    // Weather-made events are not a season the place waits for, so they never pull it down.
+    // weather-made events are not a season the place waits for, so they never pull it down.
     const waiting = here.filter((e) => !on(e) && e.alert === null);
     const open = placeOpenOn(place, date);
     const wx = input.weather[place.id];

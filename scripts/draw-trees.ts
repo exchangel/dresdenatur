@@ -1,6 +1,6 @@
-// Draws the tree guide icons from simple shapes: 64x64, 1.5 stroke, round caps and joins, one
-// line colour and one accent colour, both from CSS variables. The accent marks the feature the
-// card tells you to look for. Run `npm run draw:trees` after changing anything here.
+// draws the tree guide icons from simple shapes: 64x64, 1.5 stroke, round caps and joins, one
+// line colour and one accent colour, both from CSS variables. the accent marks the feature the
+// card tells you to look for. run `npm run draw:trees` after changing anything here.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -28,7 +28,7 @@ const circle = (c: P, r: number, cls = '') =>
 const ellipse = (c: P, rx: number, ry: number, rot = 0, cls = '') =>
   `<ellipse ${cls} cx="${f(c[0])}" cy="${f(c[1])}" rx="${f(rx)}" ry="${f(ry)}" transform="rotate(${f(rot)} ${f(c[0])} ${f(c[1])})"/>`;
 
-// Closed smooth curve through points (Catmull-Rom turned into cubic Béziers).
+// closed smooth curve through points (catmull-rom turned into cubic Béziers).
 function smooth(pts: P[], closed = true): string {
   const n = pts.length;
   const at = (i: number) => pts[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))];
@@ -48,7 +48,7 @@ function smooth(pts: P[], closed = true): string {
 const poly = (pts: P[], closed = true) =>
   'M' + pts.map((p) => `${f(p[0])} ${f(p[1])}`).join('L') + (closed ? 'Z' : '');
 
-// A leaf blade from base to tip; `edge` shapes the outline (lobes or teeth).
+// a leaf blade from base to tip; `edge` shapes the outline (lobes or teeth).
 function blade(
   base: P,
   tip: P,
@@ -91,7 +91,7 @@ function veins(base: P, tip: P, pairs: number, spread: number, cls = ''): string
   return out;
 }
 
-// Palmate outline around a centre: `lobes` lobes spread over the circle except a gap for the
+// palmate outline around a centre: `lobes` lobes spread over the circle except a gap for the
 // stalk; `sharp` > 1 gives pointed tips, < 1 rounded ones.
 function palm(
   c: P,
@@ -140,7 +140,7 @@ function crown(c: P, rx: number, ry: number, bumps: number, seed: number, cls = 
 
 const ground = line([10, 59], [54, 59]);
 
-// Small reusable drawings
+// small reusable drawings
 const acorn = (c: P, cls = '') => [
   ellipse([c[0], c[1] + 3], 3.2, 4.4, 0, cls),
   path(`M${c[0] - 4} ${c[1]}Q${c[0]} ${c[1] - 4} ${c[0] + 4} ${c[1]}Z`, cls),

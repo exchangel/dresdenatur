@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import area from '@turf/area';
 import { fogMask, percentSeen, revealed, type Area } from '../src/lib/fog';
 
-// A 0.1° x 0.1° square near Rathen stands in for the region.
+// a 0.1° x 0.1° square near rathen stands in for the region.
 const region: Area = {
   type: 'Feature',
   properties: {},

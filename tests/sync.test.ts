@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { decrypt, encrypt } from '../src/lib/crypto';
 import { changedFrom, mergeRecords, type SyncRecord } from '../src/lib/merge';
 
-// Fewer iterations keep the test fast; the app uses SYNC.pbkdf2Iterations.
+// fewer iterations keep the test fast; the app uses SYNC.pbkdf2Iterations.
 const ITER = 1000;
 
 describe('crypto', () => {

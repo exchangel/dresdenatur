@@ -9,7 +9,7 @@ import type { Feature, MultiPolygon, Polygon } from 'geojson';
 
 export type Area = Feature<Polygon | MultiPolygon>;
 
-// Everything below runs on the device; tracks never leave it except inside the encrypted blob.
+// everything below runs on the device; tracks never leave it except inside the encrypted blob.
 export function revealed(
   tracks: [number, number][][],
   points: [number, number][],
@@ -37,7 +37,7 @@ export function percentSeen(seen: Area | null, region: Area): number {
   return Math.round((area(inside) / area(region)) * 1000) / 10;
 }
 
-// The wash covers a fixed box around Dresden and Saxon Switzerland with holes where I have been.
+// the wash covers a fixed box around dresden and saxon switzerland with holes where i have been.
 export const FOG_BOX: [number, number, number, number] = [13.4, 50.7, 14.7, 51.35];
 
 export function fogMask(seen: Area | null): Area {

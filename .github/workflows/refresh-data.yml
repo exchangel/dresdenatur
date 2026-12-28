@@ -1,6 +1,6 @@
 name: Refresh data
 
-# Weekly. The commit it makes every week (job-state.json) also keeps the repository active,
+# weekly. the commit it makes every week (job-state.json) also keeps the repository active,
 # because GitHub disables scheduled workflows in public repositories after 60 days without activity.
 on:
   schedule:

@@ -17,7 +17,7 @@ export function pick(l: L | null | undefined, lang: Lang): string {
   return l ? l[lang] : '';
 }
 
-// Turkish mode keeps the German name in brackets: that is what signs and search results use.
+// turkish mode keeps the german name in brackets: that is what signs and search results use.
 export function eventName(e: Pick<Event, 'name'>, lang: Lang): string {
   return lang === 'tr' ? `${e.name.tr} (${e.name.de})` : e.name[lang];
 }
@@ -41,7 +41,7 @@ export function formatDate(iso: string, lang: Lang, withYear = false): string {
   });
 }
 
-// "23 December": for headings and sentences, where a short month reads badly
+// "23 december": for headings and sentences, where a short month reads badly
 export function formatDay(iso: string, lang: Lang): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale(lang), {
     day: 'numeric',

@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// GitHub Pages cannot send headers, so the policy goes into a meta tag. It is only added to the
+// GitHub pages cannot send headers, so the policy goes into a meta tag. it is only added to the
 // production build because the dev server needs inline scripts and a websocket.
 const CSP = [
   "default-src 'self'",
@@ -57,7 +57,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2,json}'],
-        // City tree tiles are cached when viewed, not up front.
+        // city tree tiles are cached when viewed, not up front.
         globIgnores: ['build-data/trees/*.json'],
         maximumFileSizeToCacheInBytes: 6_000_000,
       },
@@ -79,6 +79,6 @@ export default defineConfig({
       },
     }),
   ],
-  // No data: URLs, so the CSP can stay at font-src 'self'.
+  // no data: URLs, so the CSP can stay at font-src 'self'.
   build: { target: 'es2022', chunkSizeWarningLimit: 1200, assetsInlineLimit: 0 },
 });

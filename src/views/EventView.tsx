@@ -21,7 +21,7 @@ import { addDays } from '../lib/season';
 import { todayISO } from '../ui/time';
 import { Photos, SpotList } from '../ui/spots';
 
-// Safety first: look-alikes and the safety text come before anything else on the card.
+// safety first: look-alikes and the safety text come before anything else on the card.
 export function ForagingCard({ item, lang }: { item: Foraging; lang: Lang }) {
   return (
     <>
@@ -149,7 +149,7 @@ export function EventView({ id }: { id: string }) {
     .map((pid) => bundle!.places.find((p) => p.id === pid)!)
     .filter(Boolean);
   const when = eventWindowText(e, lang);
-  // One "where recorded" list per species; the larch and sloe card has two.
+  // one "where recorded" list per species; the larch and sloe card has two.
   const latinOf = (taxon: number) =>
     forage?.taxon_id === taxon
       ? forage.latin

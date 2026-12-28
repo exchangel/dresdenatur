@@ -1,4 +1,4 @@
-// Photos with their credit, and the "where it was recorded" list from inat-spots.json.
+// photos with their credit, and the "where it was recorded" list from inat-spots.json.
 import { useEffect, useState } from 'preact/hooks';
 import type { Bundle, Lang, Photo } from '../lib/schema';
 import { formatDate, pick, t, type Key } from '../i18n';
@@ -50,7 +50,7 @@ export const km = (a: [number, number], b: [number, number]) =>
 
 const DIRS = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'] as const;
 
-// "Amselfall, 1.4 km north": the nearest place or small thing, so a square is easy to picture.
+// "amselfall, 1.4 km north": the nearest place or small thing, so a square is easy to picture.
 export function describe(
   bundle: Bundle,
   lat: number,
@@ -80,7 +80,7 @@ export function describe(
 
 const NEAR_KM = 3;
 
-// Guide trees with iNaturalist records within 3 km of a place, most records first.
+// guide trees with iNaturalist records within 3 km of a place, most records first.
 export function TreesNear({
   coords,
   bundle,

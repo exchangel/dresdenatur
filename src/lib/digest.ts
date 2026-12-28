@@ -26,7 +26,7 @@ export interface Digest {
   weather: AlertResult[];
 }
 
-// The digest goes out on Friday and covers Monday to Sunday of the following week.
+// the digest goes out on friday and covers monday to sunday of the following week.
 export function nextWeek(today: string): { start: string; end: string } {
   const start = addDays(mondayOf(today), 7);
   return { start, end: addDays(start, 6) };
@@ -65,7 +65,7 @@ export function buildDigest(bundle: Bundle, today: string, weather: AlertResult[
     )
     .sort((a, b) => a.date.localeCompare(b.date));
 
-  // Items with google_from (unknown dates, or tickets not on sale yet) show up from that month
+  // items with google_from (unknown dates, or tickets not on sale yet) show up from that month
   // until their window has passed.
   const checkDate = bundle.events.filter((e) => {
     if (!e.google_from) return false;
@@ -77,8 +77,8 @@ export function buildDigest(bundle: Bundle, today: string, weather: AlertResult[
     return !occ || occ.end >= start;
   });
 
-  // Sea-of-clouds alerts are dated the evening before, so Sunday evening belongs to Monday morning.
-  // First frost only counts once.
+  // sea-of-clouds alerts are dated the evening before, so sunday evening belongs to monday morning.
+  // first frost only counts once.
   const weatherInWeek = weather
     .filter(
       (w) =>
@@ -104,7 +104,7 @@ export function isEmpty(d: Digest): boolean {
 }
 
 // GitHub cron runs in UTC, so the job is scheduled for both 16:00 and 17:00 UTC and only the run
-// that lands in the 18:00 Berlin hour sends.
+// that lands in the 18:00 berlin hour sends.
 export function isBerlinHour(now: Date, hour: number): boolean {
   return DateTime.fromJSDate(now).setZone(BERLIN).hour === hour;
 }

@@ -20,7 +20,7 @@ export function dinMinutes(distanceM: number, ascentM: number, descentM: number)
   return Math.round((Math.max(h, v) + Math.min(h, v) / 2) * 60);
 }
 
-// Small bumps in the elevation model add up; only count changes of at least `step` metres.
+// small bumps in the elevation model add up; only count changes of at least `step` metres.
 export function climb(coords: Coord3[], step = 3): { ascent: number; descent: number } {
   let ascent = 0;
   let descent = 0;
@@ -136,7 +136,7 @@ ${pts}
 `;
 }
 
-// Distance from a point to a polyline in metres, using a local flat projection (fine at this scale).
+// distance from a point to a polyline in metres, using a local flat projection (fine at this scale).
 export function distanceToLine(p: LonLat, line: LonLat[] | Coord3[]): number {
   const k = Math.cos((p[1] * Math.PI) / 180) * 111_320;
   const x = (q: number[]) => (q[0] - p[0]) * k;

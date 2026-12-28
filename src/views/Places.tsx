@@ -92,7 +92,7 @@ export function Places() {
 const eventsAt = (bundle: Bundle, placeId: string) =>
   bundle.events.filter((e) => e.place_ids.includes(placeId));
 
-// One line in the list, so a place with a season stands out: "Mar 1 – Apr 30: Märzenbecher".
+// one line in the list, so a place with a season stands out: "mar 1 – apr 30: märzenbecher".
 function YearLine({ placeId }: { placeId: string }) {
   const { bundle } = useAppState();
   const lang = useLang();
@@ -110,7 +110,7 @@ function YearLine({ placeId }: { placeId: string }) {
   );
 }
 
-// "When to go": everything tied to this place across the year, each with its season strip.
+// "when to go": everything tied to this place across the year, each with its season strip.
 function YearHere({ placeId }: { placeId: string }) {
   const { bundle } = useAppState();
   const lang = useLang();

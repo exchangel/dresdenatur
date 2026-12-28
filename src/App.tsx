@@ -20,7 +20,7 @@ const TABS = ['week', 'map', 'places', 'trees', 'more'] as const;
 // pages that use the whole width
 const FULL = ['week', 'map'];
 
-// Which tab a route belongs to, so the right one is highlighted on detail pages.
+// which tab a route belongs to, so the right one is highlighted on detail pages.
 const TAB_OF: Record<string, string> = {
   event: 'week',
   sunday: 'week',

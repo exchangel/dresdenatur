@@ -1,8 +1,8 @@
-// How popular each place is: Wikipedia page views of its articles over the last 12 full months,
-// summed over languages. The app turns the totals into a 0..1 score (log scale), so only the order
+// how popular each place is: wikipedia page views of its articles over the last 12 full months,
+// summed over languages. the app turns the totals into a 0..1 score (log scale), so only the order
 // and rough distance between places matter.
 //   npm run fetch:popularity
-// The monthly refresh job calls fetchPopularity() too.
+// the monthly refresh job calls fetchPopularity() too.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Bundle, Place } from '../src/lib/schema';
@@ -12,7 +12,7 @@ const API = 'https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const pad = (n: number) => String(n).padStart(2, '0');
 
-// "de:Bastei (Fels)" for each article of a place. Without wiki_articles, the Wikipedia links in
+// "de:bastei (fels)" for each article of a place. without wiki_articles, the wikipedia links in
 // its sources are used.
 export function articlesOf(p: Place): string[] {
   if (p.wiki_articles.length) return p.wiki_articles;
@@ -22,7 +22,7 @@ export function articlesOf(p: Place): string[] {
   });
 }
 
-// The last 12 complete months before `today`, as the API's YYYYMMDDHH range.
+// the last 12 complete months before `today`, as the API's YYYYMMDDHH range.
 export function lastYear(today: Date): { start: string; end: string } {
   const y = today.getUTCFullYear();
   const m = today.getUTCMonth(); // 0-based: the current month, which is not complete

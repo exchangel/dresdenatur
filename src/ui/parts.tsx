@@ -30,7 +30,7 @@ export function EventName({ event }: { event: Pick<Event, 'name'> }) {
   );
 }
 
-// Season strip: the window as a green band across the twelve months, today as a line.
+// season strip: the window as a green band across the twelve months, today as a line.
 export function SeasonStrip({
   window: w,
   fixed,
@@ -193,7 +193,7 @@ export function WarningLinks({ ids }: { ids: string[] }) {
 
 const MAX_NOTE = 500;
 
-// Check-ins: a date and an optional short note. Several per target are fine (places get revisited).
+// check-ins: a date and an optional short note. several per target are fine (places get revisited).
 export function CheckBlock({ target, label }: { target: string; label?: string }) {
   const lang = useLang();
   useAppState();
@@ -255,7 +255,7 @@ export function CheckBlock({ target, label }: { target: string; label?: string }
 
 type CheckRec = ReturnType<typeof checksFor>[number];
 
-// One check with its date and note, which can be changed or taken back.
+// one check with its date and note, which can be changed or taken back.
 export function CheckItem({ rec, title }: { rec: CheckRec; title?: ComponentChildren }) {
   const lang = useLang();
   const [editing, setEditing] = useState(false);
@@ -365,7 +365,7 @@ export function eventWindowText(e: Event, lang: Lang): string {
   return `${formatDate(r.start, lang)} – ${formatDate(r.end, lang)}`;
 }
 
-// "Fri–Sun" or "Sat, Sun" from ISO weekday numbers.
+// "fri–sun" or "sat, sun" from ISO weekday numbers.
 export function weekdaysText(days: number[], lang: Lang): string {
   const s = [...days].sort();
   const name = (d: number) => t(lang, `weekday.${d}` as Key);
@@ -375,8 +375,8 @@ export function weekdaysText(days: number[], lang: Lang): string {
     : s.map(name).join(', ');
 }
 
-// A short line for lists: nothing when the place is simply open, otherwise why not or the
-// restriction ("only Fri–Sun 10–16").
+// a short line for lists: nothing when the place is simply open, otherwise why not or the
+// restriction ("only fri–sun 10–16").
 export function OpenBadge({ place, date }: { place: Place; date: string }) {
   const lang = useLang();
   const st = placeOpenOn(place, date);
@@ -396,7 +396,7 @@ export function OpenBadge({ place, date }: { place: Place; date: string }) {
   return <span class="chip">{t(lang, 'place.onlyDays', { days: parts.join(' ') })}</span>;
 }
 
-// Opening periods and what I found out about closures and transport, with the date I checked.
+// opening periods and what i found out about closures and transport, with the date i checked.
 export function StatusBox({ place }: { place: Place }) {
   const lang = useLang();
   if (!place.status && !place.open.length) return null;

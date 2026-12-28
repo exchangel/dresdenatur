@@ -1,8 +1,8 @@
 name: Weekly digest
 
-# Friday evening in Berlin. GitHub often starts scheduled runs late or drops some, so this tries
+# friday evening in berlin. GitHub often starts scheduled runs late or drops some, so this tries
 # every 20 minutes from 16:10 to 21:50 UTC (17:10 to 22:50 in winter, 18:10 to 23:50 in summer).
-# The script only sends between 18:00 and 23:59 Berlin time on a Friday, and the cache marker and
+# the script only sends between 18:00 and 23:59 berlin time on a friday, and the cache marker and
 # job-state.json make sure only the first successful run sends.
 on:
   schedule:
@@ -44,7 +44,7 @@ jobs:
       - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
         uses: actions/checkout@v4
         with:
-          # The state from the last run, not the commit the schedule was created for.
+          # the state from the last run, not the commit the schedule was created for.
           ref: main
       - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
         uses: actions/setup-node@v4
@@ -65,7 +65,7 @@ jobs:
           VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
-      # Also after a failed phone push: the e-mail may already be out and must not go twice.
+      # also after a failed phone push: the e-mail may already be out and must not go twice.
       - name: Commit state
         if: always() && steps.send.conclusion != 'skipped'
         run: |
@@ -76,7 +76,7 @@ jobs:
             git commit -m "Record weekly digest"
             git pull --rebase --autostash && git push
           fi
-          # The marker only goes up once the script recorded this week as sent.
+          # the marker only goes up once the script recorded this week as sent.
           sent=$(jq -r '.lastDigestWeek // ""' public/build-data/job-state.json)
           if [ "$sent" = "${{ steps.gate.outputs.week }}" ]; then echo sent > .digest-sent; fi
       - if: always() && steps.send.conclusion != 'skipped' && hashFiles('.digest-sent') != ''

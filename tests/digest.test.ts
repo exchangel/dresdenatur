@@ -61,14 +61,14 @@ describe('digest content', () => {
   const bundle = makeBundle({ events: [toads, birds, koala, fest], foraging: [wildGarlic] });
 
   it('lists starts and ends in the coming week', () => {
-    const d = buildDigest(bundle, '2027-02-26'); // week of Mar 1
+    const d = buildDigest(bundle, '2027-02-26'); // week of mar 1
     expect(d.events.map((x) => [x.event.id, x.change])).toEqual([['toads', 'starts']]);
-    const end = buildDigest(bundle, '2027-04-23'); // week of Apr 26
+    const end = buildDigest(bundle, '2027-04-23'); // week of apr 26
     expect(end.events.map((x) => [x.event.id, x.change])).toEqual([['toads', 'ends']]);
   });
 
   it('shows short fixed-date events once', () => {
-    const d = buildDigest(bundle, '2027-01-01'); // week of Jan 4-10
+    const d = buildDigest(bundle, '2027-01-01'); // week of jan 4-10
     expect(d.events.map((x) => [x.event.id, x.change, x.date])).toEqual([
       ['birds', 'on', '2027-01-08'],
     ]);
@@ -80,7 +80,7 @@ describe('digest content', () => {
   });
 
   it('includes foraging starts with names to search', () => {
-    const d = buildDigest(bundle, '2027-03-12'); // week of Mar 15
+    const d = buildDigest(bundle, '2027-03-12'); // week of mar 15
     expect(d.foraging.map((f) => f.item.search_names)).toEqual([['Farm A']]);
   });
 
@@ -127,7 +127,7 @@ describe('Berlin time', () => {
     expect(isBerlinHour(new Date('2027-07-02T17:00:00Z'), 18)).toBe(false);
   });
   it('handles the switch weekends', () => {
-    // Clocks go forward on 2027-03-28 and back on 2027-10-31.
+    // clocks go forward on 2027-03-28 and back on 2027-10-31.
     expect(isBerlinHour(new Date('2027-03-26T17:00:00Z'), 18)).toBe(true);
     expect(isBerlinHour(new Date('2027-04-02T16:00:00Z'), 18)).toBe(true);
     expect(isBerlinHour(new Date('2027-10-29T16:00:00Z'), 18)).toBe(true);
@@ -135,12 +135,12 @@ describe('Berlin time', () => {
   });
 
   it('accepts a late run inside the evening window', () => {
-    // Friday 4 Dec 2026, winter time: 21:40 UTC is 22:40 in Berlin.
+    // friday 4 dec 2026, winter time: 21:40 UTC is 22:40 in berlin.
     expect(inBerlinWindow(new Date('2026-12-04T21:40:00Z'), 18, 23, 5)).toBe(true);
     expect(inBerlinWindow(new Date('2026-12-04T16:40:00Z'), 18, 23, 5)).toBe(false);
-    // Saturday just after midnight in Berlin is no longer Friday.
+    // saturday just after midnight in berlin is no longer friday.
     expect(inBerlinWindow(new Date('2026-12-04T23:10:00Z'), 18, 23, 5)).toBe(false);
-    // Summer: 20:50 UTC is 22:50 in Berlin, still inside 18-22 for the alerts.
+    // summer: 20:50 UTC is 22:50 in berlin, still inside 18-22 for the alerts.
     expect(inBerlinWindow(new Date('2027-07-02T20:50:00Z'), 18, 22)).toBe(true);
     expect(inBerlinWindow(new Date('2027-07-02T21:10:00Z'), 18, 22)).toBe(false);
   });

@@ -1,8 +1,8 @@
 name: Daily alerts
 
-# Every evening in Berlin. GitHub often starts scheduled runs late or drops some, so this tries
+# every evening in berlin. GitHub often starts scheduled runs late or drops some, so this tries
 # every 20 minutes from 16:00 to 21:40 UTC (17:00 to 22:40 in winter, 18:00 to 23:40 in summer).
-# The script only runs the models between 18:00 and 22:59 Berlin time; after the first successful
+# the script only runs the models between 18:00 and 22:59 berlin time; after the first successful
 # run of the day a cache marker makes the later ones stop after a few seconds.
 on:
   schedule:
@@ -48,7 +48,7 @@ jobs:
       - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
         uses: actions/checkout@v4
         with:
-          # The alert log from the last run, not the commit the schedule was created for.
+          # the alert log from the last run, not the commit the schedule was created for.
           ref: main
       - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
         uses: actions/setup-node@v4
@@ -57,8 +57,8 @@ jobs:
           cache: npm
       - if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
         run: npm ci && npm run data
-      # A failed push makes this step red, so the marker below is not saved and the next run
-      # (20 minutes later) tries again. The alert log stops anything already sent from repeating.
+      # a failed push makes this step red, so the marker below is not saved and the next run
+      # (20 minutes later) tries again. the alert log stops anything already sent from repeating.
       - id: run
         if: steps.gate.outputs.go == 'true' && steps.done.outputs.cache-hit != 'true'
         run: npm run job:alerts
@@ -84,7 +84,7 @@ jobs:
         with:
           path: .alerts-done
           key: alerts-done-${{ steps.gate.outputs.day }}
-  # Pushes made with GITHUB_TOKEN do not trigger other workflows, so deploy from here.
+  # pushes made with GITHUB_TOKEN do not trigger other workflows, so deploy from here.
   deploy:
     needs: alerts
     if: needs.alerts.outputs.changed == 'true'

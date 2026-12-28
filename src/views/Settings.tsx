@@ -164,8 +164,8 @@ const deviceLabel = () => {
   return 'Browser';
 };
 
-// Each device that turns notifications on keeps its push address as a record, so it syncs
-// (encrypted) to the other devices. The PC can then copy all of them into the
+// each device that turns notifications on keeps its push address as a record, so it syncs
+// (encrypted) to the other devices. the PC can then copy all of them into the
 // PUSH_SUBSCRIPTION secret without anything being typed on the phone.
 function Push() {
   const lang = useLang();

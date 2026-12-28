@@ -1,4 +1,4 @@
-// Checks that every source URL in data/ still answers. Run by hand: npx tsx scripts/check-links.ts
+// checks that every source URL in data/ still answers. run by hand: npx tsx scripts/check-links.ts
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 

@@ -1,4 +1,4 @@
-# There is no API for trail closures, so every card ends with the right links.
+# there is no API for trail closures, so every card ends with the right links.
 
 - id: np-trails
   label:

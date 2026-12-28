@@ -1,5 +1,5 @@
-# Foraging. Look-alikes come first on every card. The app does not put farms on a map;
-# search_names are only mentioned in the Friday digest a week before the season starts.
+# foraging. look-alikes come first on every card. the app does not put farms on a map;
+# search_names are only mentioned in the friday digest a week before the season starts.
 
 - id: wild-garlic
   name: { en: Wild garlic, de: Bärlauch, tr: Ayı sarımsağı }

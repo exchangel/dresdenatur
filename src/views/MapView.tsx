@@ -35,11 +35,11 @@ import { loadSpots, type SpotFile } from '../ui/spots';
 import { windowContains } from '../lib/season';
 
 const base = import.meta.env.BASE_URL;
-// MapLibre finds its worker next to its own module, which breaks once Vite bundles it.
+// MapLibre finds its worker next to its own module, which breaks once vite bundles it.
 maplibregl.setWorkerUrl(workerUrl);
 const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
 
-// Relief: elevation tiles from the AWS open data terrain set, used for the hillshade and, through
+// relief: elevation tiles from the AWS open data terrain set, used for the hillshade and, through
 // maplibre-contour, for contour lines drawn in the browser.
 const DEM_URL = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const dem = new mlcontour.DemSource({
@@ -51,7 +51,7 @@ const dem = new mlcontour.DemSource({
 dem.setupMaplibre(maplibregl);
 const TRAILS_URL = 'https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png';
 
-// The dark base map is all greys with paths almost invisible. Tint it with the app colours.
+// the dark base map is all greys with paths almost invisible. tint it with the app colours.
 const DARK_TINT: [string, string, string | number][] = [
   ['background', 'background-color', '#111914'],
   ['landcover_wood', 'fill-color', '#1b2e22'],
@@ -222,7 +222,7 @@ function addBase(
       firstSymbol,
     );
 
-  // Peaks with their height, from the same OpenMapTiles data the base map uses.
+  // peaks with their height, from the same OpenMapTiles data the base map uses.
   if (!m.getLayer('peaks'))
     m.addLayer({
       id: 'peaks',
@@ -271,7 +271,7 @@ function allStops(bundle: Bundle, lang: Lang): Map<string, Stop> {
   return m;
 }
 
-// "@50.984_14.08" in a route is a recorded spot from an event page. It borrows the transit
+// "@50.984_14.08" in a route is a recorded spot from an event page. it borrows the transit
 // stops of the nearest place.
 function spotStop(id: string, bundle: Bundle, lang: Lang): Stop | undefined {
   const [lat, lon] = id.slice(1).split('_').map(Number);
@@ -288,7 +288,7 @@ const pt = (lat: number, lon: number, props: Record<string, unknown>): Feature =
   geometry: { type: 'Point', coordinates: [lon, lat] },
 });
 
-// Greedy nearest-neighbour order from the start stop; good enough for two or three places.
+// greedy nearest-neighbour order from the start stop; good enough for two or three places.
 function orderStops(start: [number, number], stops: Stop[]): Stop[] {
   const left = [...stops];
   const out: Stop[] = [];
@@ -341,7 +341,7 @@ async function loadTiles(bounds: [number, number, number, number]): Promise<numb
   return rows.flat();
 }
 
-// Keep the route clear of the route sheet: on the right on wide screens, at the bottom on phones.
+// keep the route clear of the route sheet: on the right on wide screens, at the bottom on phones.
 function routePadding(el: HTMLElement) {
   // next to the week list the map is narrow even on a wide screen
   return el.clientWidth > 800
@@ -378,7 +378,7 @@ export function MapView({ initial }: { initial?: string }) {
     stops.get(id) ?? (id.startsWith('@') ? spotStop(id, bundle!, lang) : undefined);
   const layers = settings.layers;
 
-  // Seen area: buffers around the places and small things I checked (and around routes marked
+  // seen area: buffers around the places and small things i checked (and around routes marked
   // walked in older versions of the app).
   const doneRoutes = liveRecords<RouteData>('route').filter((r) => r.data.doneOn);
   const seenPoints = liveRecords<CheckData>('checkin')
@@ -414,7 +414,7 @@ export function MapView({ initial }: { initial?: string }) {
       .catch(() => {});
   }, []);
 
-  // Opened from a place or a spot: start on those stops instead of the overview.
+  // opened from a place or a spot: start on those stops instead of the overview.
   const startAt = picked.map(stopFor).filter((s): s is NonNullable<typeof s> => !!s);
   useEffect(() => {
     const first = startAt[0];
@@ -456,7 +456,7 @@ export function MapView({ initial }: { initial?: string }) {
     };
   }, []);
 
-  // Data layers, re-added whenever the base style changes (light/dark).
+  // data layers, re-added whenever the base style changes (light/dark).
   useEffect(() => {
     const m = map.current;
     if (!m || !loaded) return;
@@ -607,7 +607,7 @@ export function MapView({ initial }: { initial?: string }) {
       },
     });
 
-    // Squares where things that can be picked now were recorded on iNaturalist.
+    // squares where things that can be picked now were recorded on iNaturalist.
     const today = todayISO();
     set(
       'forage',
@@ -673,7 +673,7 @@ export function MapView({ initial }: { initial?: string }) {
         'circle-stroke-width': 2,
       },
     });
-    // Places on top of everything else, as pins with the name below.
+    // places on top of everything else, as pins with the name below.
     layer({
       id: 'places',
       type: 'symbol',
@@ -744,7 +744,7 @@ export function MapView({ initial }: { initial?: string }) {
     spotData,
   ]);
 
-  // City trees: load the tiles in view when zoomed in.
+  // city trees: load the tiles in view when zoomed in.
   useEffect(() => {
     const m = map.current;
     if (!m || !loaded || !layers.cityTrees) return;
@@ -766,14 +766,14 @@ export function MapView({ initial }: { initial?: string }) {
     return () => void m.off('moveend', update);
   }, [loaded, layers.cityTrees]);
 
-  // After adding a stop to a route that is already on the map, compute it again.
+  // after adding a stop to a route that is already on the map, compute it again.
   const hasResult = useRef(false);
   hasResult.current = !!result;
   const recompute = useRef(false);
   const addStop = (id: string) => {
     if (hasResult.current) recompute.current = true;
     setPicked((cur) => (cur.includes(id) ? cur : [...cur, id]));
-    // Show where the new stop is (a route on the map is fitted again once it is computed).
+    // show where the new stop is (a route on the map is fitted again once it is computed).
     const s = stopFor(id);
     const m = map.current;
     if (s && m && !hasResult.current)
@@ -789,8 +789,8 @@ export function MapView({ initial }: { initial?: string }) {
     void compute();
   }, [picked]);
 
-  // Taps: one popup for the top thing under the finger. Several layers can share a point
-  // (the Gamrig and its painting), so the order decides which one wins.
+  // taps: one popup for the top thing under the finger. several layers can share a point
+  // (the gamrig and its painting), so the order decides which one wins.
   useEffect(() => {
     const m = map.current;
     if (!m || !loaded) return;
@@ -837,7 +837,7 @@ export function MapView({ initial }: { initial?: string }) {
         };
         div.append(link, add);
       }
-      // A painting stands for the place it shows.
+      // a painting stands for the place it shows.
       const stop = stops.get(p.id ?? '') ?? (p.place ? stops.get(p.place) : undefined);
       if (stop) {
         const link = document.createElement('a');
@@ -868,7 +868,7 @@ export function MapView({ initial }: { initial?: string }) {
     return () => void m.off('click', onClick);
   }, [loaded, stops, lang]);
 
-  // Candidate start/end stops: the public transport stops of the picked places.
+  // candidate start/end stops: the public transport stops of the picked places.
   const pickedStops = picked.map(stopFor).filter(Boolean) as Stop[];
   const placesOfPicked = [
     ...new Set(pickedStops.map((s) => s.parent ?? bundle!.places.find((p) => p.id === s.id)!)),
@@ -927,7 +927,7 @@ export function MapView({ initial }: { initial?: string }) {
 
   const routeName = pickedStops.map((s) => s.name).join(' + ');
 
-  // Everything that can be added, nearest to the first pick first.
+  // everything that can be added, nearest to the first pick first.
   const addable = useMemo(() => {
     const from = pickedStops[0]?.coords;
     const km = (s: Stop) =>
@@ -958,7 +958,7 @@ export function MapView({ initial }: { initial?: string }) {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
 
-  // "I was there": checks every picked place and small thing for today, once.
+  // "i was there": checks every picked place and small thing for today, once.
   const markVisited = async () => {
     const today = todayISO();
     let n = 0;

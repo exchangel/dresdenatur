@@ -7,4 +7,4 @@ dev-dist/
 test-results/
 playwright-report/
 /scratch/
-AGENT_BRIEF.md
+*_BRIEF.md

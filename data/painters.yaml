@@ -1,6 +1,6 @@
-# Painting motifs. Images are public domain files from Wikimedia Commons (license checked per
-# file on its Commons page); `npm run fetch:paintings` downloads small copies into public/paintings.
-# The four "wanderer" entries form the Wanderer above the Sea of Fog set.
+# painting motifs. images are public domain files from wikimedia commons (license checked per
+# file on its commons page); `npm run fetch:paintings` downloads small copies into public/paintings.
+# the four "wanderer" entries form the wanderer above the sea of fog set.
 
 - id: wanderer-kaiserkrone
   motif:

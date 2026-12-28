@@ -1,5 +1,5 @@
-// Downloads Dresden's city trees, natural monuments and especially valuable trees from the
-// city WFS (Landeshauptstadt Dresden, DL-DE BY 2.0) and writes small tiles for the app.
+// downloads dresden's city trees, natural monuments and especially valuable trees from the
+// city WFS (landeshauptstadt dresden, DL-DE BY 2.0) and writes small tiles for the app.
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -14,7 +14,7 @@ interface Feature<P> {
   properties: P;
 }
 
-// The service ignores startIndex, so paging returns the same features again. One request for
+// the service ignores startIndex, so paging returns the same features again. one request for
 // everything works (about 60 MB for the trees).
 async function wfs<P>(nodeId: number, typeName: string): Promise<Feature<P>[]> {
   const url =
@@ -26,7 +26,7 @@ async function wfs<P>(nodeId: number, typeName: string): Promise<Feature<P>[]> {
   return json.features;
 }
 
-// Polygon centre is good enough for a marker; these areas are small.
+// polygon centre is good enough for a marker; these areas are small.
 function centre(g: Feature<unknown>['geometry']): [number, number] {
   const pts: number[][] = [];
   const walk = (c: unknown) => {

@@ -7,7 +7,7 @@ import { revealed, percentSeen, type Area } from '../lib/fog';
 import { todayISO } from '../ui/time';
 import { targetLabel } from './More';
 
-// A simple equirectangular sketch of the region, the seen area and the walked routes. It is
+// a simple equirectangular sketch of the region, the seen area and the walked routes. it is
 // drawn as SVG so it prints sharply and needs no map tiles.
 function WalkedMap({
   region,
@@ -86,7 +86,7 @@ export function Yearbook() {
   const placeChecks = [...byKind('place'), ...byKind('child')];
   const treeChecks = byKind('tree');
 
-  // Every checked place and small thing reveals the area around it.
+  // every checked place and small thing reveals the area around it.
   const pointOf = new Map<string, [number, number]>(
     bundle!.places.flatMap((p) => [
       [`place:${p.id}`, p.coords] as const,

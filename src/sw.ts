@@ -12,9 +12,9 @@ clientsClaim();
 cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
 
-// Map tiles, glyphs and sprites: whatever was viewed once stays available offline.
+// map tiles, glyphs and sprites: whatever was viewed once stays available offline.
 registerRoute(
-  // Base map, relief and trail tiles: kept for two months so viewed areas work offline.
+  // base map, relief and trail tiles: kept for two months so viewed areas work offline.
   ({ url }) =>
     url.origin === 'https://tiles.openfreemap.org' ||
     url.origin === 'https://tile.waymarkedtrails.org' ||
@@ -25,14 +25,14 @@ registerRoute(
   }),
 );
 
-// City tree tiles change once a month.
+// city tree tiles change once a month.
 registerRoute(
   ({ url }) => url.pathname.includes('/build-data/trees/'),
   new StaleWhileRevalidate({ cacheName: 'city-trees' }),
 );
 
 registerRoute(
-  // Open-Meteo, my mist weather API and DWD warnings: fresh when online, last answer offline.
+  // open-meteo, my mist weather API and DWD warnings: fresh when online, last answer offline.
   ({ url }) =>
     url.origin === 'https://api.open-meteo.com' ||
     url.origin === 'https://api.brightsky.dev' ||
@@ -44,7 +44,7 @@ registerRoute(
   }),
 );
 
-// Notifications from the scheduled jobs (Friday digest and alerts).
+// notifications from the scheduled jobs (friday digest and alerts).
 self.addEventListener('push', (event) => {
   const data = (() => {
     try {

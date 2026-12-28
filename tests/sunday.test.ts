@@ -24,8 +24,8 @@ describe('opening', () => {
   });
 
   it('knows winter weekdays', () => {
-    expect(placeOpenOn(prebischtor, '2026-12-13').open).toBe(true); // Sunday
-    expect(placeOpenOn(prebischtor, '2026-12-14').open).toBe(false); // Monday
+    expect(placeOpenOn(prebischtor, '2026-12-13').open).toBe(true); // sunday
+    expect(placeOpenOn(prebischtor, '2026-12-14').open).toBe(false); // monday
     expect(placeOpenOn(prebischtor, '2026-12-13').period?.hours).toBe('10-16');
   });
 

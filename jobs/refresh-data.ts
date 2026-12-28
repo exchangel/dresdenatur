@@ -1,5 +1,5 @@
-// Weekly: calibrate the "general" season windows with iNaturalist and re-check the data files.
-// Polite on purpose: one request a second and a User-Agent that points at this repo.
+// weekly: calibrate the "general" season windows with iNaturalist and re-check the data files.
+// polite on purpose: one request a second and a user-agent that points at this repo.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { calibrate, type Calibrated, type WeekHistogram } from '../src/lib/inat';
@@ -11,7 +11,7 @@ import { fetchSpots } from './inat-spots';
 import { fetchPopularity } from '../scripts/fetch-popularity';
 
 const API = 'https://api.inaturalist.org/v1/observations/histogram';
-const PHENOLOGY = { flowering: 13, fruiting: 14 } as const; // controlled term 12, "Flowers and Fruits"
+const PHENOLOGY = { flowering: 13, fruiting: 14 } as const; // controlled term 12, "flowers and fruits"
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function histogram(params: Record<string, string | number>): Promise<WeekHistogram> {
@@ -63,14 +63,14 @@ const before = (() => {
 })();
 writeJSON('inat-windows.json', out);
 writeJSON('inat-spots.json', await fetchSpots(bundle));
-// Page views change slowly, so once a month is plenty.
+// page views change slowly, so once a month is plenty.
 const state = loadState();
 const month = new Date().toISOString().slice(0, 7);
 if (state.lastPopularityMonth !== month) {
   writeJSON('popularity.json', await fetchPopularity(bundle));
   state.lastPopularityMonth = month;
 }
-// Writing the run date every week also keeps the repository active, which stops GitHub from
+// writing the run date every week also keeps the repository active, which stops GitHub from
 // disabling the scheduled workflows after 60 days.
 saveState({ ...state, lastRefresh: new Date().toISOString().slice(0, 10) });
 console.log(

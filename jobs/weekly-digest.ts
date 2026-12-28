@@ -1,4 +1,4 @@
-// Friday evening in Berlin. The workflow starts every 20 minutes between 18:00 and midnight;
+// friday evening in berlin. the workflow starts every 20 minutes between 18:00 and midnight;
 // the first run that gets through sends, and job-state.json stops every later one.
 import { berlinToday, buildDigest, inBerlinWindow, isoWeekKey, nextWeek } from '../src/lib/digest';
 import { runAlerts, type AlertResult } from '../src/lib/alerts';
@@ -33,8 +33,8 @@ if (!FORCE && state.lastDigestWeek === week) {
 const bundle = loadBundle();
 const { start, end } = nextWeek(today);
 
-// Weather chances for next week from the same models as the daily alerts (the forecast reaches
-// far enough: next Sunday is at most 10 days out).
+// weather chances for next week from the same models as the daily alerts (the forecast reaches
+// far enough: next sunday is at most 10 days out).
 let weather: AlertResult[] = [];
 try {
   const inputs = await weatherInputs(11);

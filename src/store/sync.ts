@@ -29,7 +29,7 @@ interface Creds {
   passphrase: string;
 }
 
-// The token and passphrase stay in IndexedDB on this device and are never logged.
+// the token and passphrase stay in IndexedDB on this device and are never logged.
 export async function getCreds(): Promise<Creds | null> {
   const c = await getKV<Creds>('syncCreds');
   return c?.token && c.passphrase ? c : null;

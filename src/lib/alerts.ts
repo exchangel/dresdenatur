@@ -14,7 +14,7 @@ export interface AlertResult {
   values: Record<string, number>;
 }
 
-// One condition of a model with the value it saw, so the sky page can say why.
+// one condition of a model with the value it saw, so the sky page can say why.
 export interface Criterion {
   key: string;
   value: number;
@@ -62,7 +62,7 @@ const blank = (type: AlertType, date: string, season: boolean): Explained => ({
   result: null,
 });
 
-// Evaluated for the morning after `date`; the alert goes out on the evening of `date`.
+// evaluated for the morning after `date`; the alert goes out on the evening of `date`.
 export function explainSeaOfClouds(valley: Hourly, summit: Hourly, date: string): Explained {
   const c = C.seaOfClouds;
   const morning = addDays(date, 1);
@@ -141,7 +141,7 @@ export function explainFrogNight(h: Hourly, date: string): Explained {
   return out;
 }
 
-// Night of `date`: 18:00 that day to 09:00 the next morning.
+// night of `date`: 18:00 that day to 09:00 the next morning.
 function nightIdx(h: Hourly, date: string): number[] {
   return [
     ...hoursOn(h, date, [18, 19, 20, 21, 22, 23]),
@@ -150,7 +150,7 @@ function nightIdx(h: Hourly, date: string): number[] {
 }
 
 export function explainFirstFrost(h: Hourly, date: string, alreadyThisSeason: boolean): Explained {
-  // "In season" here means autumn before the first frost has been announced.
+  // "in season" here means autumn before the first frost has been announced.
   const season = date.slice(5) >= C.firstFrost.after && !alreadyThisSeason;
   const out = blank('first_frost', date, season);
   const idx = nightIdx(h, date);
@@ -163,7 +163,7 @@ export function explainFirstFrost(h: Hourly, date: string, alreadyThisSeason: bo
   return out;
 }
 
-// Internal only: the app never shows the moon, it just keeps bright nights out of "likely".
+// internal only: the app never shows the moon, it just keeps bright nights out of "likely".
 export function moonIllumination(date: string, hour: number): number {
   const t = DateTime.fromISO(`${date}T${String(hour).padStart(2, '0')}:00`, { zone: BERLIN });
   return getMoonIllumination(t.toJSDate()).fraction;
@@ -196,8 +196,8 @@ export function explainFireflyNight(h: Hourly, date: string): Explained {
   return out;
 }
 
-// Icicles and frozen waterfalls need several cold days in a row: days that stay below zero, or
-// nights hard enough to freeze the seeping water again. Evaluated for the day after `date`.
+// icicles and frozen waterfalls need several cold days in a row: days that stay below zero, or
+// nights hard enough to freeze the seeping water again. evaluated for the day after `date`.
 export function explainIceDays(h: Hourly, date: string): Explained {
   const c = C.iceDays;
   const target = addDays(date, 1);
@@ -224,7 +224,7 @@ export function explainIceDays(h: Hourly, date: string): Explained {
       crit('dayMax', max, '<=', c.maxDayMax),
       crit('dayMin', min, '<=', c.maxDayMin),
     ];
-    // Either condition makes a freezing day.
+    // either condition makes a freezing day.
     const ok = criteria[0].ok || criteria[1].ok;
     const info: Record<string, number> = {};
     const snow = h.snow_depth?.[idx[12]];

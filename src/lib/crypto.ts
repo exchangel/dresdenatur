@@ -41,7 +41,7 @@ export async function deriveKey(
   );
 }
 
-// Deriving the key takes a noticeable moment on a phone, so keep it per passphrase and salt.
+// deriving the key takes a noticeable moment on a phone, so keep it per passphrase and salt.
 const keyCache = new Map<string, Promise<CryptoKey>>();
 function cachedKey(passphrase: string, salt: string, iter: number): Promise<CryptoKey> {
   const k = `${iter}:${salt}:${passphrase.length}:${passphrase}`;

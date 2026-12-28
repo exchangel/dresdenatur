@@ -1,5 +1,5 @@
-# Places and the small things worth seeing inside them (children).
-# Coordinates and osm_id come from OpenStreetMap; `npm run fetch:osm` checks they still match.
+# places and the small things worth seeing inside them (children).
+# coordinates and osm_id come from OpenStreetMap; `npm run fetch:osm` checks they still match.
 
 - id: bastei
   name: { en: Bastei, de: Bastei, tr: Bastei }

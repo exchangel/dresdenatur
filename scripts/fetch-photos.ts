@@ -1,5 +1,5 @@
-// Downloads the photos named in data/events.yaml, foraging.yaml and trees.yaml from Wikimedia Commons
-// and checks each license on the way. Only public domain, CC0, CC BY and CC BY-SA are allowed,
+// downloads the photos named in data/events.yaml, foraging.yaml and trees.yaml from wikimedia commons
+// and checks each license on the way. only public domain, CC0, CC BY and CC BY-SA are allowed,
 // and the author and license end up next to the photo in the app.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,7 +11,7 @@ const root = join(import.meta.dirname, '..');
 const UA = { 'User-Agent': 'dresdenatur/1.0 (+https://github.com/exchangel/dresdenatur)' };
 const ALLOWED = /^(public domain|pd|cc0|cc by(-sa)? \d)/i;
 
-// Width of the saved photo. Tree photos fill the screen width, so they get more pixels. Every photo
+// width of the saved photo. tree photos fill the screen width, so they get more pixels. every photo
 // is cropped to 4:3 around the middle and saved as a small JPEG, so the cards all look alike.
 const WIDTH: Record<string, number> = {
   'events.yaml': 500,
@@ -80,7 +80,7 @@ for (const [file, width] of files) {
   await new Promise((r) => setTimeout(r, 500));
 }
 
-// Photos downloaded before the crop rule get the same treatment.
+// photos downloaded before the crop rule get the same treatment.
 for (const [file, width] of files) {
   const out = join(root, 'public', photoPath(file));
   const meta = await sharp(out).metadata();
@@ -89,7 +89,7 @@ for (const [file, width] of files) {
   console.log(`${photoPath(file)}: cropped`);
 }
 
-// Drop photos that no data file names any more.
+// drop photos that no data file names any more.
 const keep = new Set([...files.keys()].map((f) => photoPath(f).replace('photos/', '')));
 for (const f of Object.keys(credits)) if (!files.has(f)) delete credits[f];
 for (const f of readdirSync(join(root, 'public', 'photos')))

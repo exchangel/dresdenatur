@@ -1,4 +1,4 @@
-// Only the "where recorded" squares, without the season calibration (npm run job:spots).
+// only the "where recorded" squares, without the season calibration (npm run job:spots).
 import { loadBundle } from '../scripts/build-data';
 import { writeJSON } from './common';
 import { fetchSpots } from './inat-spots';

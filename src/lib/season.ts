@@ -1,6 +1,6 @@
 import type { Event, OpenPeriod, Place, Window } from './schema';
 
-// Plain calendar days, no time zones: an ISO date maps to a day number since 1970-01-01 UTC.
+// plain calendar days, no time zones: an ISO date maps to a day number since 1970-01-01 UTC.
 export function dayNum(iso: string): number {
   const [y, m, d] = iso.split('-').map(Number);
   return Math.round(Date.UTC(y, m - 1, d) / 86400000);
@@ -28,7 +28,7 @@ export interface Range {
   end: string;
 }
 
-// Feb 29 in a window falls back to Feb 28 in other years.
+// feb 29 in a window falls back to feb 28 in other years.
 function mmddIn(year: number, mmdd: string): string {
   const [m, d] = mmdd.split('-').map(Number);
   const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
@@ -40,7 +40,7 @@ function wraps(w: Window): boolean {
   return w.end < w.start;
 }
 
-// The occurrence of a yearly window that starts in the given year.
+// the occurrence of a yearly window that starts in the given year.
 export function occurrenceStartingIn(w: Window, year: number): Range {
   return {
     start: mmddIn(year, w.start),
@@ -48,7 +48,7 @@ export function occurrenceStartingIn(w: Window, year: number): Range {
   };
 }
 
-// All occurrences of a window that touch [from, to].
+// all occurrences of a window that touch [from, to].
 export function occurrencesBetween(w: Window, from: string, to: string): Range[] {
   const y0 = Number(from.slice(0, 4)) - 1;
   const y1 = Number(to.slice(0, 4));
@@ -73,7 +73,7 @@ function fixedRange(e: Event, date: string): Range | null {
   return { start: sameYear[0], end: sameYear[sameYear.length - 1] };
 }
 
-// Fixed dates win over the yearly window for the year they belong to.
+// fixed dates win over the yearly window for the year they belong to.
 export function eventRanges(e: Event, from: string, to: string): Range[] {
   const out: Range[] = [];
   const years: string[] = [];
@@ -115,7 +115,7 @@ export interface WindowParams {
   lastChanceBonus: number;
 }
 
-// Inside the window the factor is 1, sloping down to edgeFloor over the first and last edgeDays.
+// inside the window the factor is 1, sloping down to edgeFloor over the first and last edgeDays.
 export function windowScore(r: Range | null, date: string, p: WindowParams): WindowScore {
   if (!r || date < r.start || date > r.end) return { value: 0, lastChance: false, daysLeft: -1 };
   const fromStart = dayNum(date) - dayNum(r.start);
@@ -130,7 +130,7 @@ export function windowScore(r: Range | null, date: string, p: WindowParams): Win
   return { value: value + (lastChance ? p.lastChanceBonus : 0), lastChance, daysLeft };
 }
 
-// Position of a date within the year as 0..1, for drawing the season strip.
+// position of a date within the year as 0..1, for drawing the season strip.
 export function yearFraction(iso: string): number {
   const y = Number(iso.slice(0, 4));
   return (dayNum(iso) - dayNum(`${y}-01-01`)) / (dayNum(`${y + 1}-01-01`) - dayNum(`${y}-01-01`));
@@ -138,12 +138,12 @@ export function yearFraction(iso: string): number {
 
 export interface OpenState {
   open: boolean;
-  // Why not, or the period that applies: shown as "Fri-Sun 10-16" or "closed until April".
+  // why not, or the period that applies: shown as "fri-sun 10-16" or "closed until april".
   period: OpenPeriod | null;
-  closedBy: string[]; // status notes that close it on this date (English text, for tests/logs)
+  closedBy: string[]; // status notes that close it on this date (english text, for tests/logs)
 }
 
-// Whether a place can be visited on a date: inside one of its open periods (on an allowed
+// whether a place can be visited on a date: inside one of its open periods (on an allowed
 // weekday) and not shut by a current status note.
 export function placeOpenOn(p: Pick<Place, 'open' | 'status'>, date: string): OpenState {
   const closedBy = (p.status?.notes ?? [])
@@ -162,7 +162,7 @@ export function placeOpenOn(p: Pick<Place, 'open' | 'status'>, date: string): Op
   return { open: inPeriod && closedBy.length === 0, period, closedBy };
 }
 
-// The next date from `date` on (within a year) when the place is open, or null.
+// the next date from `date` on (within a year) when the place is open, or null.
 export function nextOpen(p: Pick<Place, 'open' | 'status'>, date: string): string | null {
   for (let i = 0; i < 370; i++) {
     const d = addDays(date, i);

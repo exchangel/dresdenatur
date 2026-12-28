@@ -9,7 +9,7 @@ const MAX_AGE = 3 * 3600_000;
 
 let memo: { at: number; data: ByPlace } | null = null;
 
-// One Open-Meteo call for all places, kept for three hours and stored for offline use.
+// one open-meteo call for all places, kept for three hours and stored for offline use.
 export function useWeather(places: Place[]): { data: ByPlace; state: 'loading' | 'ok' | 'failed' } {
   const [data, setData] = useState<ByPlace>(memo?.data ?? {});
   const [state, setState] = useState<'loading' | 'ok' | 'failed'>(memo ? 'ok' : 'loading');

@@ -1,7 +1,7 @@
-# Seasonal things to see. Windows are MM-DD and inclusive.
+# seasonal things to see. windows are MM-DD and inclusive.
 # confidence: sourced (dates from a cited page), general (seasonal knowledge, calibrated with
 # iNaturalist where there is a taxon), date_unknown (organiser has not published it yet).
-# google_from: from this month on the Friday digest asks to look up the date or tickets.
+# google_from: from this month on the friday digest asks to look up the date or tickets.
 
 - id: winter-tree-id
   name:
@@ -324,7 +324,7 @@
   category: boat
   window: { start: '05-01', end: '10-31' }
   confidence: general
-  # Not tied to places: the boat is a way to get to the Bastei or the Lilienstein, not their season.
+  # not tied to places: the boat is a way to get to the bastei or the lilienstein, not their season.
   where:
     en: From the Terrassenufer in Dresden up the Elbe to Kurort Rathen (Bastei), Königstein (Lilienstein, fortress) and Bad Schandau.
     de: Vom Terrassenufer in Dresden elbaufwärts nach Kurort Rathen (Bastei), Königstein (Lilienstein, Festung) und Bad Schandau.
@@ -773,7 +773,7 @@
     tr: Königstein kalesinde Noel pazarı
   category: culture_nature
   window: { start: '11-28', end: '12-20' }
-  # All four Advent weekends; on 9 Dec only 19 and 20 Dec still had tickets, so only those are listed.
+  # all four advent weekends; on 9 dec only 19 and 20 dec still had tickets, so only those are listed.
   fixed_dates: ['2026-12-19', '2026-12-20']
   confidence: sourced
   place_ids: [festung-koenigstein]

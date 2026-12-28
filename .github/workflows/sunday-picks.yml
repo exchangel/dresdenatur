@@ -1,8 +1,8 @@
 name: Sunday picks
 
-# Saturday evening in Berlin: the best places for Sunday's hike, to the phone. Same retry scheme
+# saturday evening in berlin: the best places for sunday's hike, to the phone. same retry scheme
 # as the daily alerts: every 20 minutes from 16:00 to 21:40 UTC, the script only runs between
-# 18:00 and 22:59 Berlin time, and a cache marker stops the later runs once one has succeeded.
+# 18:00 and 22:59 berlin time, and a cache marker stops the later runs once one has succeeded.
 on:
   schedule:
     - cron: '0,20,40 16-21 * * 6'

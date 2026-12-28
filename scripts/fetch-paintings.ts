@@ -1,5 +1,5 @@
-// Downloads small copies of the paintings in data/painters.yaml from Wikimedia Commons and
-// re-checks each file's license on the way. Anything that is not public domain stops the script.
+// downloads small copies of the paintings in data/painters.yaml from wikimedia commons and
+// re-checks each file's license on the way. anything that is not public domain stops the script.
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';

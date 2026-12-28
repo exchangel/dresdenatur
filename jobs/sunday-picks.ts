@@ -1,6 +1,6 @@
-// Saturday evening from 18:00 Berlin (the workflow retries every 20 minutes): rank the places for
-// tomorrow's hike and send the top three to the phone. The check-ins are encrypted, so this cannot
-// know where I have been already; the list the notification opens filters those out.
+// saturday evening from 18:00 berlin (the workflow retries every 20 minutes): rank the places for
+// tomorrow's hike and send the top three to the phone. the check-ins are encrypted, so this cannot
+// know where i have been already; the list the notification opens filters those out.
 import { berlinToday, inBerlinWindow } from '../src/lib/digest';
 import { runAlerts } from '../src/lib/alerts';
 import { addDays, weekday } from '../src/lib/season';
@@ -40,7 +40,7 @@ const rows = await fetchDaily(bundle.places.map((p) => ({ lat: p.coords[0], lon:
 const weather: Record<string, DayWeather | undefined> = {};
 bundle.places.forEach((p, i) => (weather[p.id] = rows[i]?.[sunday]));
 
-// Sea of fog and icicles for Sunday morning, as the evening alert job sees them.
+// sea of fog and icicles for sunday morning, as the evening alert job sees them.
 const inputs = await weatherInputs(3);
 const alerts = runAlerts({ ...inputs, firstFrostSent: true }, today).map((a) => a.type);
 

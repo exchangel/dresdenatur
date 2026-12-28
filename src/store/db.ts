@@ -1,7 +1,7 @@
 import { openDB, type IDBPDatabase } from 'idb';
 import type { RecordKind, SyncRecord } from '../lib/merge';
 
-// Two stores: synced records (checks, ratings, routes, alert answers) and local key/value
+// two stores: synced records (checks, ratings, routes, alert answers) and local key/value
 // settings that never leave the device (token, passphrase, weights, language).
 let dbp: Promise<IDBPDatabase> | null = null;
 

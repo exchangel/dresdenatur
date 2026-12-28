@@ -1,4 +1,4 @@
-// Sends one notification to every device in PUSH_SUBSCRIPTION, to check the setup.
+// sends one notification to every device in PUSH_SUBSCRIPTION, to check the setup.
 import { LANG, sendPhone } from './common';
 
 const text = {

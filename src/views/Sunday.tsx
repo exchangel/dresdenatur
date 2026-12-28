@@ -88,7 +88,7 @@ export function Sunday() {
   const visited = useMemo(() => visitedPlaces(bundle!), [bundle, records]);
   const modelAlerts = useMemo<AlertType[]>(() => {
     if (!sky) return [];
-    // Sea of fog and icicles for Sunday are evaluated on the Saturday evening before.
+    // sea of fog and icicles for sunday are evaluated on the saturday evening before.
     const frostSent = alerts.some((a) => a.type === 'first_frost');
     return explainDay(sky, addDays(date, -1), frostSent)
       .filter((e) => e.result)

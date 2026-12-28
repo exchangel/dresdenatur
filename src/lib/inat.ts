@@ -3,7 +3,7 @@ import { INAT } from './config';
 // iNaturalist's week_of_year histogram: keys "1".."53" with observation counts.
 export type WeekHistogram = Record<string, number>;
 
-// Raw counts follow observer effort (weekends, holidays, the City Nature Challenge). Dividing by
+// raw counts follow observer effort (weekends, holidays, the city nature challenge). dividing by
 // all observations in the same box and week removes most of that.
 export function normalise(species: WeekHistogram, all: WeekHistogram): number[] {
   const out: number[] = [];
@@ -24,7 +24,7 @@ export interface WeekWindow {
   endWeek: number;
 }
 
-// Shortest run of weeks (wrapping round the new year) that holds `share` of the normalised mass.
+// shortest run of weeks (wrapping round the new year) that holds `share` of the normalised mass.
 export function centralWindow(norm: number[], share = INAT.centralShare): WeekWindow | null {
   const n = norm.length;
   const sum = norm.reduce((a, b) => a + b, 0);
@@ -76,7 +76,7 @@ export function weekOf(mmdd: string, refYear = 2027): number {
   return Math.floor((thursday - yearStart) / 86400000 / 7) + 1;
 }
 
-// Weeks of a MM-DD window widened by `margin` weeks on each side (wrapping round the year).
+// weeks of a MM-DD window widened by `margin` weeks on each side (wrapping round the year).
 export function weeksAround(w: { start: string; end: string }, margin: number): Set<number> {
   const a = weekOf(w.start);
   const b = weekOf(w.end);
@@ -86,7 +86,7 @@ export function weeksAround(w: { start: string; end: string }, margin: number): 
   return out;
 }
 
-// The hand-written window says which season is meant (cranes pass twice a year, elder flowers
+// the hand-written window says which season is meant (cranes pass twice a year, elder flowers
 // and fruits); calibration only sharpens it within a few weeks either side.
 export function calibrate(
   taxonId: number,

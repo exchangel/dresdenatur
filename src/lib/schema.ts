@@ -11,7 +11,7 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
 const latLon = z.tuple([z.number().min(-90).max(90), z.number().min(-180).max(180)]);
 
-// A source is either a URL or the word "general" (seasonal knowledge, to be calibrated).
+// a source is either a URL or the word "general" (seasonal knowledge, to be calibrated).
 const source = z.union([z.url(), z.literal('general')]);
 const sources = z.array(source).min(1);
 
@@ -37,7 +37,7 @@ export type AlertType = (typeof ALERTS)[number];
 
 export const Window = z.object({ start: mmdd, end: mmdd });
 
-// A photo from Wikimedia Commons. scripts/fetch-photos.ts downloads it and checks the license;
+// a photo from wikimedia commons. scripts/fetch-photos.ts downloads it and checks the license;
 // image and credit are filled in at build time from public/build-data/photo-credits.json.
 export const Photo = z.object({
   file: z.string(),
@@ -47,7 +47,7 @@ export const Photo = z.object({
 });
 export type Photo = z.infer<typeof Photo>;
 
-// Where fetch-photos.ts saves a Commons file, relative to public/. Names in Cyrillic and the like
+// where fetch-photos.ts saves a commons file, relative to public/. names in cyrillic and the like
 // leave almost nothing after the cleanup, so those get a short hash of the full name added.
 export const photoPath = (file: string) => {
   const slug = file
@@ -73,7 +73,7 @@ export const Event = z
     category: z.enum(CATEGORIES),
     window: Window,
     fixed_dates: z.array(isoDate).default([]),
-    // Weekly things like the koala weighing: ISO weekday numbers, 1 = Monday.
+    // weekly things like the koala weighing: ISO weekday numbers, 1 = monday.
     recurrence: z
       .object({ weekdays: z.array(z.number().int().min(1).max(7)).min(1), time: z.string() })
       .nullable()
@@ -82,7 +82,7 @@ export const Event = z
     google_from: yearMonth.nullable().default(null),
     place_ids: z.array(z.string()).default([]),
     where: L.nullable().default(null),
-    // What to look for, in a sentence or two.
+    // what to look for, in a sentence or two.
     look: L.nullable().default(null),
     photos: z.array(Photo).default([]),
     taxon_id: z.number().int().nullable().default(null),
@@ -121,7 +121,7 @@ export type Child = z.infer<typeof Child>;
 export const Stop = z.object({ name: z.string(), coords: latLon, osm_id: z.string().nullable() });
 export type Stop = z.infer<typeof Stop>;
 
-// When a place can be visited at all. No entry means always. Weekdays are ISO, 1 = Monday.
+// when a place can be visited at all. no entry means always. weekdays are ISO, 1 = monday.
 export const OpenPeriod = z.object({
   window: Window,
   weekdays: z.array(z.number().int().min(1).max(7)).nullable().default(null),
@@ -130,7 +130,7 @@ export const OpenPeriod = z.object({
 });
 export type OpenPeriod = z.infer<typeof OpenPeriod>;
 
-// What I found out about closures and transport on the day I last checked. A note with
+// what i found out about closures and transport on the day i last checked. a note with
 // closes: true keeps the place out of the suggestions until its `until` date (or for good).
 export const StatusNote = z.object({
   text: L,
@@ -151,8 +151,8 @@ export const Place = z.object({
   coords: latLon,
   osm_id: z.string().nullable().default(null),
   start_stops: z.array(Stop).default([]),
-  // Wikipedia articles whose page views measure how popular the place is, as "de:Bastei".
-  // Empty: the Wikipedia links in sources are used.
+  // wikipedia articles whose page views measure how popular the place is, as "de:bastei".
+  // empty: the wikipedia links in sources are used.
   wiki_articles: z.array(z.string().regex(/^[a-z]{2}:.+/)).default([]),
   open: z.array(OpenPeriod).default([]),
   status: Status.nullable().default(null),
@@ -171,7 +171,7 @@ export type Place = z.infer<typeof Place>;
 
 export const ICONS = ['leaf', 'silhouette', 'bark', 'fruit', 'bud'] as const;
 
-// A photo for one feature of a tree; features that change over the year have a summer and a
+// a photo for one feature of a tree; features that change over the year have a summer and a
 // winter photo.
 export const TreePhoto = Photo.extend({
   feature: z.enum(ICONS),
@@ -272,7 +272,7 @@ export const Bundle = z.object({
 });
 export type Bundle = z.infer<typeof Bundle>;
 
-// Cross-file references are checked here instead of in the per-item schemas.
+// cross-file references are checked here instead of in the per-item schemas.
 export function checkRefs(b: Bundle): string[] {
   const errors: string[] = [];
   const placeIds = new Set(b.places.map((p) => p.id));

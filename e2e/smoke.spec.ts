@@ -155,7 +155,7 @@ test('Gamrig can be added to the Bastei route', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Get route' })).toBeEnabled();
 });
 
-// Talks to the live BRouter server, so it is only run by hand (npm run e2e), not in CI.
+// talks to the live BRouter server, so it is only run by hand (npm run e2e), not in CI.
 test('Bastei and Schwedenlöcher give a time and a GPX', async ({ page }) => {
   await page.goto('#/map/route/bastei,schwedenloecher');
   await page.getByRole('button', { name: 'Get route' }).click();
