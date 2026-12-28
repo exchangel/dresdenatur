@@ -1,6 +1,13 @@
 import { eventName, pick, t } from '../i18n';
 import { liveRecords, useAppState, type CheckData } from '../store/state';
-import { CheckItem, SeasonStrip, useLang, isChecked, eventWindowText } from '../ui/parts';
+import {
+  CheckItem,
+  EventName,
+  SeasonStrip,
+  useLang,
+  isChecked,
+  eventWindowText,
+} from '../ui/parts';
 import { href } from '../ui/router';
 import { ForagingCard } from './EventView';
 import { CATEGORIES } from '../lib/schema';
@@ -23,9 +30,9 @@ export function More() {
       <div class="head">
         <h1>{t(lang, 'more.title')}</h1>
       </div>
-      <ul class="menu">
+      <ul class="list pages">
         {links.map(([h, label]) => (
-          <li>
+          <li class="row">
             <a href={h}>{label}</a>
           </li>
         ))}
@@ -56,7 +63,7 @@ export function AllEvents() {
                 <div class="row-title">
                   <h3>
                     {isChecked(`event:${e.id}`) && <span class="done-mark">✓ </span>}
-                    {eventName(e, lang)}
+                    <EventName event={e} />
                   </h3>
                   <span class="score">{t(lang, `cat.${e.category}`)}</span>
                 </div>
@@ -87,16 +94,14 @@ export function ForagingList() {
       </a>
       <h1>{t(lang, 'foraging.title')}</h1>
       {bundle!.foraging.map((f) => (
-        <section>
-          <h2>{pick(f.name, lang)}</h2>
-          {f.latin && (
-            <p class="muted">
-              <i>{f.latin}</i>
-            </p>
-          )}
-          <SeasonStrip window={f.window} />
+        <details class="forage">
+          <summary>
+            <h3>{pick(f.name, lang)}</h3>
+            <small>{f.latin}</small>
+          </summary>
+          <SeasonStrip window={f.window} big />
           <ForagingCard item={f} lang={lang} />
-        </section>
+        </details>
       ))}
     </>
   );

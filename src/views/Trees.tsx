@@ -80,12 +80,8 @@ export function Trees() {
         <h1>{t(lang, 'nav.trees')}</h1>
       </div>
       <p>
-        <b>{t(lang, 'trees.intro')}</b>
+        {t(lang, 'trees.rule2')} {t(lang, 'trees.rule1')}
       </p>
-      <ol>
-        <li>{t(lang, 'trees.rule1')}</li>
-        <li>{t(lang, 'trees.rule2')}</li>
-      </ol>
       {groups.map((g) => (
         <section>
           <h2>{t(lang, g === 'broadleaf' ? 'trees.broadleaf' : 'trees.conifer')}</h2>
@@ -97,22 +93,16 @@ export function Trees() {
                 return (
                   <li>
                     <a href={href('tree', tr.id)}>
-                      <TreeIcon id={tr.id} kind="leaf" />
-                      <span>
-                        <b>
-                          {isChecked(`tree:${tr.id}`) && <span class="done-mark">✓ </span>}
-                          {n.main}
-                        </b>
-                        {tr.toxic && (
-                          <span class="chip warn" style={{ marginLeft: '8px' }}>
-                            {t(lang, 'trees.toxic')}
-                          </span>
-                        )}
-                        <br />
-                        <small>
-                          <i>{n.sub}</i>
-                        </small>
+                      <span class="draws">
+                        <TreeIcon id={tr.id} kind="leaf" />
+                        <TreeIcon id={tr.id} kind="bud" />
                       </span>
+                      <h3>
+                        {isChecked(`tree:${tr.id}`) && '✓ '}
+                        {n.main}
+                      </h3>
+                      <small>{n.sub}</small>
+                      {tr.toxic && <span class="chip warn">{t(lang, 'trees.toxic')}</span>}
                     </a>
                   </li>
                 );

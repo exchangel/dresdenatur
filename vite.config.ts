@@ -69,8 +69,8 @@ export default defineConfig({
         start_url: '/dresdenatur/',
         scope: '/dresdenatur/',
         display: 'standalone',
-        background_color: '#F7FAF5',
-        theme_color: '#2E6A44',
+        background_color: '#e9ece0',
+        theme_color: '#e9ece0',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },

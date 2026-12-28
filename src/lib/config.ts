@@ -120,3 +120,6 @@ export const MIST_API: string =
   import.meta.env?.VITE_MIST_API ??
   (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.MIST_API ??
   'https://mist-push.leventb151.workers.dev';
+
+// the app itself, opened from the week page
+export const MIST_APP = 'https://mist-weather.leventb151.workers.dev/';

@@ -77,13 +77,41 @@ test('larch and sloe card shows photos, tips and where they were recorded', asyn
   await expect(page.locator('.sheet .checks')).toContainText('Recorded spot');
 });
 
-test('the week can show only what can be picked', async ({ page }) => {
+test('things to pick fold into one line', async ({ page }) => {
   await page.goto('#/week?today=2027-08-20');
-  await page.getByRole('button', { name: /^To pick/ }).click();
-  const rows = page.locator('.list .row h3');
-  await expect(rows.first()).toBeVisible();
-  await expect(page.locator('.list').first()).toContainText('Blackberries');
-  await expect(page.locator('.list').first()).not.toContainText('Red deer');
+  const fold = page.locator('.to-pick');
+  await expect(fold.locator('.row').first()).toBeHidden();
+  await fold.locator('summary').click();
+  await expect(fold).toContainText('Blackberries');
+  await expect(fold).not.toContainText('Red deer');
+});
+
+test('the week moves by arrows and by day', async ({ page }) => {
+  await page.goto('#/week?today=2027-09-15');
+  await expect(page.locator('h1')).toHaveText('15 September');
+  await page.getByRole('button', { name: 'Next week' }).click();
+  await expect(page.locator('h1')).toHaveText('22 September');
+  await page.getByRole('button', { name: /^Sun/ }).click();
+  await expect(page.locator('h1')).toHaveText('26 September');
+  await page.getByRole('button', { name: 'Back to today' }).click();
+  await expect(page.locator('h1')).toHaveText('15 September');
+});
+
+test('the busiest day of the year stays short', async ({ page }) => {
+  await page.goto('#/week?today=2027-09-15');
+  await expect(page.locator('.row').first()).toBeVisible();
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  expect(height).toBeLessThan(1700);
+});
+
+test('nothing sticks out on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const path of ['week', 'places', 'place/bastei', 'event/baerlauch', 'sunday', 'settings']) {
+    await page.goto(`#/${path}`);
+    await expect(page.locator('h1')).toBeVisible();
+    const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(extra, path).toBe(0);
+  }
 });
 
 test('checking the stops of a route', async ({ page }) => {

@@ -5,6 +5,7 @@ import { saveRecord, useAppState, checksFor } from '../store/state';
 import {
   CheckBlock,
   CheckItem,
+  EventName,
   OpenBadge,
   SeasonStrip,
   Sources,
@@ -56,7 +57,7 @@ export function Places() {
         return (
           <section>
             <h2>{t(lang, `region.${r}`)}</h2>
-            <ul class="list">
+            <ul class="list places">
               {ps.map((p) => {
                 const seen = p.children.filter((c) => isChecked(`child:${c.id}`)).length;
                 return (
@@ -125,7 +126,9 @@ function YearHere({ placeId }: { placeId: string }) {
             <li class="row">
               <a href={href('event', e.id)}>
                 <div class="row-title">
-                  <h3>{eventName(e, lang)}</h3>
+                  <h3>
+                    <EventName event={e} />
+                  </h3>
                   <span class="score">{eventWindowText(e, lang) || t(lang, 'place.allYear')}</span>
                 </div>
                 {e.notes && <span class="where">{pick(e.notes, lang)}</span>}

@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import type { Event, Lang, Place, Window } from '../lib/schema';
 import { nextOpen, occurrenceStartingIn, placeOpenOn, yearFraction } from '../lib/season';
-import type { Factor } from '../lib/score';
+import type { DayWeather, Factor } from '../lib/score';
 import { formatDate, formatMMDD, pick, t, type Key } from '../i18n';
 import {
   checksFor,
@@ -18,8 +18,15 @@ export function useLang(): Lang {
   return useAppState().settings.lang;
 }
 
-export function T({ k, v }: { k: Key; v?: Record<string, string | number> }) {
-  return <>{t(useLang(), k, v)}</>;
+// title and, in turkish, the german name in small letters below it
+export function EventName({ event }: { event: Pick<Event, 'name'> }) {
+  const lang = useLang();
+  return (
+    <>
+      {event.name[lang]}
+      {lang === 'tr' && <small> ({event.name.de})</small>}
+    </>
+  );
 }
 
 // Season strip: the window as a green band across the twelve months, today as a line.
@@ -93,55 +100,48 @@ function Meter({ value }: { value: number }) {
   );
 }
 
-export function FactorChips({
+export function lastDays(left: number, lang: Lang): string {
+  if (left <= 0) return t(lang, 'factor.lastDay');
+  return left === 1 ? t(lang, 'factor.dayLeft') : t(lang, 'factor.daysLeft', { n: left });
+}
+
+export function weatherText(w: DayWeather | undefined, lang: Lang): string | undefined {
+  if (!w) return undefined;
+  const rain =
+    w.precipSum < 0.2
+      ? t(lang, 'factor.dry')
+      : t(lang, 'factor.rain', { n: w.precipSum.toFixed(1) });
+  return `${Math.round(w.tMax)}°, ${rain}`;
+}
+
+// what the score is made of, one small meter per factor
+export function Factors({
   factors,
-  lastChance,
-  daysLeft,
-  detail,
+  detail = {},
   anywhere = false,
 }: {
   factors: Factor[];
-  lastChance: boolean;
-  daysLeft?: number;
-  detail: Partial<Record<Factor['key'], string>>;
-  // No place attached: only the season counts, the other factors have nothing to measure.
+  detail?: Partial<Record<Factor['key'], string>>;
+  // no place attached: only the season counts, the rest has nothing to measure
   anywhere?: boolean;
 }) {
   const lang = useLang();
-  return (
-    <div class="chips">
-      {lastChance && (
-        <span class="chip strong">
-          {t(lang, 'factor.lastChance')}
-          {daysLeft !== undefined && daysLeft >= 0
-            ? `, ${daysLeft === 0 ? t(lang, 'factor.lastDay') : daysLeft === 1 ? t(lang, 'factor.dayLeft') : t(lang, 'factor.daysLeft', { n: daysLeft })}`
-            : ''}
-        </span>
-      )}
-      {factors.map((f) =>
-        (f.key === 'window' && f.value === 0) || (anywhere && f.key !== 'window') ? null : (
-          <span class="chip" title={f.value === null ? '' : `${Math.round(f.value * 100)}%`}>
-            {t(lang, `factor.${f.key}` as Key)}
-            {f.value === null ? (
-              <span>{f.key === 'weather' ? t(lang, 'factor.noForecast') : '–'}</span>
-            ) : (
-              <Meter value={f.value} />
-            )}
-            {detail[f.key] && <span>{detail[f.key]}</span>}
-          </span>
-        ),
-      )}
-      {anywhere && <span class="chip">{t(lang, 'factor.anywhere')}</span>}
-    </div>
+  const shown = factors.filter(
+    (f) => !(f.key === 'window' && f.value === 0) && !(anywhere && f.key !== 'window'),
   );
-}
-
-export function Section({ title, children }: { title: string; children: ComponentChildren }) {
   return (
-    <section>
-      <h2>{title}</h2>
-      {children}
-    </section>
+    <dl class="factors">
+      {shown.map((f) => (
+        <div>
+          <dt>{t(lang, `factor.${f.key}` as Key)}</dt>
+          <dd>{f.value === null ? '–' : <Meter value={f.value} />}</dd>
+          <dd>
+            {detail[f.key] ??
+              (f.key === 'weather' && f.value === null && t(lang, 'factor.noForecast'))}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 

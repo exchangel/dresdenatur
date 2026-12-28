@@ -41,6 +41,15 @@ export function formatDate(iso: string, lang: Lang, withYear = false): string {
   });
 }
 
+// "23 December": for headings and sentences, where a short month reads badly
+export function formatDay(iso: string, lang: Lang): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale(lang), {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  });
+}
+
 export function formatMMDD(mmdd: string, lang: Lang): string {
   return formatDate(`2027-${mmdd}`, lang);
 }

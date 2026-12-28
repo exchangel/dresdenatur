@@ -1,17 +1,22 @@
 import { useEffect, useState } from 'preact/hooks';
-import type { Foraging, Lang } from '../lib/schema';
+import { rank } from '../lib/score';
+import type { Event, Foraging, Lang } from '../lib/schema';
 import { INAT } from '../lib/config';
-import { eventName, monthName, pick, t } from '../i18n';
+import { monthName, pick, t } from '../i18n';
 import { useAppState } from '../store/state';
 import {
   CheckBlock,
+  EventName,
+  Factors,
   SeasonStrip,
   Sources,
   WarningLinks,
   eventWindowText,
   useLang,
+  weatherText,
 } from '../ui/parts';
-import { href } from '../ui/router';
+import { href, useRoute } from '../ui/router';
+import { useWeather } from '../ui/useWeather';
 import { addDays } from '../lib/season';
 import { todayISO } from '../ui/time';
 import { Photos, SpotList } from '../ui/spots';
@@ -105,9 +110,38 @@ function SeenNearby({ taxon }: { taxon: number }) {
   return <p class="muted">{t(lang, 'event.seenNearby', { n })}</p>;
 }
 
+// the score from the week page, taken apart
+function Why({ event, date }: { event: Event; date: string }) {
+  const { bundle, settings, popularity } = useAppState();
+  const lang = useLang();
+  const { data } = useWeather(bundle!.places);
+  const weather = Object.fromEntries(bundle!.places.map((p) => [p.id, data[p.id]?.[date]]));
+  const row = rank({ bundle: bundle!, date, weights: settings.weights, popularity, weather }).find(
+    (r) => r.id === event.id,
+  );
+  if (!row) return null;
+  const others = row.activeEvents.length;
+  return (
+    <section>
+      <h2>
+        {t(lang, 'factor.why')} <span class="score">{row.score.toFixed(1)}</span>
+      </h2>
+      <Factors
+        factors={row.factors}
+        anywhere={!row.place}
+        detail={{
+          weather: row.place && weatherText(weather[row.place.id], lang),
+          nature: others > 1 ? t(lang, 'factor.events', { n: others }) : undefined,
+        }}
+      />
+    </section>
+  );
+}
+
 export function EventView({ id }: { id: string }) {
   const { bundle, calibrated } = useAppState();
   const lang = useLang();
+  const day = useRoute().query.get('day');
   const e = bundle!.events.find((x) => x.id === id);
   if (!e) return <p>{t(lang, 'event.notFound')}</p>;
   const forage = e.foraging_id ? bundle!.foraging.find((f) => f.id === e.foraging_id) : undefined;
@@ -128,7 +162,9 @@ export function EventView({ id }: { id: string }) {
       <a class="back" href="#/week">
         ← {t(lang, 'common.back')}
       </a>
-      <h1>{eventName(e, lang)}</h1>
+      <h1>
+        <EventName event={e} />
+      </h1>
       <p class="sub">
         <span class="tag">{t(lang, `cat.${e.category}`)}</span>
         <span class="tag">{t(lang, `conf.${e.confidence}`)}</span>
@@ -186,7 +222,7 @@ export function EventView({ id }: { id: string }) {
           </>
         )}
       </dl>
-      {e.notes && <p class="note">{pick(e.notes, lang)}</p>}
+      {e.notes && <p>{pick(e.notes, lang)}</p>}
 
       {(e.wiki || e.taxon_id) && (
         <div class="links">
@@ -224,6 +260,7 @@ export function EventView({ id }: { id: string }) {
       )}
 
       <CheckBlock target={`event:${e.id}`} />
+      <Why event={e} date={day ?? todayISO()} />
       <Sources list={[...e.sources, ...(forage?.sources ?? [])]} />
       <WarningLinks ids={e.warnings} />
     </article>

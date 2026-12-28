@@ -1,5 +1,7 @@
-import { t, type Key } from './i18n';
+import { version } from '../package.json';
+import { t } from './i18n';
 import { useAppState } from './store/state';
+import { Icon, Logo } from './ui/icons';
 import { useRoute } from './ui/router';
 import { Week } from './views/Week';
 import { EventView } from './views/EventView';
@@ -13,13 +15,10 @@ import { SourcesView } from './views/SourcesView';
 import { Sky } from './views/Sky';
 import { Sunday } from './views/Sunday';
 
-const TABS: [string, Key][] = [
-  ['week', 'nav.week'],
-  ['map', 'nav.map'],
-  ['places', 'nav.places'],
-  ['trees', 'nav.trees'],
-  ['more', 'nav.more'],
-];
+const TABS = ['week', 'map', 'places', 'trees', 'more'] as const;
+
+// pages that use the whole width
+const FULL = ['week', 'map'];
 
 // Which tab a route belongs to, so the right one is highlighted on detail pages.
 const TAB_OF: Record<string, string> = {
@@ -104,19 +103,27 @@ export function App() {
   }
 
   return (
-    <div class="app">
-      <nav class="tabs" aria-label="Main">
-        <span class="brand">{t(lang, 'app.name')}</span>
-        {TABS.map(([p, k]) => (
-          <a href={`#/${p}`} aria-current={tab === p ? 'page' : undefined}>
-            {t(lang, k)}
-          </a>
-        ))}
-      </nav>
-      <main class={page === 'map' ? 'full' : ''}>
+    <>
+      <header class="top">
+        <a class="logo" href="#/week">
+          <Logo name="dresdenatur" />
+        </a>
+        <nav class="menu-bar" aria-label="Main">
+          <div class="menu">
+            {TABS.map((name) => (
+              <a href={`#/${name}`} aria-current={tab === name ? 'page' : undefined}>
+                <Icon name={name} />
+                {t(lang, `nav.${name}`)}
+              </a>
+            ))}
+          </div>
+        </nav>
+        <span class="version">dn {version.replace(/\.0$/, '')}</span>
+      </header>
+      <main class={FULL.includes(page) ? 'full' : ''}>
         {!online && page !== 'map' && <p class="banner">{t(lang, 'common.offline')}</p>}
         {view}
       </main>
-    </div>
+    </>
   );
 }

@@ -29,8 +29,8 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@fontsource/lato": "^5.3.0",
-    "@fontsource/roboto-slab": "^5.3.0",
+    "@fontsource/dm-mono": "^6.0.0",
+    "@fontsource/familjen-grotesk": "^6.0.1",
     "@turf/area": "^7.4.0",
     "@turf/bbox": "^7.4.0",
     "@turf/bbox-polygon": "^7.4.0",

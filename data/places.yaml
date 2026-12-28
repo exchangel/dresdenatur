@@ -20,9 +20,9 @@
           de: Nach dem Sturm vom 31.07.2026 ist der Weg zwischen Basteiweg und Felsenbühnenkasse weiter gesperrt. Der Malerweg führt über Basteiweg und Kurort Rathen. Amselgrund, Schwedenlöcher und Basteiweg sind seit 07.11.2026 wieder offen.
           tr: 31 Temmuz 2026 fırtınasından sonra Basteiweg ile Felsenbühne gişesi arasındaki yol hâlâ kapalı. Malerweg, Basteiweg ve Kurort Rathen üzerinden gidiyor. Amselgrund, Schwedenlöcher ve Basteiweg 7 Kasım 2026'dan beri yeniden açık.
       - text:
-          en: "Amselfall: the national park lists the whole Amselgrund as open, but some pages still call the waterfall closed. Check on site."
-          de: "Amselfall: Der Nationalpark führt den ganzen Amselgrund als offen, manche Seiten nennen den Wasserfall aber noch gesperrt. Vor Ort prüfen."
-          tr: "Amselfall: Milli park tüm Amselgrund’u açık gösteriyor, ama bazı sayfalar şelaleyi hâlâ kapalı diye yazıyor. Yerinde kontrol et."
+          en: "Amselfall: the national park lists the whole Amselgrund as open, but some pages still call the waterfall closed."
+          de: "Amselfall: Der Nationalpark führt den ganzen Amselgrund als offen, manche Seiten nennen den Wasserfall aber noch gesperrt."
+          tr: "Amselfall: Milli park tüm Amselgrund’u açık gösteriyor, ama bazı sayfalar şelaleyi hâlâ kapalı diye yazıyor."
       - text:
           en: "Amselsee: no rowing boats and no café; the Wanderrast is to reopen in 2028. The Felsenbühne plays again in 2027."
           de: "Amselsee: keine Ruderboote und keine Einkehr; die Wanderrast soll 2028 wieder öffnen. Die Felsenbühne spielt 2027 wieder."
@@ -859,10 +859,6 @@
     checked: 2026-12-09
     notes:
       - text:
-          en: In frost the iron rungs and rock steps can ice over; skip it on icy days.
-          de: Bei Frost können Eisenstufen und Felstritte vereisen; an glatten Tagen auslassen.
-          tr: Donda demir basamaklar ve kaya adımları buz tutabilir; buzlu günlerde gitme.
-      - text:
           en: "Kirnitzschtalbahn on the winter timetable until 25 Mar 2027: every 70 minutes; every 30 minutes from 26 Mar."
           de: "Kirnitzschtalbahn bis 25.03.2027 im Winterfahrplan: alle 70 Minuten; ab 26.03. alle 30 Minuten."
           tr: "Kirnitzschtalbahn 25.03.2027'ye kadar kış tarifesinde: 70 dakikada bir; 26 Mart'tan itibaren 30 dakikada bir."
@@ -871,9 +867,9 @@
       - https://www.vvo-online.de/de/freizeit/historische-fahrzeuge/kirnitzschtalbahn-196.cshtml
   tags: [ladders, exposed]
   flags:
-    - en: Iron ladders and exposed spots. Skip it if you are afraid of heights. Ascent only.
-      de: Eisenleitern und ausgesetzte Stellen. Bei Höhenangst weglassen. Nur im Aufstieg begehen.
-      tr: Demir merdivenler ve açıkta kalan yerler var. Yükseklik korkun varsa atla. Sadece çıkış yönünde gidilir.
+    - en: Iron ladders and exposed spots. Ascent only.
+      de: Eisenleitern und ausgesetzte Stellen. Nur im Aufstieg begehen.
+      tr: Demir merdivenler ve açıkta kalan yerler var. Sadece çıkış yönünde gidilir.
   info:
     en: A 700 m climbing path with about 160 m of height gain and 516 steps; the only stair in Saxon Switzerland with steel cables.
     de: 700 m langer Steig mit etwa 160 m Höhenunterschied und 516 Stufen; die einzige Stiege der Sächsischen Schweiz mit Drahtseilen.
@@ -1117,9 +1113,9 @@
       - https://www.radebeul.de/
   tags: [vineyards, viewpoint]
   info:
-    en: Vineyard slopes above the Elbe; the point here is the Spitzhaus at the top.
-    de: Weinberge über der Elbe; der Punkt hier ist das Spitzhaus oben am Hang.
-    tr: Elbe'nin üzerindeki bağ yamaçları; buradaki nokta yamacın tepesindeki Spitzhaus.
+    en: Vineyards on the slopes above the Elbe, with the Spitzhaus at the top.
+    de: Weinberge an den Hängen über der Elbe, oben steht das Spitzhaus.
+    tr: Elbe'nin üstündeki yamaçlarda bağlar, en tepede Spitzhaus.
   warnings: [vvo]
   sources: ['https://www.radebeul.de/']
 
@@ -1375,9 +1371,9 @@
     checked: 2026-12-09
     notes:
       - text:
-          en: The park is open every day and free. I could not confirm the Sunday buses from Weißwasser; check the timetable before going.
-          de: Der Park ist täglich und ohne Eintritt offen. Die Sonntagsbusse ab Weißwasser konnte ich nicht bestätigen; vorher den Fahrplan prüfen.
-          tr: Park her gün açık ve ücretsiz. Weißwasser'den pazar otobüslerini doğrulayamadım; gitmeden tarifeye bak.
+          en: The park is open every day and free. Whether the bus from Weißwasser runs on Sundays is in the timetable.
+          de: Der Park ist täglich und ohne Eintritt offen. Ob der Bus ab Weißwasser sonntags fährt, steht im Fahrplan.
+          tr: Park her gün açık ve ücretsiz. Weißwasser otobüsünün pazar günü çalışıp çalışmadığı tarifede yazıyor.
     sources:
       - https://kromlau-online.de/der-park
   tags: [park, flowers, far]

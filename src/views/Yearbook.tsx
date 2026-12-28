@@ -38,17 +38,17 @@ function WalkedMap({
     <svg class="walked" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="map">
       <path
         d={area(region)}
-        fill="var(--moss-tint)"
-        stroke="var(--moss)"
+        fill="var(--pastel)"
+        stroke="var(--accent)"
         stroke-width="1"
         fill-rule="evenodd"
       />
-      <path d={area(seen)} fill="var(--moss)" fill-opacity="0.35" fill-rule="evenodd" />
+      <path d={area(seen)} fill="var(--accent)" fill-opacity="0.35" fill-rule="evenodd" />
       {routes.map((r) => (
         <polyline
           points={r.coords.map((c) => `${x(c[0]).toFixed(1)},${y(c[1]).toFixed(1)}`).join(' ')}
           fill="none"
-          stroke="var(--moss)"
+          stroke="var(--accent)"
           stroke-width="2"
         />
       ))}

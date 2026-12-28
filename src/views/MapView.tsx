@@ -69,16 +69,57 @@ const DARK_TINT: [string, string, string | number][] = [
   ['railway_transit', 'line-color', '#4a5e50'],
 ];
 
+// the light base map redrawn in the app's colours: pale land, one road colour, inked water
+const LAND: Record<string, string> = {
+  landcover_wood: '#c2d8b5',
+  landcover_grass: '#d3e1c4',
+  landcover_sand: '#e9e5cb',
+  park: '#cbdebf',
+  landuse_residential: '#dfe2d3',
+  building: '#cfd3c2',
+};
+function drawnLook(m: MLMap, ink: string) {
+  const layers = m.getStyle().layers;
+  for (const l of layers) {
+    const from = 'source-layer' in l ? l['source-layer'] : '';
+    if (l.type === 'background') m.setPaintProperty(l.id, 'background-color', '#e6eada');
+    if (l.type === 'fill' && LAND[l.id]) m.setPaintProperty(l.id, 'fill-color', LAND[l.id]);
+    if (l.type === 'fill' && from === 'water') m.setPaintProperty(l.id, 'fill-color', '#bcdcea');
+    if (l.type === 'line' && from === 'waterway') m.setPaintProperty(l.id, 'line-color', '#7fb2c9');
+    if (l.type === 'line' && from === 'transportation')
+      m.setPaintProperty(
+        l.id,
+        'line-color',
+        /casing|rail/.test(l.id) ? '#98a392' : /path/.test(l.id) ? '#7d8a72' : '#f7f8f0',
+      );
+    if (l.type === 'symbol' && (from === 'place' || from === 'water_name'))
+      m.setPaintProperty(l.id, 'text-color', ink);
+  }
+  const road = layers.find((l) => 'source-layer' in l && l['source-layer'] === 'transportation');
+  if (m.getSource('openmaptiles') && !m.getLayer('water-ink'))
+    m.addLayer(
+      {
+        id: 'water-ink',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'water',
+        paint: { 'line-color': ink, 'line-width': 1 },
+      },
+      road?.id,
+    );
+}
+
 function addBase(
   m: MLMap,
   isDark: boolean,
   c: { ink: string; soft: string; surface: string; moss: string },
 ) {
   const layers = m.getStyle().layers;
-  if (isDark)
+  if (isDark) {
     for (const [id, prop, value] of DARK_TINT)
       if (m.getLayer(id))
         m.setPaintProperty(id, prop as keyof maplibregl.AllPaintProperties, value);
+  } else drawnLook(m, c.ink);
   const firstSymbol = layers.find((l) => l.type === 'symbol')?.id;
   const firstRoad =
     layers.find(
@@ -302,8 +343,8 @@ async function loadTiles(bounds: [number, number, number, number]): Promise<numb
 
 // Keep the route clear of the route sheet: on the right on wide screens, at the bottom on phones.
 function routePadding(el: HTMLElement) {
-  const wide = matchMedia('(min-width: 900px)').matches;
-  return wide
+  // next to the week list the map is narrow even on a wide screen
+  return el.clientWidth > 800
     ? { top: 70, bottom: 40, left: 40, right: 420 }
     : { top: 70, bottom: Math.round(el.clientHeight * 0.58) + 20, left: 30, right: 30 };
 }
@@ -419,18 +460,18 @@ export function MapView({ initial }: { initial?: string }) {
   useEffect(() => {
     const m = map.current;
     if (!m || !loaded) return;
-    const moss = css('--moss') || '#2e6a44';
+    const moss = css('--accent') || '#2e6a44';
     const accent = css('--icon-accent') || '#2e8a55';
     const ink = css('--ink') || '#1d2a21';
     const fog = css('--fog') || '#4f6b58';
     const surface = css('--surface') || '#fff';
     const amber = css('--amber') || '#b7791f';
-    const rust = css('--rust') || '#9e3f2b';
+    const rust = css('--warn') || '#9e3f2b';
     const berry = css('--berry') || '#7b3f8f';
     const soft = css('--ink-soft') || '#4f5e53';
 
     addBase(m, dark(), { ink, soft: css('--ink-soft') || '#4f5e53', surface, moss });
-    addPins(m, { fill: moss, picked: accent, ring: surface, badge: amber });
+    addPins(m, { fill: css('--pastel') || '#bfe0c4', picked: surface, line: ink, badge: amber });
 
     const set = (id: string, data: FeatureCollection) => {
       const s = m.getSource(id) as GeoJSONSource | undefined;
@@ -590,10 +631,10 @@ export function MapView({ initial }: { initial?: string }) {
       type: 'circle',
       source: 'forage',
       paint: {
-        'circle-radius': 8,
+        'circle-radius': 5,
         'circle-color': berry,
         'circle-stroke-color': surface,
-        'circle-stroke-width': 2,
+        'circle-stroke-width': 1.5,
       },
     });
 
@@ -973,9 +1014,6 @@ export function MapView({ initial }: { initial?: string }) {
         <button class="pill" aria-pressed={layers.fog} onClick={() => toggle('fog')}>
           {t(lang, layers.fog ? 'map.fogOn' : 'map.fogOff')}
         </button>
-        <span class="pill" role="status">
-          {t(lang, 'map.seen', { pct: pct.toLocaleString(lang) })}
-        </span>
         <button
           class="pill"
           aria-pressed={sheet === 'route'}
@@ -993,6 +1031,9 @@ export function MapView({ initial }: { initial?: string }) {
         <button class="pill" aria-pressed={sheet === 'trees'} onClick={treesNear}>
           {t(lang, 'map.treesNear')}
         </button>
+        <span class="pill" role="status">
+          {t(lang, 'map.seen', { pct: pct.toLocaleString(lang) })}
+        </span>
       </div>
 
       {sheet === 'layers' && (

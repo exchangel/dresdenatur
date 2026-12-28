@@ -4,34 +4,30 @@ import { addDays, dayNum } from '../lib/season';
 import type { AlertType } from '../lib/schema';
 import type { DayWeather } from '../lib/score';
 import type { OfficialAlert } from '../lib/weather';
-import { eventName, formatDate, pick, t } from '../i18n';
+import { eventName, formatDay, pick, t } from '../i18n';
 import { useAppState, visitedPlaces } from '../store/state';
-import { FactorChips, OpenBadge, useLang } from '../ui/parts';
+import { Factors, OpenBadge, useLang, weatherText } from '../ui/parts';
 import { href, useRoute } from '../ui/router';
 import { todayISO } from '../ui/time';
 import { useWeather } from '../ui/useWeather';
 import { useOfficialAlerts, useSky } from '../ui/useSky';
 import { explainDay } from './Sky';
 
-function weatherLine(w: DayWeather | undefined, lang: ReturnType<typeof useLang>) {
-  if (!w) return undefined;
-  const rain =
-    w.precipSum < 0.2
-      ? t(lang, 'factor.dry')
-      : t(lang, 'factor.rain', { n: w.precipSum.toFixed(1) });
-  return `${w.tMin !== undefined ? `${Math.round(w.tMin)}…` : ''}${Math.round(w.tMax)}°, ${rain}`;
-}
+// the rest folds away, 34 places would make a very long page
+const SHOWN = 10;
 
 function PickRow({
   p,
   date,
   weather,
   warning,
+  why,
 }: {
   p: PlacePick;
   date: string;
   weather?: DayWeather;
   warning: OfficialAlert | null;
+  why: boolean;
 }) {
   const lang = useLang();
   const pl = p.place;
@@ -45,42 +41,33 @@ function PickRow({
           </h3>
           <span class="score">{p.score.toFixed(1)}</span>
         </div>
-        <div class="where">
-          {t(lang, `region.${pl.region}`)}
-          {pl.start_stops[0] && ` · ${pl.start_stops[0].name}`}
-        </div>
+        <span class="where">
+          {[t(lang, `region.${pl.region}`), pl.start_stops[0]?.name, weatherText(weather, lang)]
+            .filter(Boolean)
+            .join(', ')}
+        </span>
         <div class="chips">
           <OpenBadge place={pl} date={date} />
           {warning && (
             <span class="chip warn">{t(lang, 'sunday.warning', { event: warning.event })}</span>
           )}
-          {p.visited && <span class="chip">{t(lang, 'sunday.visited')}</span>}
         </div>
-        <FactorChips
-          factors={p.factors}
-          lastChance={false}
-          detail={{ weather: weatherLine(weather, lang) }}
-        />
         {p.active.length > 0 && (
-          <p class="small">
+          <p>
             {t(lang, 'sunday.inSeason', {
               list: p.active.map((e) => eventName(e, lang)).join(', '),
             })}
           </p>
         )}
         {!p.active.length && p.waiting.length > 0 && (
-          <p class="small muted">
+          <p class="muted">
             {t(lang, 'sunday.waiting', {
               list: p.waiting.map((e) => eventName(e, lang)).join(', '),
             })}
           </p>
         )}
       </a>
-      {p.open.open && (
-        <a class="btn ghost small" href={href('map', 'route', pl.id)}>
-          {t(lang, 'place.planRoute')}
-        </a>
-      )}
+      {why && <Factors factors={p.factors} />}
     </li>
   );
 }
@@ -92,6 +79,7 @@ export function Sunday() {
   const today = todayISO();
   const asked = query.get('date');
   const date = asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) ? asked : nextSunday(today);
+  const [why, setWhy] = useState(false);
   const [only, setOnly] = useState<'new' | 'all'>('new');
   const { data: weather } = useWeather(bundle!.places);
   const { sky } = useSky(bundle!);
@@ -130,6 +118,16 @@ export function Sunday() {
 
   const fresh = picks.filter((p) => !p.visited);
   const shown = only === 'new' ? fresh : picks;
+  const row = (p: PlacePick) => (
+    <PickRow
+      p={p}
+      date={date}
+      weather={weather[p.place.id]?.[date]}
+      warning={warnings[p.place.id] ?? null}
+      why={why}
+      key={p.place.id}
+    />
+  );
   const farOut = dayNum(date) - dayNum(today) > 15 || !Object.keys(weather).length;
 
   return (
@@ -137,31 +135,31 @@ export function Sunday() {
       <a class="back" href="#/week">
         ← {t(lang, 'common.back')}
       </a>
-      <h1>
-        {t(lang, 'sunday.title')}, {formatDate(date, lang)}
-      </h1>
+      <h1>{t(lang, 'sunday.title')}</h1>
+      <p class="sub">{formatDay(date, lang)}</p>
       <p class="muted">{t(lang, 'sunday.hint')}</p>
       {farOut && <p class="muted">{t(lang, 'sunday.noForecast')}</p>}
-      <div class="seg filter" role="group">
-        <button aria-pressed={only === 'new'} onClick={() => setOnly('new')}>
-          {t(lang, 'sunday.notVisited', { n: fresh.length })}
-        </button>
-        <button aria-pressed={only === 'all'} onClick={() => setOnly('all')}>
-          {t(lang, 'sunday.all', { n: picks.length })}
+      <div class="btn-row">
+        <div class="seg" role="group">
+          <button aria-pressed={only === 'new'} onClick={() => setOnly('new')}>
+            {t(lang, 'sunday.notVisited', { n: fresh.length })}
+          </button>
+          <button aria-pressed={only === 'all'} onClick={() => setOnly('all')}>
+            {t(lang, 'sunday.all', { n: picks.length })}
+          </button>
+        </div>
+        <button class="btn ghost small" aria-expanded={why} onClick={() => setWhy(!why)}>
+          {t(lang, 'factor.why')}
         </button>
       </div>
       {shown.length === 0 && <p class="muted">{t(lang, 'sunday.empty')}</p>}
-      <ol class="list">
-        {shown.map((p) => (
-          <PickRow
-            p={p}
-            date={date}
-            weather={weather[p.place.id]?.[date]}
-            warning={warnings[p.place.id] ?? null}
-            key={p.place.id}
-          />
-        ))}
-      </ol>
+      <ol class="list">{shown.slice(0, SHOWN).map(row)}</ol>
+      {shown.length > SHOWN && (
+        <details>
+          <summary>{t(lang, 'sunday.more', { n: shown.length - SHOWN })}</summary>
+          <ol class="list">{shown.slice(SHOWN).map(row)}</ol>
+        </details>
+      )}
     </>
   );
 }

@@ -1,5 +1,5 @@
-// Map pins for places, drawn on a canvas so they follow the theme colours: a pin in moss green
-// with a white glyph for the kind of place, and a small check badge once I have been there.
+// pins for places, drawn on a canvas so they follow the theme: a small framed square with a
+// glyph for the kind of place, and a check badge once i have been there
 import type { Map as MLMap } from 'maplibre-gl';
 import type { Place } from '../lib/schema';
 
@@ -86,48 +86,44 @@ function draw(
   kind: PinKind,
   seen: boolean,
   picked: boolean,
-  colors: { fill: string; picked: string; ring: string; badge: string },
+  colors: { fill: string; picked: string; line: string; badge: string },
   ratio: number,
 ) {
   const scale = (picked ? 1.2 : 1) * ratio;
   const w = Math.round(30 * scale);
-  const h = Math.round(40 * scale);
+  const h = Math.round(36 * scale);
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   const c = canvas.getContext('2d')!;
   c.scale(scale, scale);
-  // Teardrop: a circle of radius 12 at (15, 14) running into a point at the bottom.
+  // a square with a short point at the bottom
   c.beginPath();
-  c.moveTo(15, 38);
-  c.bezierCurveTo(9, 30, 3, 23, 3, 14);
-  c.arc(15, 14, 12, Math.PI, 0);
-  c.bezierCurveTo(27, 23, 21, 30, 15, 38);
-  c.closePath();
+  c.roundRect(3, 3, 24, 24, 5);
+  c.moveTo(11, 27);
+  c.lineTo(15, 34);
+  c.lineTo(19, 27);
   c.fillStyle = picked ? colors.picked : colors.fill;
-  c.fill();
-  c.lineWidth = 2.5;
-  c.strokeStyle = colors.ring;
+  c.strokeStyle = colors.line;
+  c.lineWidth = 2;
+  c.lineJoin = 'round';
   c.stroke();
-  c.fillStyle = colors.ring;
-  c.strokeStyle = colors.ring;
+  c.fill();
+  c.fillStyle = colors.line;
   c.lineWidth = 1.8;
   c.lineCap = 'round';
-  glyph(c, kind, 15, 14, 6.5);
+  glyph(c, kind, 15, 15, 6.5);
   if (seen) {
     c.beginPath();
     c.arc(24, 6, 5.5, 0, Math.PI * 2);
     c.fillStyle = colors.badge;
     c.fill();
-    c.strokeStyle = colors.ring;
     c.lineWidth = 1.5;
     c.stroke();
     c.beginPath();
     c.moveTo(21.5, 6);
     c.lineTo(23.5, 8);
     c.lineTo(26.8, 4);
-    c.strokeStyle = colors.ring;
-    c.lineWidth = 1.6;
     c.stroke();
   }
   return { width: w, height: h, data: new Uint8Array(c.getImageData(0, 0, w, h).data.buffer) };
@@ -136,7 +132,7 @@ function draw(
 // Adds (or, after a theme change, replaces) every pin image on the map.
 export function addPins(
   m: MLMap,
-  colors: { fill: string; picked: string; ring: string; badge: string },
+  colors: { fill: string; picked: string; line: string; badge: string },
 ) {
   const ratio = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1)));
   for (const kind of PIN_KINDS)
