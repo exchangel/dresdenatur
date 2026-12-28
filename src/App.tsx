@@ -123,6 +123,13 @@ export function App() {
       <main class={FULL.includes(page) ? 'full' : ''}>
         {!online && page !== 'map' && <p class="banner">{t(lang, 'common.offline')}</p>}
         {view}
+        {page !== 'map' && (
+          <footer class="made no-print" lang="en">
+            made by levent berk in dresden ·{' '}
+            <a href="https://github.com/exchangel/dresdenatur">code</a> · data: openstreetmap,
+            open-meteo, inaturalist
+          </footer>
+        )}
       </main>
     </>
   );

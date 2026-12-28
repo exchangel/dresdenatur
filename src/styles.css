@@ -224,6 +224,11 @@ details .ask {
     max-width: none;
     padding: 0;
   }
+  main.full > .made {
+    margin: 0;
+    padding: 14px 20px;
+    border-top: var(--border);
+  }
   .week {
     grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
     grid-template-rows: auto 1fr;

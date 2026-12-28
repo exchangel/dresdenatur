@@ -379,3 +379,10 @@ summary > .score {
     animation: none !important;
   }
 }
+
+/* who made it, at the end of a page */
+.made {
+  margin: 40px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
