@@ -278,7 +278,7 @@
   "layer.forage": "Jetzt zu sammeln (iNaturalist-Funde)",
   "place.trees": "Bäume in der Nähe",
   "place.treesHint": "Bäume aus dem Führer, die Leute im Umkreis von {km} km bei iNaturalist eingetragen haben, mit Anzahl.",
-  "layer.trails": "Markierte Wanderwege",
+  "layer.trails": "Markierte Wanderwege (hineinzoomen)",
   "layer.relief": "Relief, Höhenlinien, Gipfel",
   "place.whenToGo": "Wann hinfahren",
   "place.anyTime": "Hier hängt nichts von der Jahreszeit ab.",

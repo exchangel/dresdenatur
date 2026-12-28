@@ -216,7 +216,8 @@ function addBase(
         id: 'trails',
         type: 'raster',
         source: 'trails',
-        minzoom: 9,
+        // from further out the colours cover everything else
+        minzoom: 11.5,
         paint: { 'raster-opacity': 0.75 },
       },
       firstSymbol,

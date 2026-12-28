@@ -278,7 +278,7 @@
   "layer.forage": "To pick now (iNaturalist records)",
   "place.trees": "Trees recorded nearby",
   "place.treesHint": "Trees from the guide that people logged on iNaturalist within {km} km, with the number of records.",
-  "layer.trails": "Marked hiking routes",
+  "layer.trails": "Marked hiking routes (zoom in)",
   "layer.relief": "Relief, contour lines, peaks",
   "place.whenToGo": "When to go",
   "place.anyTime": "Nothing here depends on the season.",

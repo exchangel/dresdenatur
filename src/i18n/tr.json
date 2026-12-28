@@ -278,7 +278,7 @@
   "layer.forage": "Şu an toplanabilir (iNaturalist kayıtları)",
   "place.trees": "Yakında kaydedilen ağaçlar",
   "place.treesHint": "Rehberdeki ağaçlardan {km} km içinde iNaturalist’e kaydedilenler ve kayıt sayısı.",
-  "layer.trails": "İşaretli yürüyüş yolları",
+  "layer.trails": "İşaretli yürüyüş rotaları (yakınlaştır)",
   "layer.relief": "Kabartma, eş yükselti çizgileri, zirveler",
   "place.whenToGo": "Ne zaman gidilir",
   "place.anyTime": "Burada mevsime bağlı bir şey yok.",

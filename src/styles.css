@@ -29,6 +29,10 @@
   text-transform: lowercase;
 }
 
+h1 + p {
+  margin-top: 10px;
+}
+
 /* the german name behind the turkish one, for signs and searches */
 h1 small,
 h3 small {
@@ -575,6 +579,7 @@ figcaption small {
   border-radius: var(--radius);
   background: var(--surface);
   overflow-x: auto;
+  scrollbar-width: thin;
 }
 .day {
   flex: 0 0 52px;
@@ -610,6 +615,9 @@ figcaption small {
   border-bottom: 1px solid var(--line);
   text-align: center;
   white-space: nowrap;
+}
+.sky-table th {
+  font-weight: 500;
 }
 .sky-table th:first-child {
   position: sticky;
