@@ -652,11 +652,11 @@ figcaption small {
 }
 
 /* more */
-.forage summary {
-  flex-wrap: wrap;
+h1 + .forage {
+  margin-top: 14px;
 }
 .forage summary h3 {
-  flex: 1 1 60%;
+  flex: 1;
 }
 .progress {
   height: 12px;
